@@ -1,4 +1,4 @@
-#include "EventHandler.h"
+#include "EventLoop.h"
 
 #include <sys/epoll.h>
 #include <sys/eventfd.h>
@@ -22,7 +22,7 @@ namespace
 		const auto seconds = std::chrono::duration_cast<std::chrono::seconds>(value);
 		const auto nanoseconds = std::chrono::duration_cast<std::chrono::nanoseconds>(value - seconds);
 		if (seconds.count() > std::numeric_limits<time_t>::max())
-			throw std::out_of_range("EventHandler: timer duration is too large");
+			throw std::out_of_range("EventLoop: timer duration is too large");
 
 		return timespec{static_cast<time_t>(seconds.count()), static_cast<long>(nanoseconds.count())};
 	}
@@ -35,11 +35,11 @@ namespace
 	};
 }
 
-EventHandler::EventHandler(int batchSize)
+EventLoop::EventLoop(int batchSize)
 : m_ready(static_cast<std::size_t>(batchSize))
 {
 	if (batchSize <= 0)
-		throw std::invalid_argument("EventHandler: batchSize must be positive");
+		throw std::invalid_argument("EventLoop: batchSize must be positive");
 
 	m_epollFd = ::epoll_create1(EPOLL_CLOEXEC);
 	if (m_epollFd < 0)
@@ -62,7 +62,7 @@ EventHandler::EventHandler(int batchSize)
 	}
 }
 
-EventHandler::~EventHandler() noexcept
+EventLoop::~EventLoop() noexcept
 {
 	// The caller must ensure run() has finished before destruction.
 	for (const auto& entry : m_timers)
@@ -72,16 +72,16 @@ EventHandler::~EventHandler() noexcept
 	::close(m_epollFd);
 }
 
-void EventHandler::add(int fd, Events interests, Callback callback)
+void EventLoop::add(int fd, Events interests, Callback callback)
 {
 	if (fd < 0 || !callback)
-		throw std::invalid_argument("EventHandler: invalid fd or callback");
+		throw std::invalid_argument("EventLoop: invalid fd or callback");
 
 	if (m_byFd.count(fd))
-		throw std::logic_error("EventHandler: descriptor already registered");
+		throw std::logic_error("EventLoop: descriptor already registered");
 
 	if (m_nextToken == 0 || m_nextToken == std::numeric_limits<std::uint64_t>::max())
-		throw std::overflow_error("EventHandler: registration IDs exhausted");
+		throw std::overflow_error("EventLoop: registration IDs exhausted");
 
 	const auto token = m_nextToken++;
 	m_registrations.emplace(token, Registration{fd, std::move(callback)});
@@ -104,11 +104,11 @@ void EventHandler::add(int fd, Events interests, Callback callback)
 	}
 }
 
-void EventHandler::modify(int fd, Events interests)
+void EventLoop::modify(int fd, Events interests)
 {
 	const auto it = m_byFd.find(fd);
 	if (it == m_byFd.end())
-		throw std::out_of_range("EventHandler: descriptor not registered");
+		throw std::out_of_range("EventLoop: descriptor not registered");
 
 	const auto token = it->second;
 	epoll_event event{};
@@ -118,7 +118,7 @@ void EventHandler::modify(int fd, Events interests)
 		throw std::system_error(errno, std::generic_category(), "epoll_ctl MOD");
 }
 
-void EventHandler::remove(int fd)
+void EventLoop::remove(int fd)
 {
 	auto it = m_byFd.find(fd);
 	if (it == m_byFd.end()) return;
@@ -133,26 +133,26 @@ void EventHandler::remove(int fd)
 	m_byFd.erase(it);
 }
 
-EventHandler::TimerId EventHandler::addOneShotTimer(std::chrono::milliseconds delay, TimerCallback callback)
+EventLoop::TimerId EventLoop::addOneShotTimer(std::chrono::milliseconds delay, TimerCallback callback)
 {
 	return addTimer(delay, std::chrono::milliseconds(0), std::move(callback));
 }
 
-EventHandler::TimerId EventHandler::addPeriodicTimer(std::chrono::milliseconds interval, TimerCallback callback)
+EventLoop::TimerId EventLoop::addPeriodicTimer(std::chrono::milliseconds interval, TimerCallback callback)
 {
 	return addTimer(interval, interval, std::move(callback));
 }
 
-EventHandler::TimerId EventHandler::addTimer(
+EventLoop::TimerId EventLoop::addTimer(
 	std::chrono::milliseconds delay,
 	std::chrono::milliseconds interval,
 	TimerCallback callback)
 {
 	if (delay.count() <= 0 || interval.count() < 0 || !callback)
-		throw std::invalid_argument("EventHandler: invalid timer duration or callback");
+		throw std::invalid_argument("EventLoop: invalid timer duration or callback");
 
 	if (m_nextTimerId == 0 || m_nextTimerId == std::numeric_limits<TimerId>::max())
-		throw std::overflow_error("EventHandler: timer IDs exhausted");
+		throw std::overflow_error("EventLoop: timer IDs exhausted");
 
 	itimerspec config{};
 	config.it_value = toTimespec(delay);
@@ -184,26 +184,26 @@ EventHandler::TimerId EventHandler::addTimer(
 	return id;
 }
 
-void EventHandler::restartTimer(TimerId id)
+void EventLoop::restartTimer(TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end())
-		throw std::out_of_range("EventHandler: unknown timer ID");
+		throw std::out_of_range("EventLoop: unknown timer ID");
 
 	restartTimer(id, it->second.delay);
 }
 
-void EventHandler::restartTimer(TimerId id, std::chrono::milliseconds delay)
+void EventLoop::restartTimer(TimerId id, std::chrono::milliseconds delay)
 {
 	if (delay.count() <= 0)
-		throw std::invalid_argument("EventHandler: delay must be positive");
+		throw std::invalid_argument("EventLoop: delay must be positive");
 
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end())
-		throw std::out_of_range("EventHandler: unknown timer ID");
+		throw std::out_of_range("EventLoop: unknown timer ID");
 
 	if (it->second.version == std::numeric_limits<std::uint64_t>::max())
-		throw std::overflow_error("EventHandler: timer version exhausted");
+		throw std::overflow_error("EventLoop: timer version exhausted");
 
 	itimerspec config{};
 	config.it_value = toTimespec(delay);
@@ -215,7 +215,7 @@ void EventHandler::restartTimer(TimerId id, std::chrono::milliseconds delay)
 	++it->second.version;
 }
 
-void EventHandler::removeTimer(TimerId id)
+void EventLoop::removeTimer(TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end()) return;
@@ -225,7 +225,7 @@ void EventHandler::removeTimer(TimerId id)
 	m_timers.erase(it);
 }
 
-void EventHandler::dispatchTimer(TimerId id)
+void EventLoop::dispatchTimer(TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end()) return;
@@ -260,16 +260,16 @@ void EventHandler::dispatchTimer(TimerId id)
 	finish();
 }
 
-void EventHandler::defer(std::function<void()> callback)
+void EventLoop::defer(std::function<void()> callback)
 {
 	if (!callback)
-		throw std::invalid_argument("EventHandler: empty defer callback");
+		throw std::invalid_argument("EventLoop: empty defer callback");
 
 	m_deferred.push_back(std::move(callback));
 	signalEvent(m_wakeFd);
 }
 
-void EventHandler::dispatchDeferred()
+void EventLoop::dispatchDeferred()
 {
 	// A callback scheduled by a deferred callback belongs to the *next* cycle.
 	const auto count = m_deferred.size();
@@ -287,7 +287,7 @@ void EventHandler::dispatchDeferred()
 	}
 }
 
-std::uint64_t EventHandler::drainEvent(int fd)
+std::uint64_t EventLoop::drainEvent(int fd)
 {
 	std::uint64_t value = 0;
 	while(1)
@@ -298,11 +298,11 @@ std::uint64_t EventHandler::drainEvent(int fd)
 		if (count < 0 && errno == EAGAIN) return 0;
 		if (count < 0)
 			throw std::system_error(errno, std::generic_category(), "eventfd read");
-		throw std::runtime_error("EventHandler: short eventfd read");
+		throw std::runtime_error("EventLoop: short eventfd read");
 	}
 }
 
-void EventHandler::signalEvent(int fd) noexcept
+void EventLoop::signalEvent(int fd) noexcept
 {
 	const std::uint64_t value = 1;
 	while(1)
@@ -315,23 +315,23 @@ void EventHandler::signalEvent(int fd) noexcept
 	}
 }
 
-void EventHandler::run()
+void EventLoop::run()
 {
 	// Do not clear stop signal, a stop requested before startup is sticky.
 	// Only one thread may dispatch events, and nested run()/wait() is unsupported.
 	while (!m_stopRequested.load()) wait(-1);
 }
 
-void EventHandler::stop() noexcept
+void EventLoop::stop() noexcept
 {
 	m_stopRequested.store(true);
 	signalEvent(m_wakeFd);
 }
 
-void EventHandler::resetStop()
+void EventLoop::resetStop()
 {
 	if (m_waiting.load())
-		throw std::logic_error("EventHandler: event loop is active");
+		throw std::logic_error("EventLoop: event loop is active");
 
 	// Caller must ensure no concurrent stop() request during this explicit reset.
 	m_stopRequested.store(false);
@@ -339,10 +339,10 @@ void EventHandler::resetStop()
 	if (!m_deferred.empty()) signalEvent(m_wakeFd);
 }
 
-int EventHandler::wait(int timeoutMs)
+int EventLoop::wait(int timeoutMs)
 {
 	if (m_waiting.exchange(true))
-		throw std::logic_error("EventHandler: nested/concurrent wait");
+		throw std::logic_error("EventLoop: nested/concurrent wait");
 
 	const AtomicFlagReset reset{m_waiting};
 	if (m_stopRequested.load()) return 0;

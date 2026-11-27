@@ -1,5 +1,5 @@
-#ifndef NET_EventHandler_h__
-#define NET_EventHandler_h__
+#ifndef NET_EventLoop_h__
+#define NET_EventLoop_h__
 
 #include <sys/epoll.h>
 
@@ -16,7 +16,7 @@ namespace NET
 	// Single-threaded Linux epoll dispatcher.
 	// Owns only its internal epoll/eventfd and timerfd handles.
 	// Only stop() is cross-thread safe.
-	class EventHandler final
+	class EventLoop final
 	{
 	public:
 		using Events = std::uint32_t;
@@ -35,13 +35,13 @@ namespace NET
 			Hangup     = EPOLLHUP
 		};
 
-		explicit EventHandler(int batchSize = 64);
-		~EventHandler() noexcept;
+		explicit EventLoop(int batchSize = 64);
+		~EventLoop() noexcept;
 
-		EventHandler(const EventHandler&) = delete;
-		EventHandler& operator=(const EventHandler&) = delete;
-		EventHandler(EventHandler&&) = delete;
-		EventHandler& operator=(EventHandler&&) = delete;
+		EventLoop(const EventLoop&) = delete;
+		EventLoop& operator=(const EventLoop&) = delete;
+		EventLoop(EventLoop&&) = delete;
+		EventLoop& operator=(EventLoop&&) = delete;
 
 		// The watched fd must remain open until remove(fd). Only the caller owns it.
 		// Call these from the event-loop thread, including from callbacks.
@@ -118,4 +118,4 @@ namespace NET
 
 } // namespace NET
 
-#endif // NET_EventHandler_h__
+#endif // NET_EventLoop_h__

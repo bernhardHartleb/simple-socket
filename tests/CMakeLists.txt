@@ -19,7 +19,7 @@ endif()
 
 if(SIMPLE_SOCKET_HAVE_EPOLL)
 	list(APPEND SIMPLE_SOCKET_TESTS
-		EventHandler_TEST.cpp)
+		EventLoop_TEST.cpp)
 endif()
 
 if(SIMPLE_SOCKET_HAVE_CAN)

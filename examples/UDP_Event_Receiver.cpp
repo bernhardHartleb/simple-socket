@@ -1,4 +1,4 @@
-#include <simple_socket/EventHandler.h>
+#include <simple_socket/EventLoop.h>
 #include <simple_socket/UDPSocket.h>
 
 #include <array>
@@ -19,7 +19,7 @@ int main()
 	const int MaxDatagramsPerEvent = 32;
 
 	std::array<NET::UDPSocket, Ports.size()> sockets;
-	NET::EventHandler events;
+	NET::EventLoop events;
 
 	for (std::size_t i = 0; i < sockets.size(); ++i)
 	{
@@ -27,11 +27,11 @@ int main()
 		socket.bind("127.0.0.1", Ports[i]);
 		socket.setBlocking(false);
 
-		events.add(socket.nativeHandle(), NET::EventHandler::Read,
-		           [&, i](int, NET::EventHandler::Events flags)
+		events.add(socket.nativeHandle(), NET::EventLoop::Read,
+		           [&, i](int, NET::EventLoop::Events flags)
 		{
 			// Error and Hup are delivered regardless of subscribed interests
-			if (flags & (NET::EventHandler::Error | NET::EventHandler::Hangup))
+			if (flags & (NET::EventLoop::Error | NET::EventLoop::Hangup))
 				throw std::runtime_error("UDP socket error on port " + std::to_string(Ports[i]));
 
 			// Level-triggered: read queued datagrams until WouldBlock

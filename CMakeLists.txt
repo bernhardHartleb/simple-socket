@@ -52,7 +52,7 @@ check_cxx_symbol_exists(epoll_create1 "sys/epoll.h" SIMPLE_SOCKET_HAVE_EPOLL)
 
 if(SIMPLE_SOCKET_HAVE_EPOLL)
 	list(APPEND SIMPLE_SOCKET_SOURCES
-		src/EventHandler.cpp)
+		src/EventLoop.cpp)
 endif()
 
 set(SIMPLE_SOCKET_HAVE_CAN OFF)

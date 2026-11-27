@@ -82,8 +82,8 @@ enp12s0:
 
 
 /*!
-\example EventHandler_Timer.cpp
-Demonstrates the use of different timers and basic use the the EventHAndler class.
+\example EventLoop_Timer.cpp
+Demonstrates the use of different timers and basic use the the EventLoop class.
 */
 
 /*!

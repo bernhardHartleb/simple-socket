@@ -12,7 +12,7 @@ set(SIMPLE_SOCKET_EXAMPLES
 
 if(SIMPLE_SOCKET_HAVE_EPOLL)
 	list(APPEND SIMPLE_SOCKET_EXAMPLES
-		EventHandler_Timer
+		EventLoop_Timer
 		UDP_Event_Receiver
 		TCP_Event_Server)
 endif()

@@ -1,4 +1,4 @@
-#include <simple_socket/EventHandler.h>
+#include <simple_socket/EventLoop.h>
 
 #include <chrono>
 #include <iostream>
@@ -8,7 +8,7 @@ using namespace std::chrono_literals;
 
 int main()
 {
-	NET::EventHandler events;
+	NET::EventLoop events;
 
 	// One-shot task.
 	events.addOneShotTimer(600ms, [](std::uint64_t) {
@@ -22,7 +22,7 @@ int main()
 	});
 
 	int tick = 0;
-	NET::EventHandler::TimerId timer = 0;
+	NET::EventLoop::TimerId timer = 0;
 	// One-shot timer restarting itself and performing deferred idle work.
 	timer = events.addOneShotTimer(100ms, [&](std::uint64_t) {
 		const int current = ++tick;

@@ -1,5 +1,5 @@
 #include <cppunit/extensions/HelperMacros.h>
-#include <simple_socket/EventHandler.h>
+#include <simple_socket/EventLoop.h>
 
 #include <atomic>
 #include <chrono>
@@ -11,9 +11,9 @@
 
 using namespace std::chrono_literals;
 
-class EventHandler_TEST : public CppUnit::TestFixture
+class EventLoop_TEST : public CppUnit::TestFixture
 {
-	CPPUNIT_TEST_SUITE(EventHandler_TEST);
+	CPPUNIT_TEST_SUITE(EventLoop_TEST);
 	CPPUNIT_TEST(testDescriptorCallbacks);
 	CPPUNIT_TEST(testOneShotTimerRearm);
 	CPPUNIT_TEST(testPeriodicTimerSelfCancellation);
@@ -41,14 +41,14 @@ public:
 	// Existing zero-timeout behavior and descriptor callbacks.
 	void testDescriptorCallbacks()
 	{
-		NET::EventHandler ev(1);
+		NET::EventLoop ev(1);
 		CPPUNIT_ASSERT_EQUAL(0, ev.wait(0));
 
 		int fds[2];
 		CPPUNIT_ASSERT_EQUAL(0, ::pipe2(fds, O_NONBLOCK | O_CLOEXEC));
 
 		int calls = 0;
-		ev.add(fds[0], NET::EventHandler::Read, [&](int fd, std::uint32_t) {
+		ev.add(fds[0], NET::EventLoop::Read, [&](int fd, std::uint32_t) {
 			char ch;
 			CPPUNIT_ASSERT_EQUAL(static_cast<ssize_t>(1), ::read(fd, &ch, 1));
 			CPPUNIT_ASSERT_EQUAL('x', ch);
@@ -69,9 +69,9 @@ public:
 	// One-shot unregistration and rearming inside callback.
 	void testOneShotTimerRearm()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
-		NET::EventHandler::TimerId first = 0;
+		NET::EventLoop::TimerId first = 0;
 		first = ev.addOneShotTimer(10ms, [&](std::uint64_t n) {
 			CPPUNIT_ASSERT_EQUAL(std::uint64_t{1}, n);
 			++calls;
@@ -91,8 +91,8 @@ public:
 	// Periodic callbacks can safely cancel themselves.
 	void testPeriodicTimerSelfCancellation()
 	{
-		NET::EventHandler ev;
-		NET::EventHandler::TimerId recurring = 0;
+		NET::EventLoop ev;
+		NET::EventLoop::TimerId recurring = 0;
 		int hits = 0;
 		recurring = ev.addPeriodicTimer(10ms, [&](std::uint64_t n) {
 			CPPUNIT_ASSERT(n >= 1);
@@ -110,7 +110,7 @@ public:
 	// Pending timer can be cancelled without invocation.
 	void testCancelPendingTimer()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 		auto id = ev.addOneShotTimer(10ms, [&](std::uint64_t) { ++calls; });
 		ev.removeTimer(id);
@@ -123,7 +123,7 @@ public:
 	// Time accumulated while not polling is reflected in periodic expiration count.
 	void testPeriodicTimerExpirationCount()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		std::uint64_t observed = 0;
 		auto id = ev.addPeriodicTimer(5ms, [&](std::uint64_t n) { observed = n; });
 		std::this_thread::sleep_for(55ms);
@@ -136,7 +136,7 @@ public:
 	// An internal eventfd lets stop() wake another thread waiting in epoll_wait(-1).
 	void testStopWakesRunThread()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		std::atomic<bool> entered{false};
 		std::thread worker([&] {
 			entered.store(true);
@@ -156,7 +156,7 @@ public:
 	// Callback-triggered stop also works and prevents further callbacks in batch.
 	void testCallbackTriggeredStop()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int callbacks = 0;
 		ev.addOneShotTimer(10ms, [&](std::uint64_t) {
 			++callbacks;
@@ -170,7 +170,7 @@ public:
 	// Invalid timer requests are rejected.
 	void testInvalidTimerRequests()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		CPPUNIT_ASSERT_THROW(ev.addOneShotTimer(0ms, [](std::uint64_t) {}), std::invalid_argument);
 		CPPUNIT_ASSERT_THROW(ev.addPeriodicTimer(-1ms, [](std::uint64_t) {}), std::invalid_argument);
 	}
@@ -183,17 +183,17 @@ public:
 		CPPUNIT_ASSERT_EQUAL(0, ::pipe2(p1, O_NONBLOCK | O_CLOEXEC));
 		CPPUNIT_ASSERT_EQUAL(0, ::pipe2(p2, O_NONBLOCK | O_CLOEXEC));
 
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int called = 0;
 
-		ev.add(p1[0], NET::EventHandler::Read,
+		ev.add(p1[0], NET::EventLoop::Read,
 			[&](int, std::uint32_t) {
 				++called;
 				ev.remove(p2[0]);
 				ev.remove(p1[0]);
 			});
 
-		ev.add(p2[0], NET::EventHandler::Read,
+		ev.add(p2[0], NET::EventLoop::Read,
 			[&](int, std::uint32_t) {
 				++called;
 				ev.remove(p1[0]);
@@ -215,7 +215,7 @@ public:
 
 	void testDeferredFifoAndNextCycle()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		std::vector<int> order;
 
 		ev.defer([&] {
@@ -234,7 +234,7 @@ public:
 
 	void testDeferredExceptionLeavesRemainingWork()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 
 		ev.defer([&] { ++calls; throw std::runtime_error("intentional"); });
@@ -248,9 +248,9 @@ public:
 
 	void testOneShotCanRearmItself()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int hits = 0;
-		NET::EventHandler::TimerId id = 0;
+		NET::EventLoop::TimerId id = 0;
 
 		id = ev.addOneShotTimer(3ms, [&](std::uint64_t count) {
 			CPPUNIT_ASSERT(count >= 1);
@@ -265,7 +265,7 @@ public:
 
 	void testRestartPendingOneShotChangesDeadline()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 		const auto id = ev.addOneShotTimer(80ms, [&](std::uint64_t) { ++calls; });
 
@@ -278,7 +278,7 @@ public:
 
 	void testPeriodicTimerRestartPreservesInterval()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 		const auto id = ev.addPeriodicTimer(3ms, [&](std::uint64_t) { ++calls; });
 
@@ -296,7 +296,7 @@ public:
 
 	void testThrowingOneShotGetsCleanedUp()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 		const auto id = ev.addOneShotTimer(2ms, [&](std::uint64_t) {
 			++calls;
@@ -311,7 +311,7 @@ public:
 
 	void testInvalidTimerAndDeferArguments()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		CPPUNIT_ASSERT_THROW(ev.restartTimer(999), std::out_of_range);
 		const auto id = ev.addOneShotTimer(30ms, [](std::uint64_t) {});
 		CPPUNIT_ASSERT_THROW(ev.restartTimer(id, 0ms), std::invalid_argument);
@@ -321,7 +321,7 @@ public:
 
 	void testNestedWaitIsRejected()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		bool rejected = false;
 		ev.defer([&] {
 			CPPUNIT_ASSERT_THROW(ev.wait(0), std::logic_error);
@@ -333,7 +333,7 @@ public:
 
 	void testStopBeforeRunIsSticky()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		ev.stop();
 		ev.run();  // Must return immediately.
 		ev.resetStop();
@@ -346,7 +346,7 @@ public:
 
 	void testDeferredStopPreservesRemainingWork()
 	{
-		NET::EventHandler ev;
+		NET::EventLoop ev;
 		int calls = 0;
 		ev.defer([&] { ++calls; ev.stop(); });
 		ev.defer([&] { ++calls; });
@@ -361,7 +361,7 @@ public:
 	void testStopDuringRunStartupNotLost()
 	{
 		for (int i = 0; i < 100; ++i) {
-			NET::EventHandler ev;
+			NET::EventLoop ev;
 			std::thread thread([&] { ev.run(); });
 			ev.stop();
 			thread.join();
@@ -370,7 +370,7 @@ public:
 
 	void testStatefulTimerCallback()
 	{
-		NET::EventHandler handler;
+		NET::EventLoop handler;
 		int observed = 0;
 
 		handler.addPeriodicTimer( std::chrono::milliseconds(1),
@@ -385,4 +385,4 @@ public:
 	}
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(EventHandler_TEST);
+CPPUNIT_TEST_SUITE_REGISTRATION(EventLoop_TEST);

@@ -1,4 +1,4 @@
-#include <simple_socket/EventHandler.h>
+#include <simple_socket/EventLoop.h>
 #include <simple_socket/TCPSocket.h>
 
 #include <algorithm>
@@ -33,8 +33,8 @@ public:
 		m_listener.listen();
 		m_listener.setBlocking(false); // Inherited by clients
 
-		m_events.add(m_listener.nativeHandle(), NET::EventHandler::Read,
-			[this](int, NET::EventHandler::Events flags) { onAccept(flags); });
+		m_events.add(m_listener.nativeHandle(), NET::EventLoop::Read,
+			[this](int, NET::EventLoop::Events flags) { onAccept(flags); });
 
 		std::cout << "Listening on 127.0.0.1:" << m_listener.getLocalPort() << "\n";
 	}
@@ -43,9 +43,9 @@ public:
 	void stop() { m_events.stop(); }
 
 private:
-	void onAccept(NET::EventHandler::Events flags)
+	void onAccept(NET::EventLoop::Events flags)
 	{
-		if (flags & (NET::EventHandler::Error | NET::EventHandler::Hangup))
+		if (flags & (NET::EventLoop::Error | NET::EventLoop::Hangup))
 			throw std::runtime_error("Listening socket failure");
 
 		// Accept all queued connections without blocking.
@@ -54,8 +54,8 @@ private:
 			const int fd = incoming->nativeHandle();
 
 			// Attempt to add first before adding client to our list.
-			m_events.add(fd, NET::EventHandler::Read | NET::EventHandler::PeerClosed,
-				[this](int clientFd, NET::EventHandler::Events flags) { onClient(clientFd, flags); });
+			m_events.add(fd, NET::EventLoop::Read | NET::EventLoop::PeerClosed,
+				[this](int clientFd, NET::EventLoop::Events flags) { onClient(clientFd, flags); });
 
 			m_clients.emplace(fd, std::move(*incoming));
 			std::cout << "Connected fd=" << fd << "\n";
@@ -126,7 +126,7 @@ private:
 		return true;
 	}
 
-	void onClient(int fd, NET::EventHandler::Events flags)
+	void onClient(int fd, NET::EventLoop::Events flags)
 	{
 		const auto it = m_clients.find(fd);
 		if (it == m_clients.end()) return;
@@ -135,8 +135,8 @@ private:
 		try {
 			// Read before reacting to peer shutdown; FIN may accompany data.
 			if (!client.inputClosed &&
-				(flags & (NET::EventHandler::Read | NET::EventHandler::PeerClosed |
-				          NET::EventHandler::Hangup | NET::EventHandler::Error)))
+				(flags & (NET::EventLoop::Read | NET::EventLoop::PeerClosed |
+				          NET::EventLoop::Hangup | NET::EventLoop::Error)))
 				readClient(client);
 
 			if (client.queued() != 0 && !writeClient(client)) {
@@ -144,7 +144,7 @@ private:
 				return;
 			}
 
-			if (flags & (NET::EventHandler::Error | NET::EventHandler::Hangup)) {
+			if (flags & (NET::EventLoop::Error | NET::EventLoop::Hangup)) {
 				closeClient(fd);
 				return;
 			}
@@ -154,15 +154,15 @@ private:
 				return;
 			}
 
-			NET::EventHandler::Events interests = 0;
+			NET::EventLoop::Events interests = 0;
 
 			// Pause reads on slow clients; resume when output buffer capacity becomes available
 			if (!client.inputClosed && client.queued() < MaxPending)
-				interests |= NET::EventHandler::Read | NET::EventHandler::PeerClosed;
+				interests |= NET::EventLoop::Read | NET::EventLoop::PeerClosed;
 
 			// Pause writes when no more data is queued
 			if (client.queued() != 0)
-				interests |= NET::EventHandler::Write;
+				interests |= NET::EventLoop::Write;
 
 			m_events.modify(fd, interests);
 
@@ -174,7 +174,7 @@ private:
 
 	NET::TCPSocket m_listener;
 	std::unordered_map<int, Client> m_clients;
-	NET::EventHandler m_events;
+	NET::EventLoop m_events;
 };
 
 int main(int argc, char** argv)
