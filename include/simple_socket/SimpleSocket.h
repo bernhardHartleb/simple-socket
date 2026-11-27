@@ -73,7 +73,7 @@ namespace NET
 	 *  bytes == 0
 	 *
 	 * PeerDisconnected
-	 *  bytes == 0
+	 *  bytes tranferred by the operation
 	 *  only produced for connection-oriented sockets
 	 *
 	 * DestinationUnavailable
@@ -94,7 +94,7 @@ namespace NET
 	{
 		Connected,   ///< the connection is established
 		InProgress,  ///< the attempt is still pending, check again with finishConnect()
-		Timeout,     ///< the attempt timed out and was given up
+		Timeout,     ///< the attempt failed with timeout and was given up
 		Refused,     ///< the peer refused the connection
 		Aborted,     ///< the connection attempt was aborted or reset
 		Unreachable  ///< no route to the host or network

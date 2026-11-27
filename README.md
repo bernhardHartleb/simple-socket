@@ -2,7 +2,7 @@
 
 `simple-socket` is a lightweight C++17 based wrapper around POSIX socket APIs.
 It keeps the native socket model visible while providing RAII ownership, error handling, poll and convenience functions.
-The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum. Blocking socket operations have variants accepting a timeout. Switching to async I/O is fully supported by the same interface.
+The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum. Blocking socket operations have variants accepting a timeout. Switching to readiness-based non-blocking I/O is fully supported by the same interface.
 Functions for DNS resolution and limited network interface management are included.
 
 ## Features
