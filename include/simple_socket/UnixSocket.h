@@ -12,8 +12,6 @@ namespace NET
 	class UnixSocket : public SimpleSocket
 	{
 	public:
-		~UnixSocket();
-
 		/*!
 		 * Establish a socket connection with the given socket
 		 * \param foreignPath the path of the remote socket
@@ -66,6 +64,8 @@ namespace NET
 
 		UnixSocket( UnixSocket&& other) noexcept;
 		UnixSocket& operator=( UnixSocket&& other) noexcept;
+
+		~UnixSocket();
 
 		// track created socket file
 		std::string m_boundPath;
