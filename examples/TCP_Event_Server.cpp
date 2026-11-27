@@ -2,18 +2,17 @@
 #include <simple_socket/TCPSocket.h>
 
 #include <algorithm>
-#include <cstdlib>
-#include <iostream>
-#include <memory>
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
 #include <utility>
+#include <iostream>
 
-// Event-driven TCP echo server for multiple clients using simple-socket in a single thead.
+// Event-driven TCP echo server for multiple clients using simple-socket in a single thread.
 
 class EchoServer
 {
+	// Maximum number of unset application buffer per client
 	static constexpr std::size_t MaxPending = 256 * 1024;
 
 	struct Client
@@ -53,13 +52,12 @@ private:
 		while (auto incoming = m_listener.accept())
 		{
 			const int fd = incoming->nativeHandle();
-			auto client = std::make_unique<Client>(std::move(*incoming));
 
 			// Attempt to add first before adding client to our list.
 			m_events.add(fd, NET::EventHandler::Read | NET::EventHandler::PeerClosed,
 				[this](int clientFd, NET::EventHandler::Events flags) { onClient(clientFd, flags); });
 
-			m_clients.emplace(fd, std::move(client));
+			m_clients.emplace(fd, std::move(*incoming));
 			std::cout << "Connected fd=" << fd << "\n";
 		}
 	}
@@ -79,82 +77,89 @@ private:
 			const auto capacity = std::min(sizeof(buffer), MaxPending - client.queued());
 			const NET::IOResult result = client.socket.receive(buffer, capacity);
 
-			if (result.status == NET::IOStatus::Success) {
+			switch (result.status)
+			{
+			case NET::IOStatus::Success:
+				if (result.bytes == 0) throw std::logic_error("TCP receive made no progress");
 				// Compact already-sent bytes before appending more data.
 				if (client.sent != 0) {
 					client.output.erase(0, client.sent);
 					client.sent = 0;
 				}
 				client.output.append(buffer, result.bytes);
-			} else if (result.status == NET::IOStatus::WouldBlock) {
 				break;
-			} else if (result.status == NET::IOStatus::PeerDisconnected) {
+			case NET::IOStatus::WouldBlock:
+				return;
+			case NET::IOStatus::PeerDisconnected:
 				client.inputClosed = true;
-				break;
-			} else {
+				return;
+			default:
 				throw std::runtime_error("Unexpected TCP receive status");
 			}
 		}
 	}
 
-	void writeClient(Client& client)
+	bool writeClient(Client& client)
 	{
 		while (client.queued() != 0)
 		{
 			const auto position = client.output.data() + client.sent;
 			const NET::IOResult result = client.socket.send(position, client.queued());
 
-			if (result.status == NET::IOStatus::Success) {
-				if (result.bytes == 0) break; // Guard against no-progress loops.
+			switch (result.status)
+			{
+			case NET::IOStatus::Success:
+				if (result.bytes == 0) throw std::logic_error("TCP send made no progress");
 				client.sent += result.bytes;
-			} else if (result.status == NET::IOStatus::WouldBlock) {
 				break;
-			} else if (result.status == NET::IOStatus::PeerDisconnected) {
-				throw std::runtime_error("Peer disconnected during send");
-			} else {
+			case NET::IOStatus::WouldBlock:
+				return true;
+			case NET::IOStatus::PeerDisconnected:
+				return false;
+			default:
 				throw std::runtime_error("Unexpected TCP send status");
 			}
 		}
-		if (client.queued() == 0) {
-			client.output.clear();
-			client.sent = 0;
-		}
+
+		client.output.clear();
+		client.sent = 0;
+		return true;
 	}
 
 	void onClient(int fd, NET::EventHandler::Events flags)
 	{
 		const auto it = m_clients.find(fd);
 		if (it == m_clients.end()) return;
-		Client& client = *it->second;
+		Client& client = it->second;
 
 		try {
-			// Read/drain before reacting to peer shutdown; FIN may accompany data.
+			// Read before reacting to peer shutdown; FIN may accompany data.
 			if (!client.inputClosed &&
 				(flags & (NET::EventHandler::Read | NET::EventHandler::PeerClosed |
 				          NET::EventHandler::Hangup | NET::EventHandler::Error)))
 				readClient(client);
 
-			if (client.queued() != 0)
-				writeClient(client); // Try immediately, then subscribe to EPOLLOUT.
+			if (client.queued() != 0 && !writeClient(client)) {
+				closeClient(fd);
+				return;
+			}
 
-			if (flags & NET::EventHandler::Error) {
+			if (flags & (NET::EventHandler::Error | NET::EventHandler::Hangup)) {
 				closeClient(fd);
 				return;
 			}
-			// A hangup without a readable EOF should not lead to repeated wakeups.
-			if ((flags & NET::EventHandler::Hangup) && !client.inputClosed) {
-				closeClient(fd);
-				return;
-			}
+
 			if (client.inputClosed && client.queued() == 0) {
 				closeClient(fd);
 				return;
 			}
 
 			NET::EventHandler::Events interests = 0;
-			// Pause reads on slow clients; resume as soon as the output drains.
+
+			// Pause reads on slow clients; resume when output buffer capacity becomes available
 			if (!client.inputClosed && client.queued() < MaxPending)
 				interests |= NET::EventHandler::Read | NET::EventHandler::PeerClosed;
+
 			// Pause writes when no more data is queued
 			if (client.queued() != 0)
 				interests |= NET::EventHandler::Write;
@@ -168,8 +173,8 @@ private:
 	}
 
 	NET::TCPSocket m_listener;
+	std::unordered_map<int, Client> m_clients;
 	NET::EventHandler m_events;
-	std::unordered_map<int, std::unique_ptr<Client>> m_clients;
 };
 
 int main(int argc, char** argv)
