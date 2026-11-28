@@ -1,7 +1,7 @@
 /*!
 \example TCP_Server.cpp
-This is an example for a very simple TCP server application.
-It waits for a clients, sends a fixed message and disconnect again.
+This is an example of a very simple TCP server application.
+It waits for a client, sends a fixed message and disconnects again.
 When nobody connects within 5s, the server shuts down.
 
 \b Output when the TCP_Client is started:
@@ -16,8 +16,8 @@ Timed out waiting for a client.
 
 /*!
 \example TCP_Client.cpp
-This is an example for a very simple TCP client application.
-IT connects to a server, blocking until connected and reads available data until the read times out.
+This is an example of a very simple TCP client application.
+It connects to a server, blocking until connected, and then reads available data until timeout.
 
 \b Output when the TCP_Server example is running:
 \verbatim
@@ -28,8 +28,8 @@ Received data from server: The quick brown fox jumps over the lazy dog
 
 /*!
 \example TCP_Client_Reconnect.cpp
-A more advanced TCP client exmaple with reconection logic and full error handling.
-Demonstrates usability of real-world reconnect logic without an separate even loop.
+A more advanced TCP client example with reconnection logic and comprehensive error handling.
+Demonstrates how to implement automatic reconnection without a separate event loop.
 
 \b Output when the TCP_Server example is running:
 \verbatim
@@ -42,7 +42,7 @@ Server disconnected; reconnecting
 
 /*!
 \example UDP_Multicast.cpp
-This is a simple example on how to do UDP multicast sending and receiving.
+Demonstrates sending and receiving UDP multicast datagrams.
 
 \b Output if any local network is available:
 \verbatim
@@ -52,9 +52,10 @@ Received from 192.168.178.15:46734: Welcome to our multicast group!
 
 /*!
 \example UDP_Commands.cpp
-UDP server and client in blocking mode, sending commands from console.
+Demonstrates a UDP server and client operating in blocking mode,
+with commands passed as command-line arguments.
 
-\b Output when commands are sent via console agruments:
+\b Output when commands are sent via command-line agruments:
 \verbatim
 Listening for UDP commands on 127.0.0.1:47778
 Received from 127.0.0.1:52659 test
@@ -67,7 +68,7 @@ Stopping.
 \example mini_ifconfig.cpp
 Very basic network configuration using the libraries built-in functions.
 
-\b Output without arguments lists all interfaces:
+\b Output when run without arguments, lists all interfaces:
 \verbatim
 lo:
         mtu 65536
@@ -83,7 +84,7 @@ enp12s0:
 
 /*!
 \example EventLoop_Timer.cpp
-Demonstrates the use of different timers and basic use the the EventLoop class.
+Demonstrates different timers types and basic usage of the EventLoop class.
 */
 
 /*!
@@ -93,5 +94,5 @@ Shows how independent UDP receivers are dispatched by one event loop in a single
 
 /*!
 \example TCP_Event_Server.cpp
-A full non-blocking TCP server handling multiple clients in a signle tread.
+A fully non-blocking TCP server handling multiple clients in a single thread.
 */

@@ -12,6 +12,8 @@ Functions for DNS resolution and limited network interface management are includ
 - UDP multicast support (IPv4 only)
 - Blocking and Non-Blocking I/O using the same API
 - Timeout support for connect, accept and receive (poll)
+- Event-driven I/O with timer support
+- Single-threaded handling of multiple sockets
 - Peer-disconnect detection for connected sockets
 - Native descriptor adoption and duplication (e.g. socket activation)
 - Hostname and service resolution
@@ -23,10 +25,10 @@ Functions for DNS resolution and limited network interface management are includ
 
 - RAII socket ownership with minimal internal state
 - Consistent string-based interface for all address types
-- Expected network failures return IOResult, ConnectResult instead of throwing
+- Expected network failures return IOResult or ConnectResult instead of throwing
 - Unexpected syscall errors are checked and throw SocketException
-- Transient failures (e.g. EINTR, accept) are handled for the user
-- Created and accepted sockets have CLOEXEC enabled
+- Transient failures (e.g. EINTR, accept) are handled internally
+- Created and accepted sockets have the close-on-exec flag set
 
 ## Documentation
 

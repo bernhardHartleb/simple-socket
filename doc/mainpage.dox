@@ -1,8 +1,11 @@
 /*! \mainpage
 
-An easy to use C++ socket and network library, for Unix based systems.
+An easy to use modern C++ socket and network library for Linux.
+Supports creating TCP servers and clients, UDP multicast, as well as Unix-domain sockets for IPC.
+Blocking with timeout, or fully non-blocking mode with an Event Loop.
+Offers a simple and elegant interface.
 
-\section Overview
+\section overview Overview
 
 The following features are currently available:
 
@@ -10,6 +13,8 @@ The following features are currently available:
 - Unix-domain stream, seqpacket and datagram sockets
 - UDP multicast support (IPv4 only)
 - Blocking and Non-Blocking I/O using the same API
+- Event-driven I/O with timer support
+- Single-threaded handling of multiple sockets
 - Timeout support for connect, accept and receive (poll)
 - Peer-disconnect detection for connected sockets
 - Native descriptor adoption and duplication (e.g. socket activation)
@@ -22,12 +27,12 @@ The following features are currently available:
 
 - RAII socket ownership with minimal internal state
 - Consistent string based interface for all address types
-- Expected network failures return IOResult, ConnectResult instead of throwing
-- Unexpect syscall errors are checked and throw SocketException
-- Transient failures (e.g. EINTR, accept) are handeled for the user
-- Created and accepted sockets have CLOEXEC enabled
+- Expected network failures return IOResult or ConnectResult instead of throwing
+- Unexpected syscall errors are checked and throw SocketException
+- Transient failures (e.g. EINTR, accept) are handled internally
+- Created and accepted sockets have the close-on-exec flag set
 
-\section License
+\section license License
 
 This library is released under the <a href="https://en.wikipedia.org/wiki/MIT_License" target="_blank">MIT License</a>.
 
