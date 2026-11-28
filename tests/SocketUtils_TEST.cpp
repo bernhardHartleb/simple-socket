@@ -28,8 +28,16 @@ private:
 public:
 	void resolveHostname()
 	{
-		// should work as long as one has a resonable setup
 		CPPUNIT_ASSERT_EQUAL(std::string("127.0.0.1"), NET::resolveHostname("localhost"));
+		CPPUNIT_ASSERT_EQUAL( std::string("::1"), NET::resolveHostname("::1", NET::IPv6));
+
+		const auto ipv4 = NET::resolveHostnameAll("127.0.0.1");
+		CPPUNIT_ASSERT_EQUAL(size_t(1), ipv4.size());
+		CPPUNIT_ASSERT_EQUAL(std::string("127.0.0.1"), ipv4.front());
+
+		const auto ipv6 = NET::resolveHostnameAll("::1", NET::IPv6);
+		CPPUNIT_ASSERT_EQUAL(size_t(1), ipv6.size());
+		CPPUNIT_ASSERT_EQUAL(std::string("::1"), ipv6.front());
 	}
 
 	void resolveService()
