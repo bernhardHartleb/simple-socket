@@ -27,8 +27,8 @@ int main()
 		}
 
 		std::cout << "Connected to "
-					<< socket.getForeignAddress() << ":"
-					<< socket.getForeignPort() << "\n";
+					<< socket.peerAddress() << ":"
+					<< socket.peerPort() << "\n";
 
 		std::array<char, 8192> buffer;
 

@@ -40,9 +40,9 @@ UDPSocket UDPSocket::adoptNativeHandle( int sockfd)
 	return UDPSocket( AdoptSocketTag{}, sockfd, SOCK_DGRAM);
 }
 
-IOResult UDPSocket::sendTo( const void* buffer, size_t len, std::string_view foreignAddress, unsigned short foreignPort)
+IOResult UDPSocket::sendTo( const void* buffer, size_t len, std::string_view peerAddress, unsigned short peerPort)
 {
-	SockAddress addr( m_family, foreignAddress, foreignPort);
+	SockAddress addr( m_family, peerAddress, peerPort);
 	return SimpleSocket::sendTo( buffer, len, addr);
 }
 

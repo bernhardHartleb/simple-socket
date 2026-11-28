@@ -41,9 +41,9 @@ UnixSocket::~UnixSocket()
 		::unlink( m_boundPath.c_str());
 }
 
-ConnectResult UnixSocket::connect( std::string_view foreignPath)
+ConnectResult UnixSocket::connect( std::string_view peerPath)
 {
-	SockAddress addr( foreignPath);
+	SockAddress addr( peerPath);
 	return SimpleSocket::connect( addr);
 }
 
@@ -57,7 +57,7 @@ void UnixSocket::bind( std::string_view localPath)
 	m_boundPath = localPath;
 }
 
-std::string UnixSocket::getLocalPath() const
+std::string UnixSocket::localPath() const
 {
 	SockAddress addr;
 
@@ -67,14 +67,14 @@ std::string UnixSocket::getLocalPath() const
 	return addr.address();
 }
 
-std::string UnixSocket::getForeignPath() const
+std::string UnixSocket::peerPath() const
 {
 	SockAddress addr;
 
 	if( ::getpeername( m_socket, addr.data(), addr.lengthPtr()) < 0)
 	{
 		if( errno == ENOTCONN) return {};
-		throw SocketException("Fetch of foreign path failed (getpeername)");
+		throw SocketException("Fetch of peer path failed (getpeername)");
 	}
 	return addr.address();
 }

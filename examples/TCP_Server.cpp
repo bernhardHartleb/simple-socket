@@ -33,8 +33,8 @@ int main()
 		NET::TCPSocket session = std::move(*handle);
 
 		std::cout << "Client connected from "
-		          << session.getForeignAddress() << ":"
-		          << session.getForeignPort() << "\n";
+		          << session.peerAddress() << ":"
+		          << session.peerPort() << "\n";
 
 		// sendAll() keeps sending until the complete buffer was handled
 		NET::IOResult sent = session.sendAll(hello_msg, hello_len);

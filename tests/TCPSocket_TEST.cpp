@@ -35,7 +35,7 @@ private:
 		// Let the OS choose a free port
 		server.bind(LOOPBACK, 0);
 		server.listen();
-		return server.getLocalPort();
+		return server.localPort();
 	}
 
 public:
@@ -48,8 +48,8 @@ public:
 		CPPUNIT_ASSERT(port != 0);
 
 		// No peer exists before connect()
-		CPPUNIT_ASSERT_EQUAL(std::string(), client.getForeignAddress());
-		CPPUNIT_ASSERT_EQUAL(static_cast<unsigned short>(0), client.getForeignPort());
+		CPPUNIT_ASSERT_EQUAL(std::string(), client.peerAddress());
+		CPPUNIT_ASSERT_EQUAL(static_cast<unsigned short>(0), client.peerPort());
 
 		ConnectResult res = client.connect(LOOPBACK, port);
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
@@ -58,10 +58,10 @@ public:
 		CPPUNIT_ASSERT(!client.peerDisconnected());
 		CPPUNIT_ASSERT(!session.peerDisconnected());
 
-		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.getForeignAddress());
-		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), session.getLocalAddress());
-		CPPUNIT_ASSERT_EQUAL(port, client.getForeignPort());
-		CPPUNIT_ASSERT_EQUAL(port, session.getLocalPort());
+		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.peerAddress());
+		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), session.localAddress());
+		CPPUNIT_ASSERT_EQUAL(port, client.peerPort());
+		CPPUNIT_ASSERT_EQUAL(port, session.localPort());
 
 		const char message[] = "Hello TCP";
 		IOResult sent = client.send(message, sizeof(message));
@@ -182,7 +182,7 @@ public:
 		// This gives us a deterministic connection-refused endpoint
 		NET::TCPSocket notListening;
 		notListening.bind(LOOPBACK, 0);
-		const unsigned short refusedPort = notListening.getLocalPort();
+		const unsigned short refusedPort = notListening.localPort();
 		CPPUNIT_ASSERT(refusedPort != 0);
 
 		ConnectResult err = client.timedConnect(LOOPBACK, refusedPort, 50);
@@ -195,8 +195,8 @@ public:
 		ConnectResult res = client.timedConnect(LOOPBACK, port, 1000);
 
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
-		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.getForeignAddress());
-		CPPUNIT_ASSERT_EQUAL(port, client.getForeignPort());
+		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.peerAddress());
+		CPPUNIT_ASSERT_EQUAL(port, client.peerPort());
 
 		NET::TCPSocket session = *server.accept();;
 		CPPUNIT_ASSERT(!client.peerDisconnected());
@@ -247,7 +247,7 @@ public:
 
 		server.bind("::1", 0);
 		server.listen();
-		const unsigned short port = server.getLocalPort();
+		const unsigned short port = server.localPort();
 
 		NET::TCPSocket client(NET::IPv6);
 		// ipv4 should not work
@@ -258,8 +258,8 @@ public:
 		CPPUNIT_ASSERT_EQUAL(NET::IPv6, client.addressFamily());
 
 		NET::TCPSocket session(*server.accept());
-		CPPUNIT_ASSERT_EQUAL(std::string("::1"), client.getForeignAddress());
-		CPPUNIT_ASSERT_EQUAL(std::string("::1"), session.getForeignAddress());
+		CPPUNIT_ASSERT_EQUAL(std::string("::1"), client.peerAddress());
+		CPPUNIT_ASSERT_EQUAL(std::string("::1"), session.peerAddress());
 		CPPUNIT_ASSERT_EQUAL(NET::IPv6, session.addressFamily());
 
 		const char message[] = "IPv6 works";
@@ -289,7 +289,7 @@ public:
 			CPPUNIT_ASSERT(listener.valid());
 			CPPUNIT_ASSERT_EQUAL(passedFd, listener.nativeHandle());
 			CPPUNIT_ASSERT_EQUAL(NET::IPv4, listener.addressFamily());
-			CPPUNIT_ASSERT_EQUAL(port, listener.getLocalPort());
+			CPPUNIT_ASSERT_EQUAL(port, listener.localPort());
 
 			NET::TCPSocket client;
 			ConnectResult res = client.connect(LOOPBACK, port);

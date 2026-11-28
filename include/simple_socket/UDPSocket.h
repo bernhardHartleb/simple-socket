@@ -45,16 +45,16 @@ namespace NET
 		 *
 		 * \param buffer data to be send
 		 * \param len number of bytes to write
-		 * \param foreignAddress address to send to
-		 * \param foreignPort port number to send to
+		 * \param peerAddress address to send to
+		 * \param peerPort port number to send to
 		 * \return IOResult
 		 * \exception SocketException thrown if unable to send datagram
 		 */
-		IOResult sendTo( const void* buffer, size_t len, std::string_view foreignAddress, unsigned short foreignPort);
+		IOResult sendTo( const void* buffer, size_t len, std::string_view peerAddress, unsigned short peerPort);
 
 		//! @overload
-		IOResult sendTo( std::string_view buffer, std::string_view foreignAddress, unsigned short foreignPort)
-		{ return sendTo( buffer.data(), buffer.size(), foreignAddress, foreignPort); }
+		IOResult sendTo( std::string_view buffer, std::string_view peerAddress, unsigned short peerPort)
+		{ return sendTo( buffer.data(), buffer.size(), peerAddress, peerPort); }
 
 		/*!
 		 * Read up to len bytes data from this socket. The given buffer

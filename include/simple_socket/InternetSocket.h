@@ -27,7 +27,7 @@ namespace NET
 		*/
 		void setReuseAddress( bool enable);
 
-		//! establish a connection with the given foreign address and port
+		//! establish a connection with the given peer address and port
 		/*!
 		 * If you are using a connection oriented socket (like TCPSocket),
 		 * you have to call connect() on that socket in order to send data.
@@ -36,25 +36,25 @@ namespace NET
 		 * use the send() function like on a connection oriented socket.
 		 * If not connected, you would have to use sendTo.
 		 *
-		 * \param foreignAddress foreign address
-		 * \param foreignPort foreign
+		 * \param peerAddress peer address
+		 * \param peerPort peer
 		 * \return ConnectResult
 		 * \exception SocketException thrown if unable to establish connection
 		 */
-		ConnectResult connect( std::string_view foreignAddress, unsigned short foreignPort);
+		ConnectResult connect( std::string_view peerAddress, unsigned short peerPort);
 
-		//! establish a connection with the given foreign address and port
+		//! establish a connection with the given peer address and port
 		/*!
 		 * Provides timeout for TCP socket connection establishment.
 		 * When a timeout occurs, the OS may still continue the connection attempt
 		 * in the background. Use disconnect() or destroy the socket to avoid this.
 		 *
-		 * \param foreignAddress foreign address
-		 * \param foreignPort foreign port
+		 * \param peerAddress peer address
+		 * \param peerPort peer port
 		 * \param timeout the timeout in ms after which connect will give up and return
 		 * \exception SocketException thrown if unable to establish connection
 		 */
-		ConnectResult timedConnect( std::string_view foreignAddress, unsigned short foreignPort, int timeout);
+		ConnectResult timedConnect( std::string_view peerAddress, unsigned short peerPort, int timeout);
 
 		/*!
 		 * \overload
@@ -90,28 +90,28 @@ namespace NET
 		 * \return local address of socket
 		 * \exception SocketException thrown if fetch fails
 		 */
-		std::string getLocalAddress() const;
+		std::string localAddress() const;
 
 		/*!
 		 * Get the local port (after binding the socket).
 		 * \return local port of socket
 		 * \exception SocketException thrown if fetch fails
 		 */
-		unsigned short getLocalPort() const;
+		unsigned short localPort() const;
 
 		/*!
-		 * Get the foreign address. Call connect() before using this function.
-		 * \return foreign address or empty string when not connected
-		 * \exception SocketException thrown if unable to fetch foreign address
+		 * Get the peer address. Call connect() before using this function.
+		 * \return peer address or empty string when not connected
+		 * \exception SocketException thrown if unable to fetch peer address
 		 */
-		std::string getForeignAddress() const;
+		std::string peerAddress() const;
 
 		/*!
-		 * Get the foreign port. Call connect() before using this function.
-		 * \return foreign port or 0 when not connected
-		 * \exception SocketException thrown if unable to fetch foreign port
+		 * Get the peer port. Call connect() before using this function.
+		 * \return peer port or 0 when not connected
+		 * \exception SocketException thrown if unable to fetch peer port
 		 */
-		unsigned short getForeignPort() const;
+		unsigned short peerPort() const;
 
 		//! return wether this socket was created for IPv4 or IPv6
 		AddressFamily addressFamily() const noexcept { return m_family; }

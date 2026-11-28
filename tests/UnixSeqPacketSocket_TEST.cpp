@@ -44,7 +44,7 @@ public:
 		ConnectResult res = client.connect(serverPath);
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Unreachable, res);
 		// No peer exists before connect()
-		CPPUNIT_ASSERT_EQUAL(std::string(), client.getForeignPath());
+		CPPUNIT_ASSERT_EQUAL(std::string(), client.peerPath());
 
 		server.bind(serverPath);
 		server.listen();
@@ -54,11 +54,11 @@ public:
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
 
 		NET::UnixSeqPacketSocket session = *server.accept();
-		CPPUNIT_ASSERT_EQUAL(serverPath, server.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(clientPath, client.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(serverPath, client.getForeignPath());
-		CPPUNIT_ASSERT_EQUAL(serverPath, session.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(clientPath, session.getForeignPath());
+		CPPUNIT_ASSERT_EQUAL(serverPath, server.localPath());
+		CPPUNIT_ASSERT_EQUAL(clientPath, client.localPath());
+		CPPUNIT_ASSERT_EQUAL(serverPath, client.peerPath());
+		CPPUNIT_ASSERT_EQUAL(serverPath, session.localPath());
+		CPPUNIT_ASSERT_EQUAL(clientPath, session.peerPath());
 
 		const char message[] = "Hello Unix seqpacket";
 		IOResult sent = client.send(message, sizeof(message));
@@ -170,7 +170,7 @@ public:
 			NET::UnixSeqPacketSocket listener = NET::UnixSeqPacketSocket::adoptNativeHandle(passedFd);
 			CPPUNIT_ASSERT(listener.valid());
 			CPPUNIT_ASSERT_EQUAL(passedFd, listener.nativeHandle());
-			CPPUNIT_ASSERT_EQUAL(serverPath, listener.getLocalPath());
+			CPPUNIT_ASSERT_EQUAL(serverPath, listener.localPath());
 
 			NET::UnixSeqPacketSocket client;
 			ConnectResult res = client.connect(serverPath);

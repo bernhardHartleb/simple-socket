@@ -36,7 +36,7 @@ namespace NET
 
 		int bind( const std::vector<std::string>& localAddresses, unsigned short localPort = 0);
 
-		int connect( const std::vector<std::string>& foreignAddresses, unsigned short foreignPort = 0);
+		int connect( const std::vector<std::string>& peerAddresses, unsigned short peerPort = 0);
 
 		int state() const;
 		int notAckedData() const;

@@ -213,7 +213,7 @@ namespace NET
 		 */
 		IOResult timedReceive( void* buffer, size_t len, int timeout);
 
-		//! Disconnect and unset any foreign addresses
+		//! Disconnect and unset peer address
 		/*!
 		 * This will ungracefully abort the connection by sending an RST frame.
 		 * disconnect() should not be used under normal circumstances, as it will

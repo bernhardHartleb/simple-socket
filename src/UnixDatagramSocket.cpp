@@ -25,9 +25,9 @@ std::pair<UnixDatagramSocket, UnixDatagramSocket> UnixDatagramSocket::createPair
 	};
 }
 
-IOResult UnixDatagramSocket::sendTo( const void* buffer, size_t len, std::string_view foreignPath)
+IOResult UnixDatagramSocket::sendTo( const void* buffer, size_t len, std::string_view peerPath)
 {
-	SockAddress addr( foreignPath);
+	SockAddress addr( peerPath);
 	return SimpleSocket::sendTo( buffer, len, addr);
 }
 

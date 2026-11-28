@@ -35,7 +35,7 @@ void CANSocket::bind( std::string_view interface)
 		throw SocketException("Set of interface failed (bind)");
 }
 
-std::string CANSocket::getLocalInterface() const
+std::string CANSocket::localInterface() const
 {
 	sockaddr_can addr;
 	socklen_t addr_len = sizeof(addr);
@@ -46,7 +46,7 @@ std::string CANSocket::getLocalInterface() const
 	return getInterfaceName(addr);
 }
 
-std::string CANSocket::getForeignInterface() const
+std::string CANSocket::peerInterface() const
 {
 	sockaddr_can addr;
 	socklen_t addr_len = sizeof(addr);

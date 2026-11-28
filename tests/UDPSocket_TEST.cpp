@@ -37,8 +37,8 @@ public:
 		sender.bind(LOOPBACK, 0);
 		receiver.bind(LOOPBACK, 0);
 
-		const unsigned short senderPort = sender.getLocalPort();
-		const unsigned short receiverPort = receiver.getLocalPort();
+		const unsigned short senderPort = sender.localPort();
+		const unsigned short receiverPort = receiver.localPort();
 
 		CPPUNIT_ASSERT(senderPort != 0);
 		CPPUNIT_ASSERT(receiverPort != 0);
@@ -67,13 +67,13 @@ public:
 
 		server.bind(LOOPBACK, 0);
 
-		const unsigned short serverPort = server.getLocalPort();
+		const unsigned short serverPort = server.localPort();
 		CPPUNIT_ASSERT(serverPort != 0);
 
 		ConnectResult res = client.connect(LOOPBACK, serverPort);
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
-		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.getForeignAddress());
-		CPPUNIT_ASSERT_EQUAL(serverPort, client.getForeignPort());
+		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), client.peerAddress());
+		CPPUNIT_ASSERT_EQUAL(serverPort, client.peerPort());
 
 		const char request[] = "UDP request";
 		IOResult sent = client.send(request, sizeof(request));
@@ -111,7 +111,7 @@ public:
 		sender.bind(LOOPBACK, 0);
 		receiver.bind(LOOPBACK, 0);
 
-		const unsigned short receiverPort = receiver.getLocalPort();
+		const unsigned short receiverPort = receiver.localPort();
 		char buffer[32];
 		std::memset(buffer, 0x5a, sizeof(buffer));
 		std::string sourceAddress = "unchanged";
@@ -136,7 +136,7 @@ public:
 		CPPUNIT_ASSERT_EQUAL(IOStatus::Success, recv.status);
 		CPPUNIT_ASSERT_EQUAL(sizeof(message), recv.bytes);
 		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), sourceAddress);
-		CPPUNIT_ASSERT_EQUAL(sender.getLocalPort(), sourcePort);
+		CPPUNIT_ASSERT_EQUAL(sender.localPort(), sourcePort);
 		CPPUNIT_ASSERT(std::memcmp(message, buffer, sizeof(message)) == 0);
 	}
 
@@ -148,7 +148,7 @@ public:
 		sender.bind(LOOPBACK, 0);
 		receiver.bind(LOOPBACK, 0);
 
-		const unsigned short receiverPort = receiver.getLocalPort();
+		const unsigned short receiverPort = receiver.localPort();
 		char dummy = 'X';
 		IOResult sent = sender.sendTo(&dummy, 0, LOOPBACK, receiverPort);
 		CPPUNIT_ASSERT(sent);
@@ -163,7 +163,7 @@ public:
 		// receiveFrom() still provides the sender information, which proves
 		// that an actual datagram was received rather than a timeout.
 		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), sourceAddress);
-		CPPUNIT_ASSERT_EQUAL(sender.getLocalPort(), sourcePort);
+		CPPUNIT_ASSERT_EQUAL(sender.localPort(), sourcePort);
 		CPPUNIT_ASSERT_EQUAL('X', dummy);
 		CPPUNIT_ASSERT(!receiver.peerDisconnected());
 	}
@@ -176,7 +176,7 @@ public:
 		sender.bind(LOOPBACK, 0);
 		receiver.bind(LOOPBACK, 0);
 
-		const unsigned short receiverPort = receiver.getLocalPort();
+		const unsigned short receiverPort = receiver.localPort();
 		const char message[] =
 			"This datagram is deliberately larger than the receive buffer";
 
@@ -311,14 +311,14 @@ public:
 		CPPUNIT_ASSERT_EQUAL(static_cast<unsigned short>(54321), port);
 
 		const char payload[] = "nonblocking UDP";
-		IOResult sent = sender.sendTo(payload, sizeof(payload), LOOPBACK, receiver.getLocalPort());
+		IOResult sent = sender.sendTo(payload, sizeof(payload), LOOPBACK, receiver.localPort());
 		CPPUNIT_ASSERT_EQUAL(IOStatus::Success, sent.status);
 
 		result = receiver.timedReceiveFrom(buffer, sizeof(buffer), address, port, 1000);
 		CPPUNIT_ASSERT_EQUAL(IOStatus::Success, result.status);
 		CPPUNIT_ASSERT_EQUAL(sizeof(payload), result.bytes);
 		CPPUNIT_ASSERT_EQUAL(std::string(LOOPBACK), address);
-		CPPUNIT_ASSERT_EQUAL(sender.getLocalPort(), port);
+		CPPUNIT_ASSERT_EQUAL(sender.localPort(), port);
 		CPPUNIT_ASSERT(std::memcmp(buffer, payload, sizeof(payload)) == 0);
 	}
 
@@ -331,7 +331,7 @@ public:
 		receiver.setBlocking(false);
 
 		char dummy = 'Q';
-		IOResult sent = sender.sendTo(&dummy, 0, LOOPBACK, receiver.getLocalPort());
+		IOResult sent = sender.sendTo(&dummy, 0, LOOPBACK, receiver.localPort());
 		CPPUNIT_ASSERT_EQUAL(IOStatus::Success, sent.status);
 		CPPUNIT_ASSERT_EQUAL(size_t(0), sent.bytes);
 
@@ -340,7 +340,7 @@ public:
 		IOResult result = receiver.timedReceiveFrom(&dummy, 1, address, port, 1000);
 		CPPUNIT_ASSERT_EQUAL(IOStatus::Success, result.status);
 		CPPUNIT_ASSERT_EQUAL(size_t(0), result.bytes);
-		CPPUNIT_ASSERT_EQUAL(sender.getLocalPort(), port);
+		CPPUNIT_ASSERT_EQUAL(sender.localPort(), port);
 		CPPUNIT_ASSERT_EQUAL('Q', dummy);
 
 		result = receiver.receiveFrom(&dummy, 1, address, port);
@@ -354,7 +354,7 @@ public:
 		NET::UDPSocket receiver;
 		receiver.bind(LOOPBACK, 0);
 
-		ConnectResult res = sender.connect(LOOPBACK, receiver.getLocalPort());
+		ConnectResult res = sender.connect(LOOPBACK, receiver.localPort());
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
 		receiver.setBlocking(false);
 

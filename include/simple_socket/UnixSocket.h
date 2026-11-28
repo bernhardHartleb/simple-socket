@@ -14,11 +14,11 @@ namespace NET
 	public:
 		/*!
 		 * Establish a socket connection with the given socket
-		 * \param foreignPath the path of the remote socket
+		 * \param peerPath the path of the remote socket
 		 * \return ConnectResult
 		 * \exception SocketException thrown if unable to establish connection
 		 */
-		ConnectResult connect( std::string_view foreignPath);
+		ConnectResult connect( std::string_view peerPath);
 
 		/*!
 		 * Set the local path to the specified path
@@ -32,14 +32,14 @@ namespace NET
 		 * \return local path of socket
 		 * \exception SocketException thrown if fetch fails
 		 */
-		std::string getLocalPath() const;
+		std::string localPath() const;
 
 		/*!
-		 * Get the foreign path. Call connect() before using this function.
-		 * \return foreign path or empty string when not connected
+		 * Get the peer path. Call connect() before using this function.
+		 * \return peer path or empty string when not connected
 		 * \exception SocketException thrown if fetch fails
 		 */
-		std::string getForeignPath() const;
+		std::string peerPath() const;
 
 		//! Unix credentials of a socket peer
 		struct PeerCredentials

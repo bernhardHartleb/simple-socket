@@ -41,15 +41,15 @@ void InternetSocket::setReuseAddress( bool enable)
 		throw SocketException("Failed to set address reuse (setsockopt)");
 }
 
-ConnectResult InternetSocket::connect( std::string_view foreignAddress, unsigned short foreignPort)
+ConnectResult InternetSocket::connect( std::string_view peerAddress, unsigned short peerPort)
 {
-	SockAddress addr( m_family, foreignAddress, foreignPort);
+	SockAddress addr( m_family, peerAddress, peerPort);
 	return SimpleSocket::connect( addr);
 }
 
-ConnectResult InternetSocket::timedConnect( std::string_view foreignAddress, unsigned short foreignPort, int timeout)
+ConnectResult InternetSocket::timedConnect( std::string_view peerAddress, unsigned short peerPort, int timeout)
 {
-	SockAddress addr( m_family, foreignAddress, foreignPort);
+	SockAddress addr( m_family, peerAddress, peerPort);
 	return SimpleSocket::timedConnect( addr, timeout);
 }
 
@@ -69,7 +69,7 @@ void InternetSocket::bind( std::string_view localAddress, unsigned short localPo
 		throw SocketException("Set of local address and port failed (bind)");
 }
 
-std::string InternetSocket::getLocalAddress() const
+std::string InternetSocket::localAddress() const
 {
 	SockAddress addr;
 
@@ -79,7 +79,7 @@ std::string InternetSocket::getLocalAddress() const
 	return addr.address();
 }
 
-unsigned short InternetSocket::getLocalPort() const
+unsigned short InternetSocket::localPort() const
 {
 	SockAddress addr;
 
@@ -89,26 +89,26 @@ unsigned short InternetSocket::getLocalPort() const
 	return addr.port();
 }
 
-std::string InternetSocket::getForeignAddress() const
+std::string InternetSocket::peerAddress() const
 {
 	SockAddress addr;
 
 	if( ::getpeername( m_socket, addr.data(), addr.lengthPtr()) < 0)
 	{
 		if( errno == ENOTCONN) return {};
-		throw SocketException("Fetch of foreign address failed (getpeername)");
+		throw SocketException("Fetch of peer address failed (getpeername)");
 	}
 	return addr.address();
 }
 
-unsigned short InternetSocket::getForeignPort() const
+unsigned short InternetSocket::peerPort() const
 {
 	SockAddress addr;
 
 	if( ::getpeername( m_socket, addr.data(), addr.lengthPtr()) < 0)
 	{
 		if( errno == ENOTCONN) return 0;
-		throw SocketException("Fetch of foreign port failed (getpeername)");
+		throw SocketException("Fetch of peer port failed (getpeername)");
 	}
 	return addr.port();
 }

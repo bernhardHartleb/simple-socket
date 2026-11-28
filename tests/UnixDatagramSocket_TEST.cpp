@@ -45,8 +45,8 @@ public:
 		sender.bind(senderPath);
 		receiver.bind(receiverPath);
 
-		CPPUNIT_ASSERT_EQUAL(senderPath, sender.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(receiverPath, receiver.getLocalPath());
+		CPPUNIT_ASSERT_EQUAL(senderPath, sender.localPath());
+		CPPUNIT_ASSERT_EQUAL(receiverPath, receiver.localPath());
 
 		const char message[] = "Hello Unix datagram";
 		IOResult sent = sender.sendTo(message, sizeof(message), receiverPath);
@@ -77,17 +77,17 @@ public:
 		server.bind(serverPath);
 
 		// No peer exists before connect()
-		CPPUNIT_ASSERT_EQUAL(std::string(), client.getForeignPath());
+		CPPUNIT_ASSERT_EQUAL(std::string(), client.peerPath());
 
 		res = client.connect(serverPath);
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
 		res = server.connect(clientPath);
 		CPPUNIT_ASSERT_EQUAL(ConnectResult::Connected, res);
 
-		CPPUNIT_ASSERT_EQUAL(clientPath, client.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(serverPath, client.getForeignPath());
-		CPPUNIT_ASSERT_EQUAL(serverPath, server.getLocalPath());
-		CPPUNIT_ASSERT_EQUAL(clientPath, server.getForeignPath());
+		CPPUNIT_ASSERT_EQUAL(clientPath, client.localPath());
+		CPPUNIT_ASSERT_EQUAL(serverPath, client.peerPath());
+		CPPUNIT_ASSERT_EQUAL(serverPath, server.localPath());
+		CPPUNIT_ASSERT_EQUAL(clientPath, server.peerPath());
 
 		const char request[] = "Unix datagram request";
 		IOResult sent = client.send(request, sizeof(request));
@@ -182,7 +182,7 @@ public:
 			NET::UnixDatagramSocket socket;
 			socket.bind(path);
 
-			CPPUNIT_ASSERT_EQUAL(path, socket.getLocalPath());
+			CPPUNIT_ASSERT_EQUAL(path, socket.localPath());
 			CPPUNIT_ASSERT(::access(path.c_str(), F_OK) == 0);
 		}
 		// UnixSocket owns paths it binds and removes them during destruction
@@ -219,7 +219,7 @@ public:
 			NET::UnixDatagramSocket socket = NET::UnixDatagramSocket::adoptNativeHandle(passedFd);
 			CPPUNIT_ASSERT(socket.valid());
 			CPPUNIT_ASSERT_EQUAL(passedFd, socket.nativeHandle());
-			CPPUNIT_ASSERT_EQUAL(serverPath, socket.getLocalPath());
+			CPPUNIT_ASSERT_EQUAL(serverPath, socket.localPath());
 
 			NET::UnixDatagramSocket peer;
 			ConnectResult res = peer.connect(serverPath);

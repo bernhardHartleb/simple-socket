@@ -29,7 +29,7 @@ SCTPSocket::SCTPSocket( uint16_t numOutStreams /* = 10 */,
 int SCTPSocket::bind( const std::vector<std::string>& localAddresses, unsigned short localPort /* = 0 */)
 {
 	std::vector<sockaddr_in> dest;
-	dest.reserve(localAddresses.size());
+	dest.reserve( localAddresses.size());
 
 	for( const auto& address : localAddresses)
 	{
@@ -45,14 +45,14 @@ int SCTPSocket::bind( const std::vector<std::string>& localAddresses, unsigned s
 	return ret;
 }
 
-int SCTPSocket::connect( const std::vector<std::string>& foreignAddresses, unsigned short foreignPort /* = 0 */)
+int SCTPSocket::connect( const std::vector<std::string>& peerAddresses, unsigned short peerPort /* = 0 */)
 {
 	std::vector<sockaddr_in> dest;
-	dest.reserve(foreignAddresses.size());
+	dest.reserve( peerAddresses.size());
 
-	for( const auto& address : foreignAddresses)
+	for( const auto& address : peerAddresses)
 	{
-		SockAddress addr( AddressFamily::IPv4, address, foreignPort);
+		SockAddress addr( AddressFamily::IPv4, address, peerPort);
 		sockaddr_in native{};
 		std::memcpy( &native, addr.data(), sizeof(native));
 		dest.push_back(native);

@@ -36,7 +36,7 @@ public:
 		m_events.add(m_listener.nativeHandle(), NET::EventLoop::Read,
 			[this](int, NET::EventLoop::Events flags) { onAccept(flags); });
 
-		std::cout << "Listening on 127.0.0.1:" << m_listener.getLocalPort() << "\n";
+		std::cout << "Listening on 127.0.0.1:" << m_listener.localPort() << "\n";
 	}
 
 	void run() { m_events.run(); }

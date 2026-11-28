@@ -63,8 +63,8 @@ public:
 		sender.bind(INTERFACE);
 		receiver.bind(INTERFACE);
 
-		CPPUNIT_ASSERT_EQUAL(std::string(INTERFACE), sender.getLocalInterface());
-		CPPUNIT_ASSERT_EQUAL(std::string(INTERFACE), receiver.getLocalInterface());
+		CPPUNIT_ASSERT_EQUAL(std::string(INTERFACE), sender.localInterface());
+		CPPUNIT_ASSERT_EQUAL(std::string(INTERFACE), receiver.localInterface());
 
 		const ::canid_t extid = (0x10000000 & CAN_EFF_MASK) | CAN_EFF_FLAG;
 		const ::can_frame sent = makeFrame(extid, {0x10, 0x20, 0x30, 0x40});

@@ -44,15 +44,15 @@ namespace NET
 		 *
 		 * \param buffer data to be send
 		 * \param len number of bytes to write
-		 * \param foreignPath filename of the datagram socket the data should be sent to
+		 * \param peerPath filename of the datagram socket the data should be sent to
 		 * \return IOResult
 		 * \exception SocketException thrown if unable to send datagram
 		 */
-		IOResult sendTo( const void* buffer, size_t len, std::string_view foreignPath);
+		IOResult sendTo( const void* buffer, size_t len, std::string_view peerPath);
 
 		//! @overload
-		IOResult sendTo( std::string_view buffer, std::string_view foreignPath)
-		{ return sendTo( buffer.data(), buffer.size(), foreignPath); }
+		IOResult sendTo( std::string_view buffer, std::string_view peerPath)
+		{ return sendTo( buffer.data(), buffer.size(), peerPath); }
 
 		/*!
 		 * Read read up to len bytes data from this socket. The given

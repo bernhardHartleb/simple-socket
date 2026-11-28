@@ -29,14 +29,14 @@ namespace NET
 		 * \return local interface of socket
 		 * \exception SocketException thrown if fetch fails
 		 */
-		std::string getLocalInterface() const;
+		std::string localInterface() const;
 
 		/*!
-		 * Get the foreign interface. Call connect() before using this function.
-		 * \return foreign interface
+		 * Get the peer interface. Call connect() before using this function.
+		 * \return peer interface
 		 * \exception SocketException thrown if fetch fails
 		 */
-		std::string getForeignInterface() const;
+		std::string peerInterface() const;
 
 		//! format canid_t into string for logs
 		static std::string formatCANID( ::canid_t can_id);
