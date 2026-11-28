@@ -145,12 +145,16 @@ EventLoop::TimerId EventLoop::runEvery( std::chrono::milliseconds interval, Time
 
 EventLoop::TimerId EventLoop::runAfter( std::chrono::milliseconds delay, std::function<void()> callback)
 {
+	if (!callback) throw std::invalid_argument("EventLoop: empty timer callback");
+
 	return addTimer( delay, std::chrono::milliseconds(0),
 		[callback = std::move(callback)]( std::uint64_t) { callback(); });
 }
 
 EventLoop::TimerId EventLoop::runEvery( std::chrono::milliseconds interval, std::function<void()> callback)
 {
+	if (!callback) throw std::invalid_argument("EventLoop: empty timer callback");
+
 	return addTimer( interval, interval,
 		[callback = std::move(callback)]( std::uint64_t) { callback(); });
 }
