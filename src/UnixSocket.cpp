@@ -88,6 +88,10 @@ UnixSocket::PeerCredentials UnixSocket::peerCredentials() const
 	if( ::getsockopt( m_socket, SOL_SOCKET, SO_PEERCRED, &creds, &len) < 0)
 		throw SocketException("Fetch of SO_PEERCRED failed (getsockopt)");
 
+	if( creds.uid == static_cast<uid_t>(-1) ||
+	    creds.gid == static_cast<gid_t>(-1))
+		throw SocketException("Peer credentials unavailable", false);
+
 	return { creds.pid, creds.uid, creds.gid };
 #else
 #error "Peer credentials not implemented for this platform"
