@@ -61,6 +61,7 @@ namespace NET
 		DestinationUnavailable
 	};
 
+	//! Status and number of bytes tranferred by an IO operation
 	/*!
 	 * Success
 	 *  bytes is meaningful, including zero

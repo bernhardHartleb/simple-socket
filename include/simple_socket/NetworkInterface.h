@@ -10,6 +10,7 @@
 
 namespace NET
 {
+	//! Parameters of a single network address entry
 	struct NetworkAddressInfo
 	{
 		std::string name;
@@ -42,7 +43,7 @@ namespace NET
 	 */
 	std::vector<NetworkInterface> getNetworkInterfaces();
 
-
+	//! Basic network interface operations
 	class NetworkInterface
 	{
 	public:

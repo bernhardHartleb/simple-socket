@@ -13,9 +13,11 @@
 
 namespace NET
 {
-	// Single-threaded Linux epoll dispatcher.
-	// Owns only its internal epoll/eventfd and timerfd handles.
-	// Only stop() is cross-thread safe.
+	//! Single-threaded Linux epoll dispatcher
+	/*!
+	 * Owns only its internal epoll/eventfd and timerfd handles.
+	 * Only stop() is cross-thread safe.
+	 */
 	class EventLoop final
 	{
 	public:
