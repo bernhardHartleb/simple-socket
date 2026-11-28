@@ -52,6 +52,10 @@ namespace NET
 		 */
 		IOResult sendTo( const void* buffer, size_t len, std::string_view foreignAddress, unsigned short foreignPort);
 
+		//! @overload
+		IOResult sendTo( std::string_view buffer, std::string_view foreignAddress, unsigned short foreignPort)
+		{ return sendTo( buffer.data(), buffer.size(), foreignAddress, foreignPort); }
+
 		/*!
 		 * Read up to len bytes data from this socket. The given buffer
 		 * is where the data will be placed.

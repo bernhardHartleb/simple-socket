@@ -156,6 +156,10 @@ namespace NET
 		 */
 		IOResult send( const void* buffer, size_t len);
 
+		//! @overload
+		IOResult send( std::string_view buffer)
+		{ return send( buffer.data(), buffer.size()); }
+
 		//! receive data from a bound socket
 		/*!
 		 * receive() can only be used on a socket that called bind() or
@@ -331,6 +335,10 @@ namespace NET
 		 */
 		IOResult sendAll( const void* buffer, size_t len);
 
+		//! @overload
+		IOResult sendAll( std::string_view buffer)
+		{ return sendAll( buffer.data(), buffer.size()); }
+
 		//! receive exactly the requested amount unless the peer disconnects
 		/*!
 		 * receiveAll() repeatedly calls receive() until len bytes have been
@@ -350,11 +358,6 @@ namespace NET
 		//! allows a subclass to create a new socket
 		SimpleSocket( int domain, int type, int protocol);
 
-		//! used to safely adopt internal socket descriptor
-		struct AdoptSocketTag {};
-		//! allows a subclass to take ownership of an existing socket
-		SimpleSocket( AdoptSocketTag, int sockfd, int type);
-
 		//! protected destructor to avoid delete via base class
 		~SimpleSocket() noexcept;
 
@@ -363,6 +366,11 @@ namespace NET
 		SimpleSocket& operator=( SimpleSocket&& other) noexcept;
 
 		//! \cond internal
+
+		//! used to safely adopt internal socket descriptor
+		struct AdoptSocketTag {};
+		//! allows a subclass to take ownership of an existing socket
+		SimpleSocket( AdoptSocketTag, int sockfd, int type);
 
 		//! sendTo for datagram sockets
 		IOResult sendTo( const void* buffer, size_t len, const SockAddress& addr);
