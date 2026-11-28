@@ -51,10 +51,10 @@ int main()
         server.listen();
 
         std::cout << "Waiting for a client...\n";
+
         NET::TCPSocket client = *server.accept();
 
-        const char message[] = "hello from simple-socket";
-        NET::IOResult sent = client.sendAll(message, sizeof(message) - 1);
+        auto sent = client.sendAll("hello from simple-socket");
 
         if (sent.status == NET::IOStatus::PeerDisconnected)
         {
@@ -70,6 +70,30 @@ int main()
         std::cerr << e.what() << '\n';
         return 1;
     }
+}
+```
+
+Event loop:
+
+```cpp
+#include <simple_socket/EventLoop.h>
+#include <iostream>
+
+using namespace std::chrono_literals;
+
+int main()
+{
+    NET::EventLoop events;
+
+    events.runEvery( 1s, [] {
+        std::cout << "Heartbeat\n";
+    });
+
+    events.runAfter( 5s, [&] {
+        events.stop();
+    });
+
+    events.run();
 }
 ```
 
