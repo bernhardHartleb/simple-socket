@@ -49,19 +49,19 @@ namespace NET
 		void modify( int fd, Events interests);
 		void remove( int fd); // Idempotent, including inside callbacks.
 
-		// Owned timers (CLOCK_MONOTONIC); delay/interval must be positive.
-		// One-shot timers are removed automatically after their callback,
-		// unless rearmed during callback execution.
-		// Timer IDs are not file descriptors. Timer methods are event-loop-thread only.
+		//! Schedule a callback for execution after the specified delay.
+		//! One-shot timers are removed automatically after their callback,
+		//! unless restarted during callback execution.
 		TimerId runAfter( std::chrono::milliseconds delay, TimerCallback callback);
-		TimerId runEvery( std::chrono::milliseconds interval, TimerCallback callback);
-
-		//! @overload
+		//! \overload
 		TimerId runAfter( std::chrono::milliseconds delay, std::function<void()> callback);
 
-		//! @overload
+		//! Schedule a callback for repeated execution at the specified interval
+		TimerId runEvery( std::chrono::milliseconds interval, TimerCallback callback);
+		//! \overload
 		TimerId runEvery( std::chrono::milliseconds interval, std::function<void()> callback);
 
+		// Timer methods are event-loop-thread only
 		void restartTimer( TimerId id); // Reuse the most recently configured delay.
 		void restartTimer( TimerId id, std::chrono::milliseconds delay);
 		void removeTimer( TimerId id); // Idempotent, including inside callbacks.
