@@ -380,6 +380,9 @@ int EventLoop::wait(int timeoutMs)
 			const auto ms = std::chrono::ceil<std::chrono::milliseconds>(remaining).count();
 			waitMs = static_cast<int>(std::min<decltype(ms)>(ms, INT_MAX));
 		}
+		// do not block when deferred work is waiting
+		if (!m_deferred.empty()) waitMs = 0;
+
 		count = ::epoll_wait(m_epollFd, m_ready.data(), static_cast<int>(m_ready.size()), waitMs);
 		if (count < 0)
 		{
