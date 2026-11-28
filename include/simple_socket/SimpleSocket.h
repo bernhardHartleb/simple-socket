@@ -299,7 +299,7 @@ namespace NET
 		 * \param backlog requested pending connection queue size
 		 * \exception SocketException
 		 */
-		void listen( int backlog = 128);
+		void listen( int backlog = 64);
 
 		//! check if a previously started connected attempt is finished
 		/*!
