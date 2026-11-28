@@ -38,33 +38,39 @@ namespace NET
 		explicit EventLoop(int batchSize = 64);
 		~EventLoop() noexcept;
 
-		EventLoop(const EventLoop&) = delete;
-		EventLoop& operator=(const EventLoop&) = delete;
-		EventLoop(EventLoop&&) = delete;
-		EventLoop& operator=(EventLoop&&) = delete;
+		EventLoop( const EventLoop&) = delete;
+		EventLoop& operator=( const EventLoop&) = delete;
+		EventLoop( EventLoop&&) = delete;
+		EventLoop& operator=( EventLoop&&) = delete;
 
 		// The watched fd must remain open until remove(fd). Only the caller owns it.
 		// Call these from the event-loop thread, including from callbacks.
-		void add(int fd, Events interests, Callback callback);
-		void modify(int fd, Events interests);
-		void remove(int fd); // Idempotent, including inside callbacks.
+		void add( int fd, Events interests, Callback callback);
+		void modify( int fd, Events interests);
+		void remove( int fd); // Idempotent, including inside callbacks.
 
 		// Owned timers (CLOCK_MONOTONIC); delay/interval must be positive.
 		// One-shot timers are removed automatically after their callback,
 		// unless rearmed during callback execution.
 		// Timer IDs are not file descriptors. Timer methods are event-loop-thread only.
-		TimerId addOneShotTimer(std::chrono::milliseconds delay, TimerCallback callback);
-		TimerId addPeriodicTimer(std::chrono::milliseconds interval, TimerCallback callback);
+		TimerId runAfter( std::chrono::milliseconds delay, TimerCallback callback);
+		TimerId runEvery( std::chrono::milliseconds interval, TimerCallback callback);
 
-		void restartTimer(TimerId id); // Reuse the most recently configured delay.
-		void restartTimer(TimerId id, std::chrono::milliseconds delay);
-		void removeTimer(TimerId id); // Idempotent, including inside callbacks.
+		//! @overload
+		TimerId runAfter( std::chrono::milliseconds delay, std::function<void()> callback);
+
+		//! @overload
+		TimerId runEvery( std::chrono::milliseconds interval, std::function<void()> callback);
+
+		void restartTimer( TimerId id); // Reuse the most recently configured delay.
+		void restartTimer( TimerId id, std::chrono::milliseconds delay);
+		void removeTimer( TimerId id); // Idempotent, including inside callbacks.
 
 		// Queue an idle-phase callback (FIFO). Single-threaded, including callbacks.
 		// Deferred callbacks run after ready I/O/timers, not recursively. Callbacks
 		// deferred by another deferred callback run in a later wait() cycle.
 		// An eventfd write wakes epoll even if no external fd is ready.
-		void defer(std::function<void()> callback);
+		void defer( std::function<void()> callback);
 
 		// Returns number of kernel notifications. A zero timeout always attempts epoll once.
 		// Negative timeout means wait indefinitely. EINTR does not extend the deadline.
@@ -92,9 +98,9 @@ namespace NET
 			std::uint64_t version = 0;
 		};
 
-		TimerId addTimer(std::chrono::milliseconds delay,
-		                 std::chrono::milliseconds interval,
-		                 TimerCallback callback);
+		TimerId addTimer( std::chrono::milliseconds delay,
+		                  std::chrono::milliseconds interval,
+		                  TimerCallback callback);
 		void dispatchTimer(TimerId id);
 		void dispatchDeferred();
 

@@ -72,7 +72,7 @@ EventLoop::~EventLoop() noexcept
 	::close(m_epollFd);
 }
 
-void EventLoop::add(int fd, Events interests, Callback callback)
+void EventLoop::add( int fd, Events interests, Callback callback)
 {
 	if (fd < 0 || !callback)
 		throw std::invalid_argument("EventLoop: invalid fd or callback");
@@ -104,7 +104,7 @@ void EventLoop::add(int fd, Events interests, Callback callback)
 	}
 }
 
-void EventLoop::modify(int fd, Events interests)
+void EventLoop::modify( int fd, Events interests)
 {
 	const auto it = m_byFd.find(fd);
 	if (it == m_byFd.end())
@@ -118,7 +118,7 @@ void EventLoop::modify(int fd, Events interests)
 		throw std::system_error(errno, std::generic_category(), "epoll_ctl MOD");
 }
 
-void EventLoop::remove(int fd)
+void EventLoop::remove( int fd)
 {
 	auto it = m_byFd.find(fd);
 	if (it == m_byFd.end()) return;
@@ -133,14 +133,26 @@ void EventLoop::remove(int fd)
 	m_byFd.erase(it);
 }
 
-EventLoop::TimerId EventLoop::addOneShotTimer(std::chrono::milliseconds delay, TimerCallback callback)
+EventLoop::TimerId EventLoop::runAfter( std::chrono::milliseconds delay, TimerCallback callback)
 {
-	return addTimer(delay, std::chrono::milliseconds(0), std::move(callback));
+	return addTimer( delay, std::chrono::milliseconds(0), std::move(callback));
 }
 
-EventLoop::TimerId EventLoop::addPeriodicTimer(std::chrono::milliseconds interval, TimerCallback callback)
+EventLoop::TimerId EventLoop::runEvery( std::chrono::milliseconds interval, TimerCallback callback)
 {
-	return addTimer(interval, interval, std::move(callback));
+	return addTimer( interval, interval, std::move(callback));
+}
+
+EventLoop::TimerId EventLoop::runAfter( std::chrono::milliseconds delay, std::function<void()> callback)
+{
+	return addTimer( delay, std::chrono::milliseconds(0),
+		[callback = std::move(callback)]( std::uint64_t) { callback(); });
+}
+
+EventLoop::TimerId EventLoop::runEvery( std::chrono::milliseconds interval, std::function<void()> callback)
+{
+	return addTimer( interval, interval,
+		[callback = std::move(callback)]( std::uint64_t) { callback(); });
 }
 
 EventLoop::TimerId EventLoop::addTimer(
@@ -184,7 +196,7 @@ EventLoop::TimerId EventLoop::addTimer(
 	return id;
 }
 
-void EventLoop::restartTimer(TimerId id)
+void EventLoop::restartTimer( TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end())
@@ -193,7 +205,7 @@ void EventLoop::restartTimer(TimerId id)
 	restartTimer(id, it->second.delay);
 }
 
-void EventLoop::restartTimer(TimerId id, std::chrono::milliseconds delay)
+void EventLoop::restartTimer( TimerId id, std::chrono::milliseconds delay)
 {
 	if (delay.count() <= 0)
 		throw std::invalid_argument("EventLoop: delay must be positive");
@@ -215,7 +227,7 @@ void EventLoop::restartTimer(TimerId id, std::chrono::milliseconds delay)
 	++it->second.version;
 }
 
-void EventLoop::removeTimer(TimerId id)
+void EventLoop::removeTimer( TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end()) return;
@@ -225,7 +237,7 @@ void EventLoop::removeTimer(TimerId id)
 	m_timers.erase(it);
 }
 
-void EventLoop::dispatchTimer(TimerId id)
+void EventLoop::dispatchTimer( TimerId id)
 {
 	const auto it = m_timers.find(id);
 	if (it == m_timers.end()) return;
@@ -260,7 +272,7 @@ void EventLoop::dispatchTimer(TimerId id)
 	finish();
 }
 
-void EventLoop::defer(std::function<void()> callback)
+void EventLoop::defer( std::function<void()> callback)
 {
 	if (!callback)
 		throw std::invalid_argument("EventLoop: empty defer callback");

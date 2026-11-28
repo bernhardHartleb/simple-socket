@@ -72,11 +72,11 @@ public:
 		NET::EventLoop ev;
 		int calls = 0;
 		NET::EventLoop::TimerId first = 0;
-		first = ev.addOneShotTimer(10ms, [&](std::uint64_t n) {
+		first = ev.runAfter(10ms, [&](std::uint64_t n) {
 			CPPUNIT_ASSERT_EQUAL(std::uint64_t{1}, n);
 			++calls;
 			ev.removeTimer(first);
-			ev.addOneShotTimer(10ms, [&](std::uint64_t m) {
+			ev.runAfter(10ms, [&](std::uint64_t m) {
 				CPPUNIT_ASSERT_EQUAL(std::uint64_t{1}, m);
 				++calls;
 			});
@@ -94,7 +94,7 @@ public:
 		NET::EventLoop ev;
 		NET::EventLoop::TimerId recurring = 0;
 		int hits = 0;
-		recurring = ev.addPeriodicTimer(10ms, [&](std::uint64_t n) {
+		recurring = ev.runEvery(10ms, [&](std::uint64_t n) {
 			CPPUNIT_ASSERT(n >= 1);
 			++hits;
 			if (hits == 3)
@@ -112,7 +112,7 @@ public:
 	{
 		NET::EventLoop ev;
 		int calls = 0;
-		auto id = ev.addOneShotTimer(10ms, [&](std::uint64_t) { ++calls; });
+		auto id = ev.runAfter(10ms, [&](std::uint64_t) { ++calls; });
 		ev.removeTimer(id);
 		ev.removeTimer(id);
 
@@ -125,7 +125,7 @@ public:
 	{
 		NET::EventLoop ev;
 		std::uint64_t observed = 0;
-		auto id = ev.addPeriodicTimer(5ms, [&](std::uint64_t n) { observed = n; });
+		auto id = ev.runEvery(5ms, [&](std::uint64_t n) { observed = n; });
 		std::this_thread::sleep_for(55ms);
 
 		CPPUNIT_ASSERT(ev.wait(0) > 0);
@@ -158,7 +158,7 @@ public:
 	{
 		NET::EventLoop ev;
 		int callbacks = 0;
-		ev.addOneShotTimer(10ms, [&](std::uint64_t) {
+		ev.runAfter(10ms, [&](std::uint64_t) {
 			++callbacks;
 			ev.stop();
 		});
@@ -171,8 +171,8 @@ public:
 	void testInvalidTimerRequests()
 	{
 		NET::EventLoop ev;
-		CPPUNIT_ASSERT_THROW(ev.addOneShotTimer(0ms, [](std::uint64_t) {}), std::invalid_argument);
-		CPPUNIT_ASSERT_THROW(ev.addPeriodicTimer(-1ms, [](std::uint64_t) {}), std::invalid_argument);
+		CPPUNIT_ASSERT_THROW(ev.runAfter(0ms, [](std::uint64_t) {}), std::invalid_argument);
+		CPPUNIT_ASSERT_THROW(ev.runEvery(-1ms, [](std::uint64_t) {}), std::invalid_argument);
 	}
 
 	// A callback can remove another descriptor already reported
@@ -252,7 +252,7 @@ public:
 		int hits = 0;
 		NET::EventLoop::TimerId id = 0;
 
-		id = ev.addOneShotTimer(3ms, [&](std::uint64_t count) {
+		id = ev.runAfter(3ms, [&](std::uint64_t count) {
 			CPPUNIT_ASSERT(count >= 1);
 			if (++hits < 4) ev.restartTimer(id, 3ms);
 		});
@@ -267,7 +267,7 @@ public:
 	{
 		NET::EventLoop ev;
 		int calls = 0;
-		const auto id = ev.addOneShotTimer(80ms, [&](std::uint64_t) { ++calls; });
+		const auto id = ev.runAfter(80ms, [&](std::uint64_t) { ++calls; });
 
 		std::this_thread::sleep_for(10ms);
 		ev.restartTimer(id, 80ms);
@@ -280,7 +280,7 @@ public:
 	{
 		NET::EventLoop ev;
 		int calls = 0;
-		const auto id = ev.addPeriodicTimer(3ms, [&](std::uint64_t) { ++calls; });
+		const auto id = ev.runEvery(3ms, [&](std::uint64_t) { ++calls; });
 
 		CPPUNIT_ASSERT(ev.wait(200) > 0);
 		CPPUNIT_ASSERT_EQUAL(1, calls);
@@ -298,7 +298,7 @@ public:
 	{
 		NET::EventLoop ev;
 		int calls = 0;
-		const auto id = ev.addOneShotTimer(2ms, [&](std::uint64_t) {
+		const auto id = ev.runAfter(2ms, [&](std::uint64_t) {
 			++calls;
 			throw std::runtime_error("timer failure");
 		});
@@ -313,7 +313,7 @@ public:
 	{
 		NET::EventLoop ev;
 		CPPUNIT_ASSERT_THROW(ev.restartTimer(999), std::out_of_range);
-		const auto id = ev.addOneShotTimer(30ms, [](std::uint64_t) {});
+		const auto id = ev.runAfter(30ms, [](std::uint64_t) {});
 		CPPUNIT_ASSERT_THROW(ev.restartTimer(id, 0ms), std::invalid_argument);
 		ev.removeTimer(id);
 		CPPUNIT_ASSERT_THROW(ev.defer({}), std::invalid_argument);
@@ -339,7 +339,7 @@ public:
 		ev.resetStop();
 
 		int calls = 0;
-		ev.addOneShotTimer(2ms, [&](std::uint64_t) { ++calls; ev.stop(); });
+		ev.runAfter(2ms, [&](std::uint64_t) { ++calls; ev.stop(); });
 		ev.run();
 		CPPUNIT_ASSERT_EQUAL(1, calls);
 	}
@@ -373,7 +373,7 @@ public:
 		NET::EventLoop handler;
 		int observed = 0;
 
-		handler.addPeriodicTimer( std::chrono::milliseconds(1),
+		handler.runEvery( std::chrono::milliseconds(1),
 			[&handler, &observed, count = 0](std::uint64_t) mutable
 			{
 				observed = ++count;
