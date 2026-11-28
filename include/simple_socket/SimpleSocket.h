@@ -101,11 +101,11 @@ namespace NET
 	};
 
 	//! direction to close for a stream socket
-	enum ShutdownDirection
+	enum class ShutdownDirection
 	{
-		STOP_RECEIVE,    ///< disable all variants of receive() on the socket, send calls still work
-		STOP_SEND,       ///< disable all variants of send() on the socket, receive calls still work
-		STOP_BOTH        ///< disable all send() and receive() calls on the socket
+		Receive,    ///< disable all variants of receive() on the socket, send calls still work
+		Send,       ///< disable all variants of send() on the socket, receive calls still work
+		Both        ///< disable all send() and receive() calls on the socket
 	};
 
 	//! \cond internal

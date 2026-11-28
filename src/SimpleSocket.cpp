@@ -245,9 +245,9 @@ void SimpleSocket::shutdown( ShutdownDirection type)
 	int how = 0;
 	switch(type)
 	{
-	case STOP_RECEIVE: how = SHUT_RD; break;
-	case STOP_SEND:    how = SHUT_WR; break;
-	case STOP_BOTH:    how = SHUT_RDWR; break;
+	case ShutdownDirection::Receive: how = SHUT_RD; break;
+	case ShutdownDirection::Send:    how = SHUT_WR; break;
+	case ShutdownDirection::Both:    how = SHUT_RDWR; break;
 	}
 
 	if( ::shutdown( m_socket, how) < 0)

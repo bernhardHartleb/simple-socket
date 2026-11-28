@@ -47,7 +47,7 @@ int main()
 
 		// Gracefully signal that no more data will be sent
 		// The socket could still receive data after this call
-		session.shutdown(NET::STOP_SEND);
+		session.shutdown(NET::ShutdownDirection::Send);
 
 		std::cout << "Successfully sent " << sent.bytes << " bytes.\n";
 	}

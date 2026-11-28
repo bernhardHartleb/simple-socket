@@ -133,7 +133,7 @@ public:
 		CPPUNIT_ASSERT(!session.peerDisconnected());
 
 		// try send after shutdown
-		session.shutdown(NET::STOP_BOTH);
+		session.shutdown(NET::ShutdownDirection::Both);
 		char dummy = 0;
 		IOResult sent = session.send( &dummy, sizeof(dummy));
 		CPPUNIT_ASSERT_EQUAL(IOStatus::PeerDisconnected, sent.status);
@@ -223,7 +223,7 @@ public:
 		CPPUNIT_ASSERT(!session.peerDisconnected());
 
 		// Send a FIN while retaining the client socket itself
-		client.shutdown(NET::STOP_SEND);
+		client.shutdown(NET::ShutdownDirection::Send);
 
 		char buffer[16];
 		IOResult ret = session.timedReceive(buffer, sizeof(buffer), 1000);
