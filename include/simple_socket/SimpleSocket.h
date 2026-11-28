@@ -61,32 +61,18 @@ namespace NET
 		DestinationUnavailable
 	};
 
-	//! Status and number of bytes tranferred by an IO operation
+	//! Result of an I/O operation
 	/*!
-	 * Success
-	 *  bytes is meaningful, including zero
-	 *
-	 * WouldBlock
-	 *  bytes == 0
-	 *  only produced when socket is non-blocking
-	 *
-	 * Timeout
-	 *  bytes == 0
-	 *
-	 * PeerDisconnected
-	 *  bytes tranferred by the operation
-	 *  only produced for connection-oriented sockets
-	 *
-	 * DestinationUnavailable
-	 *  bytes == 0
-	 *  primarily datagram semantics
-	 */
+	* bytes contains the number of bytes transferred, regardless
+	* of status. Operations such as sendAll() and receiveAll()
+	* may report partial progress even if status is not Success.
+	*/
 	struct [[nodiscard]] IOResult
 	{
 		IOStatus status;
 		size_t bytes;
 
-		//! simple check for successfull IO
+		//! check whether the operation completed successfully
 		explicit operator bool() const noexcept { return status == IOStatus::Success; }
 	};
 
