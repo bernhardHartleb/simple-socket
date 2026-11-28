@@ -7,7 +7,6 @@ const char multicast_group[] = "239.255.0.1";
 const unsigned short multicast_port = 47777;
 
 const char send_msg[] = "Welcome to our multicast group!";
-const int send_len = sizeof(send_msg) - 1;
 
 int main()
 {
@@ -26,7 +25,7 @@ int main()
 	// TTL 0 keeps packets self-contained on the local host
 	send_socket.setMulticastTTL(0);
 	// Send to group
-	NET::IOResult sent = send_socket.sendTo(send_msg, send_len, multicast_group, multicast_port);
+	NET::IOResult sent = send_socket.sendTo(send_msg, multicast_group, multicast_port);
 	static_cast<void>(sent);
 
 	std::array<char, 256> buffer{};

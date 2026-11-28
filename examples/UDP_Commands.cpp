@@ -37,7 +37,7 @@ static int runServer()
 static int sendCommand(const std::string& command)
 {
 	NET::UDPSocket socket;
-	NET::IOResult result = socket.sendTo(command.data(), command.size(), LOOPBACK, PORT);
+	NET::IOResult result = socket.sendTo(command, LOOPBACK, PORT);
 	if (result) std::cout << "Sent command: " << command << std::endl;
 	return 0;
 }

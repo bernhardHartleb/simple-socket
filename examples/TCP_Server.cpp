@@ -3,7 +3,6 @@
 #include <iostream>
 
 const char hello_msg[] = "The quick brown fox jumps over the lazy dog";
-const size_t hello_len = sizeof(hello_msg) - 1;
 
 int main()
 {
@@ -12,7 +11,6 @@ int main()
 	NET::TCPSocket server_socket;
 	// Allows server to bind again while stale connections are waiting
 	server_socket.setReuseAddress(true);
-
 	// Listen locally on the given port
 	server_socket.bind("127.0.0.1", 47777);
 	server_socket.listen();
@@ -37,7 +35,7 @@ int main()
 		          << session.peerPort() << "\n";
 
 		// sendAll() keeps sending until the complete buffer was handled
-		NET::IOResult sent = session.sendAll(hello_msg, hello_len);
+		NET::IOResult sent = session.sendAll(hello_msg);
 
 		if (sent.status == NET::IOStatus::PeerDisconnected)
 		{
