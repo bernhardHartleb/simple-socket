@@ -108,11 +108,6 @@ namespace NET
 		Both        ///< disable all send() and receive() calls on the socket
 	};
 
-	//! \cond internal
-	//! data type used by transmit and receive functions
-	typedef void raw_type;
-	//! \endcond
-
 	//! A socket representing a basic communication endpoint
 	/*!
 	 * All sockets must inherit from this class.

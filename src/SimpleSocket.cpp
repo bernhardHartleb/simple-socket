@@ -107,7 +107,7 @@ IOResult SimpleSocket::send( const void* buffer, size_t len)
 	// do not generate SIGPIPE on closed connection
 	flags |= MSG_NOSIGNAL;
 #endif
-	ssize_t ret = TEMP_FAILURE_RETRY (::send( m_socket, (const raw_type*) buffer, len, flags));
+	ssize_t ret = TEMP_FAILURE_RETRY (::send( m_socket, buffer, len, flags));
 	if( ret >= 0)
 		return { IOStatus::Success, static_cast<size_t>(ret) };
 
@@ -119,7 +119,7 @@ IOResult SimpleSocket::send( const void* buffer, size_t len)
 
 IOResult SimpleSocket::sendTo( const void* buffer, size_t len, const SockAddress& addr)
 {
-	ssize_t ret = TEMP_FAILURE_RETRY (::sendto( m_socket, (const raw_type*)buffer, len, 0, addr.data(), addr.length()));
+	ssize_t ret = TEMP_FAILURE_RETRY (::sendto( m_socket, buffer, len, 0, addr.data(), addr.length()));
 	if( ret >= 0)
 		return { IOStatus::Success, static_cast<size_t>(ret) };
 
@@ -135,7 +135,7 @@ IOResult SimpleSocket::sendTo( const void* buffer, size_t len, const SockAddress
 
 IOResult SimpleSocket::receive( void* buffer, size_t len)
 {
-	ssize_t ret = TEMP_FAILURE_RETRY (::recv( m_socket, (raw_type*) buffer, len, 0));
+	ssize_t ret = TEMP_FAILURE_RETRY (::recv( m_socket, buffer, len, 0));
 	if( ret > 0)
 		return { IOStatus::Success, static_cast<size_t>(ret) };
 
@@ -158,7 +158,7 @@ IOResult SimpleSocket::receive( void* buffer, size_t len)
 
 IOResult SimpleSocket::receiveFrom( void* buffer, size_t len, SockAddress& addr)
 {
-	ssize_t ret = TEMP_FAILURE_RETRY (::recvfrom( m_socket, (raw_type*)buffer, len, 0, addr.data(), addr.lengthPtr()));
+	ssize_t ret = TEMP_FAILURE_RETRY (::recvfrom( m_socket, buffer, len, 0, addr.data(), addr.lengthPtr()));
 	if( ret < 0)
 	{
 		auto status = detail::classifyIoError( errno, m_connectionOriented);

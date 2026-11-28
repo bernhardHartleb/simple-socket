@@ -32,13 +32,13 @@ IOResult CANRawSocket::sendTo( const ::can_frame& frame, std::string_view interf
 	addr.can_family = AF_CAN;
 	addr.can_ifindex = getInterfaceIndex(interface);
 
-	return SimpleSocket::sendTo( (const void*)&frame, sizeof(frame), SockAddress(addr));
+	return SimpleSocket::sendTo( (const void*) &frame, sizeof(frame), SockAddress(addr));
 }
 
 IOResult CANRawSocket::receiveFrom( ::can_frame& frame, std::string& interface)
 {
 	SockAddress addr;
-	IOResult res = SimpleSocket::receiveFrom( (void*)&frame, sizeof(frame), addr);
+	IOResult res = SimpleSocket::receiveFrom( (void*) &frame, sizeof(frame), addr);
 	if( res.status == IOStatus::Success)
 	{
 		interface = getInterfaceName(addr.canAddress());
