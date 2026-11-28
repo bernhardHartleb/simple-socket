@@ -85,6 +85,7 @@ endif()
 ### Library
 
 add_library(simple-socket STATIC ${SIMPLE_SOCKET_SOURCES})
+add_library(simple-socket::simple-socket ALIAS simple-socket)
 
 # Compatibility for old unnamespaced target
 if(NOT TARGET network)
@@ -134,13 +135,17 @@ if(SIMPLE_SOCKET_HAVE_UNIX)
 	target_compile_definitions(simple-socket PRIVATE $<$<PLATFORM_ID:Linux>:_GNU_SOURCE=1>)
 endif()
 
+if(SIMPLE_SOCKET_HAVE_EPOLL)
+	target_compile_definitions(simple-socket PUBLIC SIMPLE_SOCKET_HAVE_EPOLL)
+endif()
+
 if(SIMPLE_SOCKET_HAVE_CAN)
 	target_compile_definitions(simple-socket PUBLIC SIMPLE_SOCKET_HAVE_CAN)
 endif()
 
 if(SIMPLE_SOCKET_HAVE_SCTP)
 	target_compile_definitions(simple-socket PUBLIC SIMPLE_SOCKET_HAVE_SCTP)
-	target_include_directories(simple-socket PRIVATE ${SCTP_INCLUDE_DIR})
+	target_include_directories(simple-socket PUBLIC ${SCTP_INCLUDE_DIR})
 	target_link_libraries(simple-socket PRIVATE ${SCTP_LIBRARY})
 endif()
 
@@ -169,5 +174,7 @@ if(SIMPLE_SOCKET_BUILD_DOCS)
 			COMMENT "Generating simple-socket API documentation"
 			VERBATIM
 		)
+    else()
+        message(STATUS "Doxygen not found, documentation disabled")
 	endif()
 endif()
