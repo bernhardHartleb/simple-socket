@@ -78,12 +78,12 @@ public:
 			list.begin(), list.end(), &checkLoopback);
 
 		CPPUNIT_ASSERT( loopback != list.end());
-		CPPUNIT_ASSERT( 1400 < loopback->getMTU());
-		CPPUNIT_ASSERT_EQUAL( std::string("127.0.0.1"), loopback->getInterfaceAddress());
-		CPPUNIT_ASSERT_EQUAL( std::string("255.0.0.0"), loopback->getNetmask());
-		CPPUNIT_ASSERT_EQUAL( std::string("0.0.0.0"),   loopback->getBroadcastAddress());
-		CPPUNIT_ASSERT_EQUAL( std::string("127.0.0.1"), loopback->getDestinationAddress());
-		CPPUNIT_ASSERT_EQUAL( std::string(""),          loopback->getHardwareAddress());
+		CPPUNIT_ASSERT( 1400 < loopback->mtu());
+		CPPUNIT_ASSERT_EQUAL( std::string("127.0.0.1"), loopback->address());
+		CPPUNIT_ASSERT_EQUAL( std::string("255.0.0.0"), loopback->netmask());
+		CPPUNIT_ASSERT_EQUAL( std::string("0.0.0.0"),   loopback->broadcastAddress());
+		CPPUNIT_ASSERT_EQUAL( std::string("127.0.0.1"), loopback->destinationAddress());
+		CPPUNIT_ASSERT_EQUAL( std::string(""),          loopback->hardwareAddress());
 	}
 
 	void getHardwareAddress()
@@ -94,7 +94,7 @@ public:
 
 		// assumes there is a real interface with hwaddr
 		CPPUNIT_ASSERT( interface != list.end());
-		const auto mac = interface->getHardwareAddress();
+		const auto mac = interface->hardwareAddress();
 		CPPUNIT_ASSERT( mac.size() == 17);
 	}
 };

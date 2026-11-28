@@ -129,7 +129,7 @@ NetworkInterface::NetworkInterface( std::string_view interface)
 : interface(interface)
 {}
 
-std::string NetworkInterface::getInterfaceAddress() const
+std::string NetworkInterface::address() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -141,7 +141,7 @@ std::string NetworkInterface::getInterfaceAddress() const
 	return inet_ntoa( ipv4Address(ifr.ifr_addr));
 }
 
-void NetworkInterface::setInterfaceAddress( std::string_view address)
+void NetworkInterface::setAddress( std::string_view address)
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -152,7 +152,7 @@ void NetworkInterface::setInterfaceAddress( std::string_view address)
 		throw SocketException("ioctl failed (setInterfaceAddress)");
 }
 
-std::string NetworkInterface::getBroadcastAddress() const
+std::string NetworkInterface::broadcastAddress() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -175,7 +175,7 @@ void NetworkInterface::setBroadcastAddress( std::string_view address)
 		throw SocketException("ioctl failed (setBroadcastAddress)");
 }
 
-std::string NetworkInterface::getNetmask() const
+std::string NetworkInterface::netmask() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -198,7 +198,7 @@ void NetworkInterface::setNetmask( std::string_view address)
 		throw SocketException("ioctl failed (setNetmask)");
 }
 
-std::string NetworkInterface::getDestinationAddress() const
+std::string NetworkInterface::destinationAddress() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -221,7 +221,7 @@ void NetworkInterface::setDestinationAddress( std::string_view address)
 		throw SocketException("ioctl failed (setDestinationAddress)");
 }
 
-int NetworkInterface::getMTU() const
+int NetworkInterface::mtu() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);
@@ -245,7 +245,7 @@ void NetworkInterface::setMTU( int mtu)
 		throw SocketException("ioctl failed (setMTU)");
 }
 
-std::string NetworkInterface::getHardwareAddress() const
+std::string NetworkInterface::hardwareAddress() const
 {
 	struct ifreq ifr;
 	assign_ifreq( ifr, interface);

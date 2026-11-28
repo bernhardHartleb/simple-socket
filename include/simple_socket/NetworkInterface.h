@@ -55,14 +55,14 @@ namespace NET
 		* Returns empty string if the interface it not up or not with
 		* an IP address.
 		*/
-		std::string getInterfaceAddress() const;
+		std::string address() const;
 
 		//! Set the IPv4 address of the given network interface
 		/*!
 		* Call may throw if unable to set IP address (non Ethernet
 		* interface, etc.)
 		*/
-		void setInterfaceAddress( std::string_view address);
+		void setAddress( std::string_view address);
 
 		//! Return the IPv4 broadcast address of the given network interface
 		/*!
@@ -72,7 +72,7 @@ namespace NET
 		*
 		* \return the broadcast address formatted as an ip address
 		*/
-		std::string getBroadcastAddress() const;
+		std::string broadcastAddress() const;
 
 		//! Set the IPv4 broadcast address of the given network interface
 		/*!
@@ -88,7 +88,7 @@ namespace NET
 		* Returns empty string if the interface has no netmask
 		* configured (if interface is down) or can't have one (bluetooth)
 		*/
-		std::string getNetmask() const;
+		std::string netmask() const;
 
 		//! Set the IPv4 netmask of the given network interface
 		/*!
@@ -104,7 +104,7 @@ namespace NET
 		* Returns empty string if the interface has no destination address
 		* configured (if interface is down) or can't have one (bluetooth)
 		*/
-		std::string getDestinationAddress() const;
+		std::string destinationAddress() const;
 
 		//! Set the IPv4 destination address of the given network interface
 		/*!
@@ -119,7 +119,7 @@ namespace NET
 		/*!
 		* Returns 0 on error.
 		*/
-		int getMTU() const;
+		int mtu() const;
 
 		//! Set the MTU (Maximum Transmission Unit) of the given network interface in bytes
 		/*!
@@ -133,7 +133,7 @@ namespace NET
 		/*!
 		* Returns empty string on failure.
 		*/
-		std::string getHardwareAddress() const;
+		std::string hardwareAddress() const;
 
 	private:
 		std::string interface;

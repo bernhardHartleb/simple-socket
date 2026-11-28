@@ -62,11 +62,11 @@ int print()
 	for(const auto& i : ifs)
 	{
 		std::cout << i.name() << ":" << "\n";
-		std::cout << "\t" << "mtu " << i.getMTU() << "\n";
-		std::cout << "\t" << "inet " << i.getInterfaceAddress() << " ";
-		std::cout         << "netmask " << i.getNetmask() << " ";
-		std::cout         << "broadcast " << i.getBroadcastAddress() << "\n";
-		std::cout << "\t" << "ether " << i.getHardwareAddress() << std::endl;
+		std::cout << "\t" << "mtu " << i.mtu() << "\n";
+		std::cout << "\t" << "inet " << i.address() << " ";
+		std::cout         << "netmask " << i.netmask() << " ";
+		std::cout         << "broadcast " << i.broadcastAddress() << "\n";
+		std::cout << "\t" << "ether " << i.hardwareAddress() << std::endl;
 	}
 	return 0;
 }
@@ -81,7 +81,7 @@ int configure(const std::string& interface, const std::string& setting, const st
 		if(setting == "mtu") {
 			nwi.setMTU(std::stoi(val));
 		} else if(setting == "address") {
-			nwi.setInterfaceAddress(val);
+			nwi.setAddress(val);
 		} else if(setting == "broadcast") {
 			nwi.setBroadcastAddress(val);
 		} else if(setting == "netmask") {
