@@ -77,8 +77,9 @@ namespace NET
 		void removeTimer( TimerId id);
 
 		//! Queue an idle-phase callback (FIFO).
-		//! Deferred callbacks run after ready I/O. Single-threaded, including callbacks.
+		//! Deferred callbacks run after ready I/O.
 		//! Callbacks deferred by another deferred callback run in a later wait() cycle.
+		//! Single-threaded, including callbacks.
 		void defer( std::function<void()> callback);
 
 		//! Returns number of kernel notifications.
@@ -93,9 +94,9 @@ namespace NET
 		//! Stop remains requested until reset.
 		void stop() noexcept;
 
-		// Explicitly allow a later run(). Call only after prior run()/wait() finishes,
-		// with no concurrent stop() request. All dispatch operations, including
-		// run(), wait(), and resetStop(), must remain on one thread; do not nest them.
+		//! Explicitly allow a later run(). Call only after prior run()/wait() finishes,
+		//! with no concurrent stop() request. All dispatch operations, including
+		//! run(), wait(), and resetStop(), must remain on one thread; do not nest them.
 		void resetStop();
 
 	private:
