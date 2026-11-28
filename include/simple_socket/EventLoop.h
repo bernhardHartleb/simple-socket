@@ -45,11 +45,15 @@ namespace NET
 		EventLoop( EventLoop&&) = delete;
 		EventLoop& operator=( EventLoop&&) = delete;
 
-		// The watched fd must remain open until remove(fd). Only the caller owns it.
 		// Call these from the event-loop thread, including from callbacks.
+
+		//! Does not take ownership of the descriptor.
+		//! The watched fd must remain open until remove().
 		void add( int fd, Events interests, Callback callback);
+		//! Change interests of the fd
 		void modify( int fd, Events interests);
-		void remove( int fd); // Idempotent, including inside callbacks.
+		//! Safe from callbacks and idempotent
+		void remove( int fd);
 
 		//! Schedule a callback for execution after the specified delay.
 		//! One-shot timers are removed automatically after their callback,
@@ -64,25 +68,29 @@ namespace NET
 		TimerId runEvery( std::chrono::milliseconds interval, std::function<void()> callback);
 
 		// Timer methods are event-loop-thread only
-		void restartTimer( TimerId id); // Reuse the most recently configured delay.
-		void restartTimer( TimerId id, std::chrono::milliseconds delay);
-		void removeTimer( TimerId id); // Idempotent, including inside callbacks.
 
-		// Queue an idle-phase callback (FIFO). Single-threaded, including callbacks.
-		// Deferred callbacks run after ready I/O/timers, not recursively. Callbacks
-		// deferred by another deferred callback run in a later wait() cycle.
-		// An eventfd write wakes epoll even if no external fd is ready.
+		//! Reuse the most recently configured delay
+		void restartTimer( TimerId id);
+		//! Changes the next expiration delay, not the periodic interval
+		void restartTimer( TimerId id, std::chrono::milliseconds delay);
+		//! Safe from callbacks and idempotent
+		void removeTimer( TimerId id);
+
+		//! Queue an idle-phase callback (FIFO).
+		//! Deferred callbacks run after ready I/O. Single-threaded, including callbacks.
+		//! Callbacks deferred by another deferred callback run in a later wait() cycle.
 		void defer( std::function<void()> callback);
 
-		// Returns number of kernel notifications. A zero timeout always attempts epoll once.
-		// Negative timeout means wait indefinitely. EINTR does not extend the deadline.
+		//! Returns number of kernel notifications.
+		//! A zero timeout always attempts epoll once.
+		//! Negative timeout means wait indefinitely. EINTR does not extend the deadline.
 		int wait(int timeoutMs = -1);
 
-		// Keeps waiting for new events until stopped
+		//! Keeps waiting for new events until stopped
 		void run();
 
-		// May be called from another thread to interrupt run()/wait(-1).
-		// Does not make registration or timer methods thread-safe.
+		//! May be called from another thread to interrupt run()/wait(-1).
+		//! Stop remains requested until reset.
 		void stop() noexcept;
 
 		// Explicitly allow a later run(). Call only after prior run()/wait() finishes,

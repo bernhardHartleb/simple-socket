@@ -18,7 +18,7 @@ int main()
 	// Periodic heartbeat. The callback receives the number of expirations
 	// accumulated since the previous read, even when the application is busy.
 	const auto heartbeat = events.runEvery(500ms, [](std::uint64_t expirations) {
-		std::cout << "heartbeat (" << expirations << " expiration)\n";
+		std::cout << "heartbeat (" << expirations << " expirations)\n";
 	});
 
 	int tick = 0;

@@ -12,7 +12,7 @@
 
 class EchoServer
 {
-	// Maximum number of unset application buffer per client
+	// Maximum number of pending output bytes per client
 	static constexpr std::size_t MaxPending = 256 * 1024;
 
 	struct Client
