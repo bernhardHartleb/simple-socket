@@ -21,6 +21,7 @@ class UnixStreamSocket_TEST : public CppUnit::TestFixture
 	CPPUNIT_TEST(testGracefulShutdown);
 	CPPUNIT_TEST(testSocketPathOwnership);
 	CPPUNIT_TEST(testAdoptNativeHandle);
+	CPPUNIT_TEST(testPeerCredentials);
 	CPPUNIT_TEST_SUITE_END();
 
 private:
@@ -262,6 +263,19 @@ public:
 		CPPUNIT_ASSERT_THROW(auto t = NET::UnixStreamSocket::adoptNativeHandle(passedFd),  NET::SocketException);
 		CPPUNIT_ASSERT(systemdOwned.valid());
 		CPPUNIT_ASSERT(::access(serverPath.c_str(), F_OK) == 0);
+	}
+
+	void testPeerCredentials()
+	{
+		auto [first, second] = NET::UnixStreamSocket::createPair();
+		auto cred = first.peerCredentials();
+
+		CPPUNIT_ASSERT_EQUAL( ::getpid(), cred.pid);
+		CPPUNIT_ASSERT_EQUAL( ::geteuid(), cred.uid);
+		CPPUNIT_ASSERT_EQUAL( ::getegid(), cred.gid);
+
+		NET::UnixStreamSocket unconnected;
+		CPPUNIT_ASSERT_THROW(unconnected.peerCredentials(), NET::SocketException);
 	}
 };
 
