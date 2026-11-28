@@ -17,8 +17,9 @@ Functions for DNS resolution and limited network interface management are includ
 - Peer-disconnect detection for connected sockets
 - Native descriptor adoption and duplication (e.g. socket activation)
 - Hostname and service resolution
-- Network-address and network-interface utilities
-- Optional SocketCAN and SCTP support
+- Network-address and interface utilities
+- Optional SocketCAN support
+- Experimental SCTP support
 - CMake build, unit tests and example programs
 
 ## Design choices
