@@ -50,6 +50,14 @@ namespace NET
 		*/
 		void setNoDelay( bool enable);
 
+		/*!
+		* Enable or disable TCP KeepAlive
+		*
+		* \param enable true to enable keepalive
+		* \exception SocketException if changing the option fails
+		*/
+		void setKeepAlive( bool enable);
+
 		//! wait for another socket to connect
 		/*!
 		 * accept() is used to create TCP server applications.

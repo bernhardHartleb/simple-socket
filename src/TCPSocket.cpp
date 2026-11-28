@@ -24,6 +24,13 @@ void TCPSocket::setNoDelay( bool enable)
 		throw SocketException("Failed to set TCP_NODELAY (setsockopt)");
 }
 
+void TCPSocket::setKeepAlive( bool enable)
+{
+	const int value = enable;
+	if( ::setsockopt( m_socket, SOL_SOCKET, SO_KEEPALIVE, &value, sizeof(value)) < 0)
+		throw SocketException("Failed to set SO_KEEPALIVE (setsockopt)");
+}
+
 std::optional<TCPSocket> TCPSocket::accept() const
 {
 	int ret = SimpleSocket::accept();
