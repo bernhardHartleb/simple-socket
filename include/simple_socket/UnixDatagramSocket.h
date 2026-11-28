@@ -50,7 +50,7 @@ namespace NET
 		 */
 		IOResult sendTo( const void* buffer, size_t len, std::string_view peerPath);
 
-		//! @overload
+		//! \overload
 		IOResult sendTo( std::string_view buffer, std::string_view peerPath)
 		{ return sendTo( buffer.data(), buffer.size(), peerPath); }
 

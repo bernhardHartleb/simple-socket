@@ -151,7 +151,7 @@ namespace NET
 		 */
 		IOResult send( const void* buffer, size_t len);
 
-		//! @overload
+		//! \overload
 		IOResult send( std::string_view buffer)
 		{ return send( buffer.data(), buffer.size()); }
 
@@ -330,7 +330,7 @@ namespace NET
 		 */
 		IOResult sendAll( const void* buffer, size_t len);
 
-		//! @overload
+		//! \overload
 		IOResult sendAll( std::string_view buffer)
 		{ return sendAll( buffer.data(), buffer.size()); }
 

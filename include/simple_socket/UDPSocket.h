@@ -52,7 +52,7 @@ namespace NET
 		 */
 		IOResult sendTo( const void* buffer, size_t len, std::string_view peerAddress, unsigned short peerPort);
 
-		//! @overload
+		//! \overload
 		IOResult sendTo( std::string_view buffer, std::string_view peerAddress, unsigned short peerPort)
 		{ return sendTo( buffer.data(), buffer.size(), peerAddress, peerPort); }
 
