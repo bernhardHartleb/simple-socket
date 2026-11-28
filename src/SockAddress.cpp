@@ -117,6 +117,18 @@ SockAddress::SockAddress( std::string_view path)
 	store( addr, length);
 }
 
+#ifdef SIMPLE_SOCKET_HAVE_CAN
+SockAddress::SockAddress( const sockaddr_can& address)
+{
+	store( address, sizeof(address));
+}
+
+const sockaddr_can& SockAddress::canAddress() const noexcept
+{
+	return reinterpret_cast<const sockaddr_can&>(m_storage);
+}
+#endif
+
 SockAddress::SockAddress( const sockaddr* address)
 {
 	if( address == nullptr)
@@ -131,6 +143,11 @@ SockAddress::SockAddress( const sockaddr* address)
 		case AF_INET6:
 			size = static_cast<socklen_t>(sizeof(sockaddr_in6));
 			break;
+#ifdef SIMPLE_SOCKET_HAVE_CAN
+		case AF_CAN:
+			size = static_cast<socklen_t>(sizeof(sockaddr_can));
+			break;
+#endif
 		default:
 			throw SocketException("Unsupported address family", false);
 	}

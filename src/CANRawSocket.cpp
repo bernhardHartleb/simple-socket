@@ -4,7 +4,6 @@
 #include <sys/socket.h>
 #include <linux/can.h>
 #include <linux/can/raw.h>
-#include <cstring>
 
 using namespace NET;
 
@@ -29,14 +28,11 @@ IOResult CANRawSocket::timedReceive( ::can_frame& frame, int timeout)
 
 IOResult CANRawSocket::sendTo( const ::can_frame& frame, std::string_view interface)
 {
-	sockaddr_can destAddr;
-	destAddr.can_family = AF_CAN;
-	destAddr.can_ifindex = getInterfaceIndex(interface);
+	sockaddr_can addr = {};
+	addr.can_family = AF_CAN;
+	addr.can_ifindex = getInterfaceIndex(interface);
 
-	SockAddress addr;
-	std::memcpy( addr.data(), &destAddr, addr.length());
-
-	return SimpleSocket::sendTo( (const void*)&frame, sizeof(frame), addr);
+	return SimpleSocket::sendTo( (const void*)&frame, sizeof(frame), SockAddress(addr));
 }
 
 IOResult CANRawSocket::receiveFrom( ::can_frame& frame, std::string& interface)
@@ -45,9 +41,7 @@ IOResult CANRawSocket::receiveFrom( ::can_frame& frame, std::string& interface)
 	IOResult res = SimpleSocket::receiveFrom( (void*)&frame, sizeof(frame), addr);
 	if( res.status == IOStatus::Success)
 	{
-		sockaddr_can clientAddr;
-		std::memcpy( &clientAddr, addr.data(), sizeof(clientAddr));
-		interface = getInterfaceName(clientAddr);
+		interface = getInterfaceName(addr.canAddress());
 	}
 	return res;
 }

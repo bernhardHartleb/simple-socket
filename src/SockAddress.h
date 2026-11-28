@@ -8,6 +8,9 @@
 #include <string>
 
 #include <sys/socket.h>
+#ifdef SIMPLE_SOCKET_HAVE_CAN
+#include <linux/can.h>
+#endif
 
 namespace NET
 {
@@ -28,6 +31,13 @@ namespace NET
 
 		// Unix filesystem pathname
 		explicit SockAddress( std::string_view path);
+
+		#ifdef SIMPLE_SOCKET_HAVE_CAN
+		// CAN interface index
+		explicit SockAddress( const sockaddr_can& address);
+
+		const sockaddr_can& canAddress() const noexcept;
+		#endif
 
 		// Copy a native socket address
 		explicit SockAddress( const sockaddr* address);
