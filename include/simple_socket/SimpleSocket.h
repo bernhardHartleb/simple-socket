@@ -94,7 +94,7 @@ namespace NET
 	{
 		Connected,   ///< the connection is established
 		InProgress,  ///< the attempt is still pending, check again with finishConnect()
-		Timeout,     ///< the attempt failed with timeout and was given up
+		Timeout,     ///< the attempt failed due to network timeout and was given up
 		Refused,     ///< the peer refused the connection
 		Aborted,     ///< the connection attempt was aborted or reset
 		Unreachable  ///< no route to the host or network

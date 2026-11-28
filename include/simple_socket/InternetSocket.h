@@ -47,7 +47,11 @@ namespace NET
 		/*!
 		 * Provides timeout for TCP socket connection establishment.
 		 * When a timeout occurs, the OS may still continue the connection attempt
-		 * in the background. Use disconnect() or destroy the socket to avoid this.
+		 * in the background. Use disconnect() or destroy the socket to stop the attempt.
+		 *
+		 * If the waiting timeout expires while the connection attempt
+		 * is still pending, InProgress is returned.
+		 * Use finishConnect() to continue waiting for completion.
 		 *
 		 * \param peerAddress peer address
 		 * \param peerPort peer port
