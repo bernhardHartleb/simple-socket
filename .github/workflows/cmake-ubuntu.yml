@@ -26,21 +26,31 @@ jobs:
     name: ${{ matrix.compiler.name }}
     
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+    - name: Checkout
+      uses: actions/checkout@v7
 
-    - name: Install libcppunit
-      run: sudo apt-get update ; sudo apt-get install -y build-essential clang cmake libcppunit-dev
+    - name: Install dependencies
+      run: sudo apt-get update ; sudo apt-get install -y clang cmake libcppunit-dev libsctp-dev
+
+    - name: Setup virtual CAN interface
+      run: |
+        sudo modprobe vcan
+        sudo ip link add dev vcan0 type vcan
+        sudo ip link set up vcan0
 
     - name: Configure CMake
       env:
         CC: ${{ matrix.compiler.cc }}
         CXX: ${{ matrix.compiler.cxx }}
-      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+      run: |
+        cmake -B build \
+          -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}} \
+          -DSIMPLE_SOCKET_ENABLE_CAN=ON \
+          -DSIMPLE_SOCKET_ENABLE_SCTP=ON
 
     - name: Build
-      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}} --parallel
+      run: cmake --build build --parallel
 
     - name: Test
-      working-directory: ${{github.workspace}}/build
-      run: ctest -C ${{env.BUILD_TYPE}} --output-on-failure
+      working-directory: build
+      run: ctest --output-on-failure --timeout 20
