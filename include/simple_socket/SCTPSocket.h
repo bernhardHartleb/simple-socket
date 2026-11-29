@@ -5,6 +5,7 @@
 
 #include <netinet/in.h>
 #include <netinet/sctp.h>
+#include <cstdint>
 #include <vector>
 #include <optional>
 
@@ -47,8 +48,8 @@ namespace NET
 		std::string primaryAddress() const;
 
 		using SimpleSocket::send;
-		IOResult send( const void* data, size_t length, uint16_t stream, unsigned ttl = 0, unsigned context = 0, unsigned ppid = 0,
-			abortFlag abort = KEEPALIVE, switchAddressFlag switchAddr = KEEP_PRIMARY);
+		IOResult send( const void* data, size_t length, uint16_t stream, unsigned ttl = 0, unsigned context = 0,
+			unsigned ppid = 0, abortFlag abort = KEEPALIVE, switchAddressFlag switchAddr = KEEP_PRIMARY);
 
 		IOResult sendUnordered( const void* data, size_t length, uint16_t stream, unsigned ttl = 0, unsigned context = 0,
 			unsigned ppid = 0, abortFlag abort = KEEPALIVE, switchAddressFlag switchAddr = KEEP_PRIMARY);

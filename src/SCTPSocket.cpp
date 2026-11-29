@@ -104,7 +104,8 @@ std::string SCTPSocket::primaryAddress() const
 IOResult SCTPSocket::send( const void* data, size_t length, uint16_t stream, unsigned ttl /* = 0 */, unsigned context /* = 0 */,
 	unsigned ppid /* = 0 */, abortFlag abort /* = KEEPALIVE */, switchAddressFlag switchAddr /* = KEEP_PRIMARY */)
 {
-	int ret = sctp_sendmsg( m_socket, data, length, nullptr, 0, ppid, abort + switchAddr, stream, ttl, context);
+	const auto flags = uint32_t(abort) | uint32_t(switchAddr);
+	int ret = sctp_sendmsg( m_socket, data, length, nullptr, 0, ppid, flags, stream, ttl, context);
 	if( ret >= 0)
 		return { IOStatus::Success, static_cast<size_t>(ret) };
 
@@ -117,7 +118,8 @@ IOResult SCTPSocket::send( const void* data, size_t length, uint16_t stream, uns
 IOResult SCTPSocket::sendUnordered( const void* data, size_t length, uint16_t stream, unsigned ttl /* = 0 */, unsigned context /* = 0 */,
 	unsigned ppid /* = 0 */, abortFlag abort /* = KEEPALIVE */, switchAddressFlag switchAddr /* = KEEP_PRIMARY */)
 {
-	int ret = sctp_sendmsg( m_socket, data, length, nullptr, 0, ppid, abort + switchAddr + SCTP_UNORDERED, stream, ttl, context);
+	const auto flags = uint32_t(abort) | uint32_t(switchAddr) | SCTP_UNORDERED;
+	int ret = sctp_sendmsg( m_socket, data, length, nullptr, 0, ppid, flags, stream, ttl, context);
 	if( ret >= 0)
 		return { IOStatus::Success, static_cast<size_t>(ret) };
 
@@ -130,7 +132,7 @@ IOResult SCTPSocket::sendUnordered( const void* data, size_t length, uint16_t st
 IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream)
 {
 	struct sctp_sndrcvinfo info;
-	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, nullptr);
+	int ret = sctp_recvmsg( m_socket, data, maxLen, nullptr, nullptr, &info, nullptr);
 	if( ret < 0)
 	{
 		auto status = detail::classifyIoError( errno, m_connectionOriented);
@@ -149,7 +151,7 @@ IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream)
 IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream, receiveFlag& flag)
 {
 	struct sctp_sndrcvinfo info;
-	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, nullptr);
+	int ret = sctp_recvmsg( m_socket, data, maxLen, nullptr, nullptr, &info, nullptr);
 	if( ret < 0)
 	{
 		auto status = detail::classifyIoError( errno, m_connectionOriented);
