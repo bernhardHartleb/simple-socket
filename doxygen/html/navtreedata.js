@@ -25,9 +25,9 @@
 var NAVTREE =
 [
   [ "simple-socket library", "index.html", [
-    [ "Overview", "index.html#Overview", null ],
+    [ "Overview", "index.html#overview", null ],
     [ "Design choices", "index.html#design", null ],
-    [ "License", "index.html#License", null ],
+    [ "License", "index.html#license", null ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
       [ "Namespace Members", "namespacemembers.html", [
@@ -60,10 +60,10 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "CANRawSocket_8h.html",
-"classNET_1_1InternetSocket.html#a26f996c198c949e2d1e4f48bc4cb7086",
-"classNET_1_1SimpleSocket.html#aa60b710b1f6b259013a6520eeaa7bdb5",
-"classNET_1_1UnixDatagramSocket.html#aa775ebaa641ab843ddf4b27f62bd1652",
-"namespaceNET.html#a6234637576bbb2ec0600642d629c2104"
+"classNET_1_1InternetSocket.html#a05b8d7a1cfa458e7e4e79acb80185077",
+"classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7",
+"classNET_1_1UnixDatagramSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7",
+"classNET_1_1UnixStreamSocket.html#ad1c5da36fdd720816fb8f162aa59798d"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

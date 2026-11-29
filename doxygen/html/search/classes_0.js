@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['adoptsockettag_0',['AdoptSocketTag',['../structNET_1_1SimpleSocket_1_1AdoptSocketTag.html',1,'NET::SimpleSocket']]]
+  ['canrawsocket_0',['CANRawSocket',['../classNET_1_1CANRawSocket.html',1,'NET']]],
+  ['cansocket_1',['CANSocket',['../classNET_1_1CANSocket.html',1,'NET']]]
 ];

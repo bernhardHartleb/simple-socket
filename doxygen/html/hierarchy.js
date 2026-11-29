@@ -1,7 +1,6 @@
 var hierarchy =
 [
-    [ "NET::SimpleSocket::AdoptSocketTag", "structNET_1_1SimpleSocket_1_1AdoptSocketTag.html", null ],
-    [ "NET::EventHandler", "classNET_1_1EventHandler.html", null ],
+    [ "NET::EventLoop", "classNET_1_1EventLoop.html", null ],
     [ "std::exception", null, [
       [ "NET::SocketException", "classNET_1_1SocketException.html", null ]
     ] ],

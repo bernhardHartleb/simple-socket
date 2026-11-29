@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -123,9 +123,9 @@ $(function() {
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#ab8f974436436d784ba31ebfe018f47a6">   25</a></span>        <span class="keywordtype">void</span> <a class="code hl_function" href="classNET_1_1CANSocket.html#ab8f974436436d784ba31ebfe018f47a6">bind</a>( std::string_view interface = <span class="stringliteral">&quot;&quot;</span>);</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#a9c9f15ac61d64157b72cfc5f304250d4">   32</a></span>        std::string <a class="code hl_function" href="classNET_1_1CANSocket.html#a9c9f15ac61d64157b72cfc5f304250d4">getLocalInterface</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#a3f21222a2993eba8c1a6c9b6c69f3f24">   32</a></span>        std::string <a class="code hl_function" href="classNET_1_1CANSocket.html#a3f21222a2993eba8c1a6c9b6c69f3f24">localInterface</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span></div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#a9a47199304879a7f1678b79fe2b89062">   39</a></span>        std::string <a class="code hl_function" href="classNET_1_1CANSocket.html#a9a47199304879a7f1678b79fe2b89062">getForeignInterface</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#afacc465140636f376e6a811c33f97194">   39</a></span>        std::string <a class="code hl_function" href="classNET_1_1CANSocket.html#afacc465140636f376e6a811c33f97194">peerInterface</a>() <span class="keyword">const</span>;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="classNET_1_1CANSocket.html#a3386868ba797bab0274bb63d695f3cf9">   42</a></span>        <span class="keyword">static</span> std::string <a class="code hl_function" href="classNET_1_1CANSocket.html#a3386868ba797bab0274bb63d695f3cf9">formatCANID</a>( ::canid_t can_id);</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
@@ -148,13 +148,13 @@ $(function() {
 <div class="ttc" id="aclassNET_1_1CANSocket_html_a01df4a7d5b3d2bc4a3de1ebdbdebb3a9"><div class="ttname"><a href="classNET_1_1CANSocket.html#a01df4a7d5b3d2bc4a3de1ebdbdebb3a9">NET::CANSocket::getInterfaceIndex</a></div><div class="ttdeci">int getInterfaceIndex(std::string_view interface) const</div><div class="ttdoc">get CAN interface index from interface name</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_a3386868ba797bab0274bb63d695f3cf9"><div class="ttname"><a href="classNET_1_1CANSocket.html#a3386868ba797bab0274bb63d695f3cf9">NET::CANSocket::formatCANID</a></div><div class="ttdeci">static std::string formatCANID(::canid_t can_id)</div><div class="ttdoc">format canid_t into string for logs</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_a3783ba8e70d75565168d69ea256261e4"><div class="ttname"><a href="classNET_1_1CANSocket.html#a3783ba8e70d75565168d69ea256261e4">NET::CANSocket::operator=</a></div><div class="ttdeci">CANSocket &amp; operator=(CANSocket &amp;&amp;other) noexcept</div></div>
+<div class="ttc" id="aclassNET_1_1CANSocket_html_a3f21222a2993eba8c1a6c9b6c69f3f24"><div class="ttname"><a href="classNET_1_1CANSocket.html#a3f21222a2993eba8c1a6c9b6c69f3f24">NET::CANSocket::localInterface</a></div><div class="ttdeci">std::string localInterface() const</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_a49071668c2a51fa440685a5dc015d268"><div class="ttname"><a href="classNET_1_1CANSocket.html#a49071668c2a51fa440685a5dc015d268">NET::CANSocket::connect</a></div><div class="ttdeci">void connect(std::string_view interface=&quot;&quot;)</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_a759a0e67663e9b99b0e13e677430d90e"><div class="ttname"><a href="classNET_1_1CANSocket.html#a759a0e67663e9b99b0e13e677430d90e">NET::CANSocket::getInterfaceName</a></div><div class="ttdeci">std::string getInterfaceName(const sockaddr_can &amp;addr) const</div><div class="ttdoc">get CAN interface name from socket address structure</div></div>
-<div class="ttc" id="aclassNET_1_1CANSocket_html_a9a47199304879a7f1678b79fe2b89062"><div class="ttname"><a href="classNET_1_1CANSocket.html#a9a47199304879a7f1678b79fe2b89062">NET::CANSocket::getForeignInterface</a></div><div class="ttdeci">std::string getForeignInterface() const</div></div>
-<div class="ttc" id="aclassNET_1_1CANSocket_html_a9c9f15ac61d64157b72cfc5f304250d4"><div class="ttname"><a href="classNET_1_1CANSocket.html#a9c9f15ac61d64157b72cfc5f304250d4">NET::CANSocket::getLocalInterface</a></div><div class="ttdeci">std::string getLocalInterface() const</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_aa76782cf0199f135df53c2d5bd85f8a6"><div class="ttname"><a href="classNET_1_1CANSocket.html#aa76782cf0199f135df53c2d5bd85f8a6">NET::CANSocket::CANSocket</a></div><div class="ttdeci">CANSocket(CANSocket &amp;&amp;other) noexcept</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_aa9e02c05f49a4b09329526cf8b5051dd"><div class="ttname"><a href="classNET_1_1CANSocket.html#aa9e02c05f49a4b09329526cf8b5051dd">NET::CANSocket::CANSocket</a></div><div class="ttdeci">CANSocket(int type, int protocol)</div><div class="ttdoc">allows a subclass to create new socket</div></div>
 <div class="ttc" id="aclassNET_1_1CANSocket_html_ab8f974436436d784ba31ebfe018f47a6"><div class="ttname"><a href="classNET_1_1CANSocket.html#ab8f974436436d784ba31ebfe018f47a6">NET::CANSocket::bind</a></div><div class="ttdeci">void bind(std::string_view interface=&quot;&quot;)</div></div>
+<div class="ttc" id="aclassNET_1_1CANSocket_html_afacc465140636f376e6a811c33f97194"><div class="ttname"><a href="classNET_1_1CANSocket.html#afacc465140636f376e6a811c33f97194">NET::CANSocket::peerInterface</a></div><div class="ttdeci">std::string peerInterface() const</div></div>
 <div class="ttc" id="aclassNET_1_1SimpleSocket_html_a53ccfa544aa458e821fcbb1c6979fd62"><div class="ttname"><a href="classNET_1_1SimpleSocket.html#a53ccfa544aa458e821fcbb1c6979fd62">NET::SimpleSocket::SimpleSocket</a></div><div class="ttdeci">SimpleSocket(const SimpleSocket &amp;)=delete</div></div>
 <div class="ttc" id="anamespaceNET_html"><div class="ttname"><a href="namespaceNET.html">NET</a></div><div class="ttdef"><b>Definition</b> <a href="CANRawSocket_8h_source.html#l00006">CANRawSocket.h:7</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

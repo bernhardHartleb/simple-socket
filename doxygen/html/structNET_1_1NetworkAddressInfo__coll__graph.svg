@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title=" ">
+<g id="a_Node000001"><a xlink:title="Parameters of a single network address entry.">
 <polygon fill="#999999" stroke="#666666" points="130,-20 0,-20 0,0 130,0 130,-20"/>
 <text xml:space="preserve" text-anchor="middle" x="65" y="-6.5" font-family="Helvetica,sans-Serif" font-size="10.00">NET::NetworkAddressInfo</text>
 </a>

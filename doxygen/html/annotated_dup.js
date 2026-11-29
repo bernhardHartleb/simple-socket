@@ -3,7 +3,7 @@ var annotated_dup =
     [ "NET", "namespaceNET.html", [
       [ "CANRawSocket", "classNET_1_1CANRawSocket.html", "classNET_1_1CANRawSocket" ],
       [ "CANSocket", "classNET_1_1CANSocket.html", "classNET_1_1CANSocket" ],
-      [ "EventHandler", "classNET_1_1EventHandler.html", "classNET_1_1EventHandler" ],
+      [ "EventLoop", "classNET_1_1EventLoop.html", "classNET_1_1EventLoop" ],
       [ "InternetSocket", "classNET_1_1InternetSocket.html", "classNET_1_1InternetSocket" ],
       [ "NetworkAddressInfo", "structNET_1_1NetworkAddressInfo.html", "structNET_1_1NetworkAddressInfo" ],
       [ "NetworkInterface", "classNET_1_1NetworkInterface.html", "classNET_1_1NetworkInterface" ],

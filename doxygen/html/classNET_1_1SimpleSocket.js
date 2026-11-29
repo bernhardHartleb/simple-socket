@@ -1,9 +1,7 @@
 var classNET_1_1SimpleSocket =
 [
-    [ "AdoptSocketTag", "structNET_1_1SimpleSocket_1_1AdoptSocketTag.html", null ],
     [ "SimpleSocket", "classNET_1_1SimpleSocket.html#a53ccfa544aa458e821fcbb1c6979fd62", null ],
     [ "SimpleSocket", "classNET_1_1SimpleSocket.html#acbc91adf8cf4557f013a11e876ba13c5", null ],
-    [ "SimpleSocket", "classNET_1_1SimpleSocket.html#a4030015e194694130c977e472682321e", null ],
     [ "~SimpleSocket", "classNET_1_1SimpleSocket.html#ac74f2606df6a65f7c54fee49b2aaca0f", null ],
     [ "SimpleSocket", "classNET_1_1SimpleSocket.html#a7bc3cd7aa34416fde7ab0956931f354f", null ],
     [ "disconnect", "classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d", null ],
@@ -11,7 +9,7 @@ var classNET_1_1SimpleSocket =
     [ "finishConnect", "classNET_1_1SimpleSocket.html#a7a1741f81c815fb705282dc1e4931796", null ],
     [ "isBlocking", "classNET_1_1SimpleSocket.html#a3b0e1fe3692349ad468df6a2333ea776", null ],
     [ "isConnected", "classNET_1_1SimpleSocket.html#abb14e811896b7474d1a86f5fd9664db6", null ],
-    [ "listen", "classNET_1_1SimpleSocket.html#a4fbefd8e494de3bfa0e2e743b91d06bf", null ],
+    [ "listen", "classNET_1_1SimpleSocket.html#ab779ab049052f4b570ae544aff5e0dbc", null ],
     [ "nativeHandle", "classNET_1_1SimpleSocket.html#a830de7b14a78664508052051991ced63", null ],
     [ "operator=", "classNET_1_1SimpleSocket.html#a4c8ad3d5254e16471050c3aecb65f991", null ],
     [ "operator=", "classNET_1_1SimpleSocket.html#a9e259636c88b95d931b3cc0ac8d53ef1", null ],
@@ -19,7 +17,9 @@ var classNET_1_1SimpleSocket =
     [ "receive", "classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4", null ],
     [ "receiveAll", "classNET_1_1SimpleSocket.html#a3405b52056d2c64f5f058b86c2ea9535", null ],
     [ "send", "classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077", null ],
+    [ "send", "classNET_1_1SimpleSocket.html#a93f14408a485e4691b2edcb8147d520d", null ],
     [ "sendAll", "classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7", null ],
+    [ "sendAll", "classNET_1_1SimpleSocket.html#a2286e00075a7cfd434af9f8dd20473f7", null ],
     [ "setBlocking", "classNET_1_1SimpleSocket.html#aa775ebaa641ab843ddf4b27f62bd1652", null ],
     [ "setReceiveBufferSize", "classNET_1_1SimpleSocket.html#a8ea467901136d616cfc0d5f472630736", null ],
     [ "setSendBufferSize", "classNET_1_1SimpleSocket.html#abc3f66011ed1506bff81a0fbccbd29ff", null ],

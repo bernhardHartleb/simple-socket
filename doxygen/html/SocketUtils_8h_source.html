@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -110,19 +110,29 @@ $(function() {
 <a href="SocketUtils_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="preprocessor">#ifndef NET_SocketUtils_h__</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="preprocessor">#define NET_SocketUtils_h__</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &lt;string&gt;</span></div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
-<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceNET.html">NET</a></div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span>{</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="namespaceNET.html#ac207188d9fe7362a8fb80b8d46677a3c">   16</a></span>    std::string <a class="code hl_function" href="namespaceNET.html#ac207188d9fe7362a8fb80b8d46677a3c">resolveHostname</a>( <span class="keyword">const</span> std::string&amp; hostname);</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="namespaceNET.html#a44570e867542281459dc6403d38f0ace">   27</a></span>    uint16_t <a class="code hl_function" href="namespaceNET.html#a44570e867542281459dc6403d38f0ace">resolveService</a>( <span class="keyword">const</span> std::string&amp; service, <span class="keyword">const</span> std::string&amp; protocol = <span class="stringliteral">&quot;tcp&quot;</span>);</div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>}</div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#endif </span><span class="comment">// NET_SocketUtils_h__</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &quot;<a class="code" href="SimpleSocket_8h.html">SimpleSocket.h</a>&quot;</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespaceNET.html">NET</a></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span>{</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="namespaceNET.html#ad2fa16e069d0ea9c1779558f6d9edc0e">   18</a></span>    std::string <a class="code hl_function" href="namespaceNET.html#ad2fa16e069d0ea9c1779558f6d9edc0e">resolveHostname</a>( <span class="keyword">const</span> std::string&amp; hostname, <a class="code hl_enumeration" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family = <a class="code hl_enumvalue" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a>);</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span></div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="namespaceNET.html#a94b03c8d289f7bc105e7add4516a2285">   29</a></span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="namespaceNET.html#a94b03c8d289f7bc105e7add4516a2285">resolveHostnameAll</a>( <span class="keyword">const</span> std::string&amp; hostname, <a class="code hl_enumeration" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family = <a class="code hl_enumvalue" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a>);</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno"><a class="line" href="namespaceNET.html#a978b8ebb080d86d4a02233a3eb26986f">   40</a></span>    <span class="keywordtype">unsigned</span> <span class="keywordtype">short</span> <a class="code hl_function" href="namespaceNET.html#a978b8ebb080d86d4a02233a3eb26986f">resolveService</a>( <span class="keyword">const</span> std::string&amp; service, <span class="keyword">const</span> std::string&amp; protocol = <span class="stringliteral">&quot;tcp&quot;</span>);</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="preprocessor">#endif </span><span class="comment">// NET_SocketUtils_h__</span></div>
+<div class="ttc" id="aSimpleSocket_8h_html"><div class="ttname"><a href="SimpleSocket_8h.html">SimpleSocket.h</a></div></div>
 <div class="ttc" id="anamespaceNET_html"><div class="ttname"><a href="namespaceNET.html">NET</a></div><div class="ttdef"><b>Definition</b> <a href="CANRawSocket_8h_source.html#l00006">CANRawSocket.h:7</a></div></div>
-<div class="ttc" id="anamespaceNET_html_a44570e867542281459dc6403d38f0ace"><div class="ttname"><a href="namespaceNET.html#a44570e867542281459dc6403d38f0ace">NET::resolveService</a></div><div class="ttdeci">uint16_t resolveService(const std::string &amp;service, const std::string &amp;protocol=&quot;tcp&quot;)</div></div>
-<div class="ttc" id="anamespaceNET_html_ac207188d9fe7362a8fb80b8d46677a3c"><div class="ttname"><a href="namespaceNET.html#ac207188d9fe7362a8fb80b8d46677a3c">NET::resolveHostname</a></div><div class="ttdeci">std::string resolveHostname(const std::string &amp;hostname)</div></div>
+<div class="ttc" id="anamespaceNET_html_a657e1fa5f020df28069800f3fb19eab6"><div class="ttname"><a href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">NET::AddressFamily</a></div><div class="ttdeci">AddressFamily</div><div class="ttdoc">used by internet socket types</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00045">SimpleSocket.h:46</a></div></div>
+<div class="ttc" id="anamespaceNET_html_a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd"><div class="ttname"><a href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">NET::IPv4</a></div><div class="ttdeci">@ IPv4</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00047">SimpleSocket.h:47</a></div></div>
+<div class="ttc" id="anamespaceNET_html_a94b03c8d289f7bc105e7add4516a2285"><div class="ttname"><a href="namespaceNET.html#a94b03c8d289f7bc105e7add4516a2285">NET::resolveHostnameAll</a></div><div class="ttdeci">std::vector&lt; std::string &gt; resolveHostnameAll(const std::string &amp;hostname, AddressFamily family=IPv4)</div><div class="ttdoc">Resolve a hostname to all available IP addresses.</div></div>
+<div class="ttc" id="anamespaceNET_html_a978b8ebb080d86d4a02233a3eb26986f"><div class="ttname"><a href="namespaceNET.html#a978b8ebb080d86d4a02233a3eb26986f">NET::resolveService</a></div><div class="ttdeci">unsigned short resolveService(const std::string &amp;service, const std::string &amp;protocol=&quot;tcp&quot;)</div></div>
+<div class="ttc" id="anamespaceNET_html_ad2fa16e069d0ea9c1779558f6d9edc0e"><div class="ttname"><a href="namespaceNET.html#ad2fa16e069d0ea9c1779558f6d9edc0e">NET::resolveHostname</a></div><div class="ttdeci">std::string resolveHostname(const std::string &amp;hostname, AddressFamily family=IPv4)</div><div class="ttdoc">Resolve a hostname to the first available IP address.</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

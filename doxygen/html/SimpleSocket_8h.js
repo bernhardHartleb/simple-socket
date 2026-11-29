@@ -3,7 +3,6 @@ var SimpleSocket_8h =
     [ "NET::SocketException", "classNET_1_1SocketException.html", "classNET_1_1SocketException" ],
     [ "NET::IOResult", "structNET_1_1IOResult.html", "structNET_1_1IOResult" ],
     [ "NET::SimpleSocket", "classNET_1_1SimpleSocket.html", "classNET_1_1SimpleSocket" ],
-    [ "NET::SimpleSocket::AdoptSocketTag", "structNET_1_1SimpleSocket_1_1AdoptSocketTag.html", null ],
     [ "NET::AddressFamily", "namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6", [
       [ "NET::IPv4", "namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd", null ],
       [ "NET::IPv6", "namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a8059a0b17480e790a863427324455b24", null ]
@@ -24,8 +23,8 @@ var SimpleSocket_8h =
       [ "NET::IOStatus::DestinationUnavailable", "namespaceNET.html#a6234637576bbb2ec0600642d629c2104a6e01666a2ff1333a6ceeab4d917a9172", null ]
     ] ],
     [ "NET::ShutdownDirection", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884", [
-      [ "NET::STOP_RECEIVE", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43", null ],
-      [ "NET::STOP_SEND", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e", null ],
-      [ "NET::STOP_BOTH", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7", null ]
+      [ "NET::ShutdownDirection::Receive", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2", null ],
+      [ "NET::ShutdownDirection::Send", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a94966d90747b97d1f0f206c98a8b1ac3", null ],
+      [ "NET::ShutdownDirection::Both", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a130c5b3473c57faa76e2a1c54e26f88e", null ]
     ] ]
 ];

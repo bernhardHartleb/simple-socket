@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -128,7 +128,9 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a108f4de6f8e8fe38c662362aae606b3a" id="r_a108f4de6f8e8fe38c662362aae606b3a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a108f4de6f8e8fe38c662362aae606b3a">UDPSocket</a> (<a class="el" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family=<a class="el" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a>)</td></tr>
-<tr class="memitem:a129ed8c2d71ae845e231e4b05d9ff139" id="r_a129ed8c2d71ae845e231e4b05d9ff139"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a129ed8c2d71ae845e231e4b05d9ff139">sendTo</a> (const void *buffer, size_t len, std::string_view foreignAddress, unsigned short foreignPort)</td></tr>
+<tr class="memitem:a9c8c502c9c016eb917c685a9341db80b" id="r_a9c8c502c9c016eb917c685a9341db80b"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9c8c502c9c016eb917c685a9341db80b">sendTo</a> (const void *buffer, size_t len, std::string_view <a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a>, unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a>)</td></tr>
+<tr class="memitem:a7221e0d75d80741b46945861570c5a1c" id="r_a7221e0d75d80741b46945861570c5a1c"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7221e0d75d80741b46945861570c5a1c">sendTo</a> (std::string_view buffer, std::string_view <a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a>, unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a>)</td></tr>
+<tr class="memdesc:a7221e0d75d80741b46945861570c5a1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
 <tr class="memitem:ad6606a7e2c7925a101b5701b2444da16" id="r_ad6606a7e2c7925a101b5701b2444da16"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad6606a7e2c7925a101b5701b2444da16">receiveFrom</a> (void *buffer, size_t len, std::string &amp;sourceAddress, unsigned short &amp;sourcePort)</td></tr>
 <tr class="memitem:a12988db87eefc41db20606433210697a" id="r_a12988db87eefc41db20606433210697a"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="#a12988db87eefc41db20606433210697a">timedReceiveFrom</a> (void *buffer, size_t len, std::string &amp;sourceAddress, unsigned short &amp;sourcePort, int timeout)</td></tr>
 <tr class="memitem:a1dec227254edced01f3e1412a9f851b7" id="r_a1dec227254edced01f3e1412a9f851b7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1dec227254edced01f3e1412a9f851b7">setMulticastTTL</a> (unsigned char multicastTTL)</td></tr>
@@ -137,17 +139,17 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a7d75e529e04b47aa59e7cfc31711bd93" id="r_a7d75e529e04b47aa59e7cfc31711bd93"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7d75e529e04b47aa59e7cfc31711bd93">leaveGroup</a> (const std::string &amp;multicastGroup)</td></tr>
 <tr class="memitem:ae0396b46d0aa19d6f7824df0af884d5c" id="r_ae0396b46d0aa19d6f7824df0af884d5c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#ae0396b46d0aa19d6f7824df0af884d5c">setReuseAddress</a> (bool enable)</td></tr>
 <tr class="memdesc:ae0396b46d0aa19d6f7824df0af884d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable local address reuse.  <br /></td></tr>
-<tr class="memitem:adb221fc68184fbc3a8b0b5501a921b7c" id="r_adb221fc68184fbc3a8b0b5501a921b7c"><td class="memItemLeft"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c">connect</a> (std::string_view foreignAddress, unsigned short foreignPort)</td></tr>
-<tr class="memdesc:adb221fc68184fbc3a8b0b5501a921b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">establish a connection with the given foreign address and port  <br /></td></tr>
-<tr class="memitem:ab9998237c386b9606006836f7b7d6dff" id="r_ab9998237c386b9606006836f7b7d6dff"><td class="memItemLeft"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#ab9998237c386b9606006836f7b7d6dff">timedConnect</a> (std::string_view foreignAddress, unsigned short foreignPort, int timeout)</td></tr>
-<tr class="memdesc:ab9998237c386b9606006836f7b7d6dff"><td class="mdescLeft">&#160;</td><td class="mdescRight">establish a connection with the given foreign address and port  <br /></td></tr>
-<tr class="memitem:a24f0bf3e2b081f02a348951bb497bfdc" id="r_a24f0bf3e2b081f02a348951bb497bfdc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind</a> (unsigned short localPort=0)</td></tr>
-<tr class="memitem:a0aa8de43a2a0fc13dba9b2b98c6d2dd5" id="r_a0aa8de43a2a0fc13dba9b2b98c6d2dd5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a0aa8de43a2a0fc13dba9b2b98c6d2dd5">bind</a> (std::string_view localAddress, unsigned short localPort=0)</td></tr>
+<tr class="memitem:aad033e8a68eeacabdce4fca1783d5bc7" id="r_aad033e8a68eeacabdce4fca1783d5bc7"><td class="memItemLeft"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7">connect</a> (std::string_view <a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a>, unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a>)</td></tr>
+<tr class="memdesc:aad033e8a68eeacabdce4fca1783d5bc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">establish a connection with the given peer address and port  <br /></td></tr>
+<tr class="memitem:a44967c0f3bedda46f925265400a7d764" id="r_a44967c0f3bedda46f925265400a7d764"><td class="memItemLeft"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a44967c0f3bedda46f925265400a7d764">timedConnect</a> (std::string_view <a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a>, unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a>, int timeout)</td></tr>
+<tr class="memdesc:a44967c0f3bedda46f925265400a7d764"><td class="mdescLeft">&#160;</td><td class="mdescRight">establish a connection with the given peer address and port  <br /></td></tr>
+<tr class="memitem:a24f0bf3e2b081f02a348951bb497bfdc" id="r_a24f0bf3e2b081f02a348951bb497bfdc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind</a> (unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a136937ab2bd279127934a60a5e77557e">localPort</a>=0)</td></tr>
+<tr class="memitem:a0aa8de43a2a0fc13dba9b2b98c6d2dd5" id="r_a0aa8de43a2a0fc13dba9b2b98c6d2dd5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a0aa8de43a2a0fc13dba9b2b98c6d2dd5">bind</a> (std::string_view <a class="el" href="classNET_1_1InternetSocket.html#a856606464ef1e357873f69cafbcf24ca">localAddress</a>, unsigned short <a class="el" href="classNET_1_1InternetSocket.html#a136937ab2bd279127934a60a5e77557e">localPort</a>=0)</td></tr>
 <tr class="memdesc:a0aa8de43a2a0fc13dba9b2b98c6d2dd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">bind socket to address / port  <br /></td></tr>
-<tr class="memitem:a551f1fe68478f01a98de50241953f370" id="r_a551f1fe68478f01a98de50241953f370"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a551f1fe68478f01a98de50241953f370">getLocalAddress</a> () const</td></tr>
-<tr class="memitem:a1daebeec59df97ad3d602e7a56af12b6" id="r_a1daebeec59df97ad3d602e7a56af12b6"><td class="memItemLeft">unsigned short&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a1daebeec59df97ad3d602e7a56af12b6">getLocalPort</a> () const</td></tr>
-<tr class="memitem:a26f996c198c949e2d1e4f48bc4cb7086" id="r_a26f996c198c949e2d1e4f48bc4cb7086"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a26f996c198c949e2d1e4f48bc4cb7086">getForeignAddress</a> () const</td></tr>
-<tr class="memitem:a89710d1bf797105b025c4ddfd4caaea3" id="r_a89710d1bf797105b025c4ddfd4caaea3"><td class="memItemLeft">unsigned short&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a89710d1bf797105b025c4ddfd4caaea3">getForeignPort</a> () const</td></tr>
+<tr class="memitem:a856606464ef1e357873f69cafbcf24ca" id="r_a856606464ef1e357873f69cafbcf24ca"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a856606464ef1e357873f69cafbcf24ca">localAddress</a> () const</td></tr>
+<tr class="memitem:a136937ab2bd279127934a60a5e77557e" id="r_a136937ab2bd279127934a60a5e77557e"><td class="memItemLeft">unsigned short&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a136937ab2bd279127934a60a5e77557e">localPort</a> () const</td></tr>
+<tr class="memitem:a6ff3077b9e6fd3df3930498984b442e2" id="r_a6ff3077b9e6fd3df3930498984b442e2"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a> () const</td></tr>
+<tr class="memitem:a96b0aaca719f7410e7c286208dcffdcf" id="r_a96b0aaca719f7410e7c286208dcffdcf"><td class="memItemLeft">unsigned short&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a> () const</td></tr>
 <tr class="memitem:aa6552ffddfa5a21312578503e4389fd2" id="r_aa6552ffddfa5a21312578503e4389fd2"><td class="memItemLeft"><a class="el" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html#aa6552ffddfa5a21312578503e4389fd2">addressFamily</a> () const noexcept</td></tr>
 <tr class="memdesc:aa6552ffddfa5a21312578503e4389fd2"><td class="mdescLeft">&#160;</td><td class="mdescRight">return wether this socket was created for IPv4 or IPv6  <br /></td></tr>
 <tr class="memitem:a830de7b14a78664508052051991ced63" id="r_a830de7b14a78664508052051991ced63"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a830de7b14a78664508052051991ced63">nativeHandle</a> () noexcept</td></tr>
@@ -158,12 +160,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a5ccd319fcf01dd3f58b9365bb3e24fa8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if socket is in a usable (non-moved) state and open.  <br /></td></tr>
 <tr class="memitem:a05b8d7a1cfa458e7e4e79acb80185077" id="r_a05b8d7a1cfa458e7e4e79acb80185077"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077">send</a> (const void *buffer, size_t len)</td></tr>
 <tr class="memdesc:a05b8d7a1cfa458e7e4e79acb80185077"><td class="mdescLeft">&#160;</td><td class="mdescRight">send data through a connected socket  <br /></td></tr>
+<tr class="memitem:a93f14408a485e4691b2edcb8147d520d" id="r_a93f14408a485e4691b2edcb8147d520d"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a93f14408a485e4691b2edcb8147d520d">send</a> (std::string_view buffer)</td></tr>
+<tr class="memdesc:a93f14408a485e4691b2edcb8147d520d"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
 <tr class="memitem:a52c6d021b2382b673aded4721471a6d4" id="r_a52c6d021b2382b673aded4721471a6d4"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4">receive</a> (void *buffer, size_t len)</td></tr>
 <tr class="memdesc:a52c6d021b2382b673aded4721471a6d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">receive data from a bound socket  <br /></td></tr>
 <tr class="memitem:aa60b710b1f6b259013a6520eeaa7bdb5" id="r_aa60b710b1f6b259013a6520eeaa7bdb5"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#aa60b710b1f6b259013a6520eeaa7bdb5">timedReceive</a> (void *buffer, size_t len, int timeout)</td></tr>
 <tr class="memdesc:aa60b710b1f6b259013a6520eeaa7bdb5"><td class="mdescLeft">&#160;</td><td class="mdescRight">receive data from a bound socket, return after the given timespan  <br /></td></tr>
 <tr class="memitem:ad1c5da36fdd720816fb8f162aa59798d" id="r_ad1c5da36fdd720816fb8f162aa59798d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d">disconnect</a> ()</td></tr>
-<tr class="memdesc:ad1c5da36fdd720816fb8f162aa59798d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disconnect and unset any foreign addresses.  <br /></td></tr>
+<tr class="memdesc:ad1c5da36fdd720816fb8f162aa59798d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Disconnect and unset peer address.  <br /></td></tr>
 <tr class="memitem:abb14e811896b7474d1a86f5fd9664db6" id="r_abb14e811896b7474d1a86f5fd9664db6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#abb14e811896b7474d1a86f5fd9664db6">isConnected</a> () const</td></tr>
 <tr class="memdesc:abb14e811896b7474d1a86f5fd9664db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">check if the kernel currently has an associated peer address  <br /></td></tr>
 <tr class="memitem:a14abd5d3c196375b470435d7f3f3648b" id="r_a14abd5d3c196375b470435d7f3f3648b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a14abd5d3c196375b470435d7f3f3648b">shutdown</a> (<a class="el" href="namespaceNET.html#a9b61e3d2422a1203909bd7985df95884">ShutdownDirection</a> type)</td></tr>
@@ -188,15 +192,17 @@ Static Public Member Functions</h2></td></tr>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a3b07e42c8ca73a819a4a1eb95ca08b56" id="r_a3b07e42c8ca73a819a4a1eb95ca08b56"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3b07e42c8ca73a819a4a1eb95ca08b56">InternetSocket</a> (<a class="el" href="namespaceNET.html#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family, int type, int protocol)</td></tr>
 <tr class="memdesc:a3b07e42c8ca73a819a4a1eb95ca08b56"><td class="mdescLeft">&#160;</td><td class="mdescRight">allows a subclass to create new socket  <br /></td></tr>
-<tr class="memitem:a1f434b9430d452a6dd263415c216594c" id="r_a1f434b9430d452a6dd263415c216594c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1f434b9430d452a6dd263415c216594c">InternetSocket</a> (<a class="el" href="structNET_1_1SimpleSocket_1_1AdoptSocketTag.html">AdoptSocketTag</a>, int sockfd, int type)</td></tr>
+<tr class="memitem:a1f434b9430d452a6dd263415c216594c" id="r_a1f434b9430d452a6dd263415c216594c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1f434b9430d452a6dd263415c216594c">InternetSocket</a> (AdoptSocketTag, int sockfd, int type)</td></tr>
 <tr class="memdesc:a1f434b9430d452a6dd263415c216594c"><td class="mdescLeft">&#160;</td><td class="mdescRight">allows a subclass to take ownership of an existing socket  <br /></td></tr>
 <tr class="memitem:adaeeb637df37b75fca832fff7d746ed8" id="r_adaeeb637df37b75fca832fff7d746ed8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#adaeeb637df37b75fca832fff7d746ed8">InternetSocket</a> (InternetSocket &amp;&amp;other) noexcept=default</td></tr>
-<tr class="memitem:a4fbefd8e494de3bfa0e2e743b91d06bf" id="r_a4fbefd8e494de3bfa0e2e743b91d06bf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a4fbefd8e494de3bfa0e2e743b91d06bf">listen</a> (int backlog=128)</td></tr>
-<tr class="memdesc:a4fbefd8e494de3bfa0e2e743b91d06bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">listen for incoming connections  <br /></td></tr>
+<tr class="memitem:ab779ab049052f4b570ae544aff5e0dbc" id="r_ab779ab049052f4b570ae544aff5e0dbc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#ab779ab049052f4b570ae544aff5e0dbc">listen</a> (int backlog=64)</td></tr>
+<tr class="memdesc:ab779ab049052f4b570ae544aff5e0dbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">listen for incoming connections  <br /></td></tr>
 <tr class="memitem:a7a1741f81c815fb705282dc1e4931796" id="r_a7a1741f81c815fb705282dc1e4931796"><td class="memItemLeft"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a7a1741f81c815fb705282dc1e4931796">finishConnect</a> (int timeout=0)</td></tr>
 <tr class="memdesc:a7a1741f81c815fb705282dc1e4931796"><td class="mdescLeft">&#160;</td><td class="mdescRight">check if a previously started connected attempt is finished  <br /></td></tr>
 <tr class="memitem:a5bdd569951e5bd51144fb232b9e2e5c7" id="r_a5bdd569951e5bd51144fb232b9e2e5c7"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7">sendAll</a> (const void *buffer, size_t len)</td></tr>
 <tr class="memdesc:a5bdd569951e5bd51144fb232b9e2e5c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">send data through a connected socket  <br /></td></tr>
+<tr class="memitem:a2286e00075a7cfd434af9f8dd20473f7" id="r_a2286e00075a7cfd434af9f8dd20473f7"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a2286e00075a7cfd434af9f8dd20473f7">sendAll</a> (std::string_view buffer)</td></tr>
+<tr class="memdesc:a2286e00075a7cfd434af9f8dd20473f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.  <br /></td></tr>
 <tr class="memitem:a3405b52056d2c64f5f058b86c2ea9535" id="r_a3405b52056d2c64f5f058b86c2ea9535"><td class="memItemLeft"><a class="el" href="structNET_1_1IOResult.html">IOResult</a>&#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html#a3405b52056d2c64f5f058b86c2ea9535">receiveAll</a> (void *buffer, size_t len)</td></tr>
 <tr class="memdesc:a3405b52056d2c64f5f058b86c2ea9535"><td class="mdescLeft">&#160;</td><td class="mdescRight">receive exactly the requested amount unless the peer disconnects  <br /></td></tr>
 </table><table class="memberdecls">
@@ -262,7 +268,7 @@ Protected Attributes</h2></td></tr>
 
 <p>return wether this socket was created for IPv4 or IPv6 </p>
 
-<p class="definition">Definition at line <a class="el" href="InternetSocket_8h_source.html#l00117">117</a> of file <a class="el" href="InternetSocket_8h_source.html">InternetSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="InternetSocket_8h_source.html#l00121">121</a> of file <a class="el" href="InternetSocket_8h_source.html">InternetSocket.h</a>.</p>
 
 </div>
 </div>
@@ -337,12 +343,12 @@ Protected Attributes</h2></td></tr>
 
 <p>bind socket to address / port </p>
 <p>Set the local port to the specified port and the local address to an interface.</p>
-<p><a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> attaches the local endpoint of the socket to the specified interface and port. Typically all servers use <a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> to attach to the local port specified by the used protocol. You just need to call bind if you want to restrict the connection to a specific local interface, or if you want to listen on a specific port. If you are just a client using <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> to connect to a server, calling bind is most likely unnecessary.</p>
+<p><a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> attaches the local endpoint of the socket to the specified interface and port. Typically all servers use <a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> to attach to the local port specified by the used protocol. You just need to call bind if you want to restrict the connection to a specific local interface, or if you want to listen on a specific port. If you are just a client using <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> to connect to a server, calling bind is most likely unnecessary.</p>
 <p>To bind to a port &lt; 1023 you need eighter superuser access, or the SUID bit set on your program.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">localAddress</td><td>local address </td></tr>
-    <tr><td class="paramname">localPort</td><td>local port </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a856606464ef1e357873f69cafbcf24ca">localAddress</a></td><td>local address </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a136937ab2bd279127934a60a5e77557e">localPort</a></td><td>local port </td></tr>
   </table>
   </dd>
 </dl>
@@ -383,8 +389,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="adb221fc68184fbc3a8b0b5501a921b7c" name="adb221fc68184fbc3a8b0b5501a921b7c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb221fc68184fbc3a8b0b5501a921b7c">&#9670;&#160;</a></span>connect()</h2>
+<a id="aad033e8a68eeacabdce4fca1783d5bc7" name="aad033e8a68eeacabdce4fca1783d5bc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad033e8a68eeacabdce4fca1783d5bc7">&#9670;&#160;</a></span>connect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -395,12 +401,12 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a> NET::InternetSocket::connect </td>
           <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>foreignAddress</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>peerAddress</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>foreignPort</em></span>&#160;)</td>
+          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>peerPort</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -410,12 +416,12 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>establish a connection with the given foreign address and port </p>
-<p>If you are using a connection oriented socket (like <a class="el" href="classNET_1_1TCPSocket.html" title="TCP socket class.">TCPSocket</a>), you have to call <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> on that socket in order to send data. However, if you are using a non-connection oriented socket (like <a class="el" href="classNET_1_1UDPSocket.html" title="UDP socket class.">UDPSocket</a>), calling connect on that socket will allow you to use the <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> function like on a connection oriented socket. If not connected, you would have to use sendTo.</p>
+<p>establish a connection with the given peer address and port </p>
+<p>If you are using a connection oriented socket (like <a class="el" href="classNET_1_1TCPSocket.html" title="TCP socket class.">TCPSocket</a>), you have to call <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> on that socket in order to send data. However, if you are using a non-connection oriented socket (like <a class="el" href="classNET_1_1UDPSocket.html" title="UDP socket class.">UDPSocket</a>), calling connect on that socket will allow you to use the <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> function like on a connection oriented socket. If not connected, you would have to use sendTo.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">foreignAddress</td><td>foreign address </td></tr>
-    <tr><td class="paramname">foreignPort</td><td>foreign </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a></td><td>peer address </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a></td><td>peer </td></tr>
   </table>
   </dd>
 </dl>
@@ -454,8 +460,8 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Disconnect and unset any foreign addresses. </p>
-<p>This will ungracefully abort the connection by sending an RST frame. <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset any foreign addresses.">disconnect()</a> should not be used under normal circumstances, as it will terminate the connection OOB, preventing the other end of the communication from retrieving data that would still be available in the OS buffer.</p>
+<p>Disconnect and unset peer address. </p>
+<p>This will ungracefully abort the connection by sending an RST frame. <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset peer address.">disconnect()</a> should not be used under normal circumstances, as it will terminate the connection OOB, preventing the other end of the communication from retrieving data that would still be available in the OS buffer.</p>
 <p>For normal termination of a connection use <a class="el" href="classNET_1_1SimpleSocket.html#a14abd5d3c196375b470435d7f3f3648b" title="shutdown the connection in the specified direction">shutdown()</a>.</p>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -517,7 +523,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>check if a previously started connected attempt is finished </p>
-<p>Use this to check if a non-blocking <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> call has completed.</p>
+<p>Use this to check if a non-blocking <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> call has completed.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">timeout</td><td>the timeout in ms after which we stop waiting, connection is still active </td></tr>
@@ -527,138 +533,6 @@ Protected Attributes</h2></td></tr>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td></td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a26f996c198c949e2d1e4f48bc4cb7086" name="a26f996c198c949e2d1e4f48bc4cb7086"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a26f996c198c949e2d1e4f48bc4cb7086">&#9670;&#160;</a></span>getForeignAddress()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string NET::InternetSocket::getForeignAddress </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Get the foreign address. Call <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> before using this function. </p><dl class="section return"><dt>Returns</dt><dd>foreign address or empty string when not connected </dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to fetch foreign address </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_Reconnect_8cpp-example.html#a4">TCP_Client_Reconnect.cpp</a>, and <a class="el" href="TCP_Server_8cpp-example.html#a5">TCP_Server.cpp</a>.</dd>
-</dl>
-
-</div>
-</div>
-<a id="a89710d1bf797105b025c4ddfd4caaea3" name="a89710d1bf797105b025c4ddfd4caaea3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89710d1bf797105b025c4ddfd4caaea3">&#9670;&#160;</a></span>getForeignPort()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">unsigned short NET::InternetSocket::getForeignPort </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Get the foreign port. Call <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> before using this function. </p><dl class="section return"><dt>Returns</dt><dd>foreign port or 0 when not connected </dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to fetch foreign port </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_Reconnect_8cpp-example.html#a5">TCP_Client_Reconnect.cpp</a>, and <a class="el" href="TCP_Server_8cpp-example.html#a6">TCP_Server.cpp</a>.</dd>
-</dl>
-
-</div>
-</div>
-<a id="a551f1fe68478f01a98de50241953f370" name="a551f1fe68478f01a98de50241953f370"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a551f1fe68478f01a98de50241953f370">&#9670;&#160;</a></span>getLocalAddress()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string NET::InternetSocket::getLocalAddress </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Get the local address (after binding the socket). </p><dl class="section return"><dt>Returns</dt><dd>local address of socket </dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if fetch fails </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a1daebeec59df97ad3d602e7a56af12b6" name="a1daebeec59df97ad3d602e7a56af12b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1daebeec59df97ad3d602e7a56af12b6">&#9670;&#160;</a></span>getLocalPort()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">unsigned short NET::InternetSocket::getLocalPort </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Get the local port (after binding the socket). </p><dl class="section return"><dt>Returns</dt><dd>local port of socket </dd></dl>
-<dl class="exception"><dt>Exceptions</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if fetch fails </td></tr>
   </table>
   </dd>
 </dl>
@@ -713,7 +587,7 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="classNET_1_1InternetSocket.html#a3b07e42c8ca73a819a4a1eb95ca08b56">NET::InternetSocket::InternetSocket</a> </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structNET_1_1SimpleSocket_1_1AdoptSocketTag.html">AdoptSocketTag</a></td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
+          <td class="paramtype">AdoptSocketTag</td>          <td class="paramname"><span class="paramname"><em></em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -814,7 +688,7 @@ Protected Attributes</h2></td></tr>
 
 <p>check if the kernel currently has an associated peer address </p>
 <p>For stream sockets, true means a peer association exists; it does not guarantee that the remote endpoint is alive or that I/O can succeed. A peer that has sent FIN may still be associated with the socket.</p>
-<p>For datagram sockets, true only indicates that <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> configured a default peer address; it does not establish a network connection.</p>
+<p>For datagram sockets, true only indicates that <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> configured a default peer address; it does not establish a network connection.</p>
 <dl class="section return"><dt>Returns</dt><dd>false if getpeername() reports ENOTCONN </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
@@ -891,8 +765,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a4fbefd8e494de3bfa0e2e743b91d06bf" name="a4fbefd8e494de3bfa0e2e743b91d06bf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fbefd8e494de3bfa0e2e743b91d06bf">&#9670;&#160;</a></span>listen()</h2>
+<a id="ab779ab049052f4b570ae544aff5e0dbc" name="ab779ab049052f4b570ae544aff5e0dbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab779ab049052f4b570ae544aff5e0dbc">&#9670;&#160;</a></span>listen()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -903,7 +777,7 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="memname">void NET::SimpleSocket::listen </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>backlog</em></span><span class="paramdefsep"> = </span><span class="paramdefval">128</span></td><td>)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>backlog</em></span><span class="paramdefsep"> = </span><span class="paramdefval">64</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -915,7 +789,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>listen for incoming connections </p>
-<p><a class="el" href="classNET_1_1SimpleSocket.html#a4fbefd8e494de3bfa0e2e743b91d06bf" title="listen for incoming connections">listen()</a> can be called on a bound socket. The socket will then go into a passive state and accept incoming connections. To answer to an incoming connection call accept() or timedAccept() on the socket.</p>
+<p><a class="el" href="classNET_1_1SimpleSocket.html#ab779ab049052f4b570ae544aff5e0dbc" title="listen for incoming connections">listen()</a> can be called on a bound socket. The socket will then go into a passive state and accept incoming connections. To answer to an incoming connection call accept() or timedAccept() on the socket.</p>
 <p>The backlog specifies the maximum requested number of pending connections waiting to be accepted.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -926,6 +800,70 @@ Protected Attributes</h2></td></tr>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a856606464ef1e357873f69cafbcf24ca" name="a856606464ef1e357873f69cafbcf24ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a856606464ef1e357873f69cafbcf24ca">&#9670;&#160;</a></span>localAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string NET::InternetSocket::localAddress </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Get the local address (after binding the socket). </p><dl class="section return"><dt>Returns</dt><dd>local address of socket </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if fetch fails </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a136937ab2bd279127934a60a5e77557e" name="a136937ab2bd279127934a60a5e77557e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a136937ab2bd279127934a60a5e77557e">&#9670;&#160;</a></span>localPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned short NET::InternetSocket::localPort </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Get the local port (after binding the socket). </p><dl class="section return"><dt>Returns</dt><dd>local port of socket </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if fetch fails </td></tr>
   </table>
   </dd>
 </dl>
@@ -957,7 +895,41 @@ Protected Attributes</h2></td></tr>
 
 <p>Return the native descriptor. Ownership remains with the object. </p>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00128">128</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00110">110</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+
+</div>
+</div>
+<a id="a6ff3077b9e6fd3df3930498984b442e2" name="a6ff3077b9e6fd3df3930498984b442e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ff3077b9e6fd3df3930498984b442e2">&#9670;&#160;</a></span>peerAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string NET::InternetSocket::peerAddress </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Get the peer address. Call <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> before using this function. </p><dl class="section return"><dt>Returns</dt><dd>peer address or empty string when not connected </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to fetch peer address </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_Reconnect_8cpp-example.html#a4">TCP_Client_Reconnect.cpp</a>, and <a class="el" href="TCP_Server_8cpp-example.html#a5">TCP_Server.cpp</a>.</dd>
+</dl>
 
 </div>
 </div>
@@ -990,6 +962,40 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a96b0aaca719f7410e7c286208dcffdcf" name="a96b0aaca719f7410e7c286208dcffdcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b0aaca719f7410e7c286208dcffdcf">&#9670;&#160;</a></span>peerPort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned short NET::InternetSocket::peerPort </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Get the peer port. Call <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> before using this function. </p><dl class="section return"><dt>Returns</dt><dd>peer port or 0 when not connected </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to fetch peer port </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_Reconnect_8cpp-example.html#a5">TCP_Client_Reconnect.cpp</a>, and <a class="el" href="TCP_Server_8cpp-example.html#a6">TCP_Server.cpp</a>.</dd>
+</dl>
+
+</div>
+</div>
 <a id="a52c6d021b2382b673aded4721471a6d4" name="a52c6d021b2382b673aded4721471a6d4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a52c6d021b2382b673aded4721471a6d4">&#9670;&#160;</a></span>receive()</h2>
 
@@ -1018,7 +1024,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>receive data from a bound socket </p>
-<p><a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4" title="receive data from a bound socket">receive()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> or <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4" title="receive data from a bound socket">receive()</a> on a not bound socket, <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
+<p><a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4" title="receive data from a bound socket">receive()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#a24f0bf3e2b081f02a348951bb497bfdc">bind()</a> or <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4" title="receive data from a bound socket">receive()</a> on a not bound socket, <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
 <p>If using a stream oriented Socket, receive can return a part of a received messge, e.g. if you send 100 bytes, it's possible you will receive 50 bytes two times in a row. However, the order of the sent data will be preserved.</p>
 <p>If you are using a datagram oriented sockets, you will only receive whole datagrams. But beware of using a too small buffer. If the receive buffer is too small for the received datagram, the data you didn't read in the receive call will be discared.</p>
 <p>If the remote host has closed the connection (on a connection based socket like TCP) <a class="el" href="classNET_1_1SimpleSocket.html#a52c6d021b2382b673aded4721471a6d4" title="receive data from a bound socket">receive()</a> will return PeerDisconnected in the result status. If you are using a connectionless protocol (like UDP) you may get DestinationUnavailable in the result status when the peer refuses via ICMP.</p>
@@ -1029,7 +1035,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>in case an error occured </td></tr>
@@ -1076,7 +1082,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>on receive errors other than peer loss </td></tr>
@@ -1125,7 +1131,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to receive datagram </td></tr>
@@ -1138,7 +1144,7 @@ Protected Attributes</h2></td></tr>
 </div>
 </div>
 <a id="a05b8d7a1cfa458e7e4e79acb80185077" name="a05b8d7a1cfa458e7e4e79acb80185077"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05b8d7a1cfa458e7e4e79acb80185077">&#9670;&#160;</a></span>send()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a05b8d7a1cfa458e7e4e79acb80185077">&#9670;&#160;</a></span>send() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1165,7 +1171,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>send data through a connected socket </p>
-<p><a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> on a not connected socket, <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
+<p><a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> on a not connected socket, <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
 <p>If you are using a stream oriented socket (like <a class="el" href="classNET_1_1TCPSocket.html" title="TCP socket class.">TCPSocket</a>), the operating system is allowed to send only a part of the packet you told it to send, so <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> will return the number of bytes actually sent. It is your responsibility to resend the data not sent by <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a></p>
 <p>If you are using a datagram oriented socket (like <a class="el" href="classNET_1_1UDPSocket.html" title="UDP socket class.">UDPSocket</a> or <a class="el" href="classNET_1_1SCTPSocket.html" title="SCTP socket class.">SCTPSocket</a>) the operating system will only send and receive complete datagrams, but <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> will fail if you are trying to send too much data. In that case <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -1175,7 +1181,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>if sending went wrong </td></tr>
@@ -1185,8 +1191,37 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a93f14408a485e4691b2edcb8147d520d" name="a93f14408a485e4691b2edcb8147d520d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93f14408a485e4691b2edcb8147d520d">&#9670;&#160;</a></span>send() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNET_1_1IOResult.html">IOResult</a> NET::SimpleSocket::send </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00142">142</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+
+</div>
+</div>
 <a id="a5bdd569951e5bd51144fb232b9e2e5c7" name="a5bdd569951e5bd51144fb232b9e2e5c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5bdd569951e5bd51144fb232b9e2e5c7">&#9670;&#160;</a></span>sendAll()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bdd569951e5bd51144fb232b9e2e5c7">&#9670;&#160;</a></span>sendAll() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1213,7 +1248,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>send data through a connected socket </p>
-<p><a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7" title="send data through a connected socket">sendAll()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#adb221fc68184fbc3a8b0b5501a921b7c" title="establish a connection with the given foreign address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7" title="send data through a connected socket">sendAll()</a> on a unconnected socket, a <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
+<p><a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7" title="send data through a connected socket">sendAll()</a> can only be used on a socket that called <a class="el" href="classNET_1_1InternetSocket.html#aad033e8a68eeacabdce4fca1783d5bc7" title="establish a connection with the given peer address and port">connect()</a> before. If you try to use <a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7" title="send data through a connected socket">sendAll()</a> on a unconnected socket, a <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown.</p>
 <p>When using a stream oriented socket, the operating system is allowed to send only a part of the data you requested it to send. Because of this, you would have to check the number of sent bytes when using <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a>, and resend unsent data manually. <a class="el" href="classNET_1_1SimpleSocket.html#a5bdd569951e5bd51144fb232b9e2e5c7" title="send data through a connected socket">sendAll()</a> takes that responsibility from you and resends as long as it needs, to completely send the data given to it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1222,7 +1257,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td></td></tr>
@@ -1232,8 +1267,37 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a129ed8c2d71ae845e231e4b05d9ff139" name="a129ed8c2d71ae845e231e4b05d9ff139"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a129ed8c2d71ae845e231e4b05d9ff139">&#9670;&#160;</a></span>sendTo()</h2>
+<a id="a2286e00075a7cfd434af9f8dd20473f7" name="a2286e00075a7cfd434af9f8dd20473f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2286e00075a7cfd434af9f8dd20473f7">&#9670;&#160;</a></span>sendAll() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNET_1_1IOResult.html">IOResult</a> NET::SimpleSocket::sendAll </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00321">321</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+
+</div>
+</div>
+<a id="a9c8c502c9c016eb917c685a9341db80b" name="a9c8c502c9c016eb917c685a9341db80b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c8c502c9c016eb917c685a9341db80b">&#9670;&#160;</a></span>sendTo() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1251,28 +1315,28 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>foreignAddress</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>peerAddress</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>foreignPort</em></span>&#160;)</td>
+          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>peerPort</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <p>Send the given buffer as a UDP datagram to the specified address / port.</p>
-<p>Can be substituted with <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> if the socket is first connected to an address and port. If <a class="el" href="#a129ed8c2d71ae845e231e4b05d9ff139">sendTo()</a> is used on a connected socket, the specified destination parameters will be used.</p>
-<p>If the message you are trying to send is too long for one of the underlying protocols a <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown. Like <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a>, <a class="el" href="#a129ed8c2d71ae845e231e4b05d9ff139">sendTo()</a> blocks until the message was sent.</p>
+<p>Can be substituted with <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a> if the socket is first connected to an address and port. If <a class="el" href="#a9c8c502c9c016eb917c685a9341db80b">sendTo()</a> is used on a connected socket, the specified destination parameters will be used.</p>
+<p>If the message you are trying to send is too long for one of the underlying protocols a <a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a> will be thrown. Like <a class="el" href="classNET_1_1SimpleSocket.html#a05b8d7a1cfa458e7e4e79acb80185077" title="send data through a connected socket">send()</a>, <a class="el" href="#a9c8c502c9c016eb917c685a9341db80b">sendTo()</a> blocks until the message was sent.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">buffer</td><td>data to be send </td></tr>
     <tr><td class="paramname">len</td><td>number of bytes to write </td></tr>
-    <tr><td class="paramname">foreignAddress</td><td>address to send to </td></tr>
-    <tr><td class="paramname">foreignPort</td><td>port number to send to </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a></td><td>address to send to </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a></td><td>port number to send to </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to send datagram </td></tr>
@@ -1281,6 +1345,44 @@ Protected Attributes</h2></td></tr>
 </dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="UDP_Commands_8cpp-example.html#a5">UDP_Commands.cpp</a>, and <a class="el" href="UDP_Multicast_8cpp-example.html#a6">UDP_Multicast.cpp</a>.</dd>
 </dl>
+
+</div>
+</div>
+<a id="a7221e0d75d80741b46945861570c5a1c" name="a7221e0d75d80741b46945861570c5a1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7221e0d75d80741b46945861570c5a1c">&#9670;&#160;</a></span>sendTo() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNET_1_1IOResult.html">IOResult</a> NET::UDPSocket::sendTo </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>buffer</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>peerAddress</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>peerPort</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts. </p>
+
+<p class="definition">Definition at line <a class="el" href="UDPSocket_8h_source.html#l00056">56</a> of file <a class="el" href="UDPSocket_8h_source.html">UDPSocket.h</a>.</p>
 
 </div>
 </div>
@@ -1493,7 +1595,7 @@ Protected Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>shutdown the connection in the specified direction </p>
-<p>This will gracefully end a connection by sending a FIN frame. Use this to end a normal communication cycle. To abort a connection see <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset any foreign addresses.">disconnect()</a>.</p>
+<p>This will gracefully end a connection by sending a FIN frame. Use this to end a normal communication cycle. To abort a connection see <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset peer address.">disconnect()</a>.</p>
 <p>Depending on the specified <a class="el" href="namespaceNET.html#a9b61e3d2422a1203909bd7985df95884" title="direction to close for a stream socket">ShutdownDirection</a>, calls for that direction will stop working. Use this function if you want to have more control than just destroing the socket. It allows you to cut the connection in one direction, or both.</p>
 <p>If you use <a class="el" href="classNET_1_1SimpleSocket.html#a14abd5d3c196375b470435d7f3f3648b" title="shutdown the connection in the specified direction">shutdown()</a> on an unconnected socket, the corresponding calls will simply stop working.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -1513,8 +1615,8 @@ Protected Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ab9998237c386b9606006836f7b7d6dff" name="ab9998237c386b9606006836f7b7d6dff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9998237c386b9606006836f7b7d6dff">&#9670;&#160;</a></span>timedConnect()</h2>
+<a id="a44967c0f3bedda46f925265400a7d764" name="a44967c0f3bedda46f925265400a7d764"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44967c0f3bedda46f925265400a7d764">&#9670;&#160;</a></span>timedConnect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1525,12 +1627,12 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4c">ConnectResult</a> NET::InternetSocket::timedConnect </td>
           <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>foreignAddress</em></span>, </td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>peerAddress</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>foreignPort</em></span>, </td>
+          <td class="paramtype">unsigned short</td>          <td class="paramname"><span class="paramname"><em>peerPort</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1545,12 +1647,13 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>establish a connection with the given foreign address and port </p>
-<p>Provides timeout for TCP socket connection establishment. When a timeout occurs, the OS may still continue the connection attempt in the background. Use <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset any foreign addresses.">disconnect()</a> or destroy the socket to avoid this.</p>
+<p>establish a connection with the given peer address and port </p>
+<p>Provides timeout for TCP socket connection establishment. When a timeout occurs, the OS may still continue the connection attempt in the background. Use <a class="el" href="classNET_1_1SimpleSocket.html#ad1c5da36fdd720816fb8f162aa59798d" title="Disconnect and unset peer address.">disconnect()</a> or destroy the socket to stop the attempt.</p>
+<p>If the waiting timeout expires while the connection attempt is still pending, InProgress is returned. Use <a class="el" href="classNET_1_1SimpleSocket.html#a7a1741f81c815fb705282dc1e4931796" title="check if a previously started connected attempt is finished">finishConnect()</a> to continue waiting for completion.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">foreignAddress</td><td>foreign address </td></tr>
-    <tr><td class="paramname">foreignPort</td><td>foreign port </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a6ff3077b9e6fd3df3930498984b442e2">peerAddress</a></td><td>peer address </td></tr>
+    <tr><td class="paramname"><a class="el" href="classNET_1_1InternetSocket.html#a96b0aaca719f7410e7c286208dcffdcf">peerPort</a></td><td>peer port </td></tr>
     <tr><td class="paramname">timeout</td><td>the timeout in ms after which connect will give up and return </td></tr>
   </table>
   </dd>
@@ -1611,7 +1714,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>in case an error occured </td></tr>
@@ -1668,7 +1771,7 @@ Protected Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html">IOResult</a> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structNET_1_1IOResult.html" title="Result of an I/O operation.">IOResult</a> </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>thrown if unable to receive datagram </td></tr>
@@ -1728,7 +1831,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00395">395</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00385">385</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>
@@ -1752,7 +1855,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="InternetSocket_8h_source.html#l00130">130</a> of file <a class="el" href="InternetSocket_8h_source.html">InternetSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="InternetSocket_8h_source.html#l00134">134</a> of file <a class="el" href="InternetSocket_8h_source.html">InternetSocket.h</a>.</p>
 
 </div>
 </div>
@@ -1776,7 +1879,7 @@ Protected Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00394">394</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00384">384</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>

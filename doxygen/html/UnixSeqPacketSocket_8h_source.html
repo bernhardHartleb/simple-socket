@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -128,7 +128,7 @@ $(function() {
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="classNET_1_1UnixSeqPacketSocket.html#abbe1de84c7e7e9d2a74596be64ec2b7a">   41</a></span>        <a class="code hl_function" href="classNET_1_1UnixSeqPacketSocket.html#abbe1de84c7e7e9d2a74596be64ec2b7a">createPair</a>( <span class="keywordtype">bool</span> nonBlocking = <span class="keyword">false</span>);</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>        <span class="comment">// Listen for incoming connections</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">using </span><a class="code hl_function" href="classNET_1_1SimpleSocket.html#a4fbefd8e494de3bfa0e2e743b91d06bf">SimpleSocket::listen</a>;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keyword">using </span><a class="code hl_function" href="classNET_1_1SimpleSocket.html#ab779ab049052f4b570ae544aff5e0dbc">SimpleSocket::listen</a>;</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>        <span class="comment">// Complete async connect attempt</span></div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keyword">using </span><a class="code hl_function" href="classNET_1_1SimpleSocket.html#a7a1741f81c815fb705282dc1e4931796">SimpleSocket::finishConnect</a>;</div>
@@ -147,8 +147,8 @@ $(function() {
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span><span class="preprocessor">#endif </span><span class="comment">// NET_UnixSeqPacketSocket_h__</span></div>
 <div class="ttc" id="aUnixSocket_8h_html"><div class="ttname"><a href="UnixSocket_8h.html">UnixSocket.h</a></div></div>
-<div class="ttc" id="aclassNET_1_1SimpleSocket_html_a4fbefd8e494de3bfa0e2e743b91d06bf"><div class="ttname"><a href="classNET_1_1SimpleSocket.html#a4fbefd8e494de3bfa0e2e743b91d06bf">NET::SimpleSocket::listen</a></div><div class="ttdeci">void listen(int backlog=128)</div><div class="ttdoc">listen for incoming connections</div></div>
 <div class="ttc" id="aclassNET_1_1SimpleSocket_html_a7a1741f81c815fb705282dc1e4931796"><div class="ttname"><a href="classNET_1_1SimpleSocket.html#a7a1741f81c815fb705282dc1e4931796">NET::SimpleSocket::finishConnect</a></div><div class="ttdeci">ConnectResult finishConnect(int timeout=0)</div><div class="ttdoc">check if a previously started connected attempt is finished</div></div>
+<div class="ttc" id="aclassNET_1_1SimpleSocket_html_ab779ab049052f4b570ae544aff5e0dbc"><div class="ttname"><a href="classNET_1_1SimpleSocket.html#ab779ab049052f4b570ae544aff5e0dbc">NET::SimpleSocket::listen</a></div><div class="ttdeci">void listen(int backlog=64)</div><div class="ttdoc">listen for incoming connections</div></div>
 <div class="ttc" id="aclassNET_1_1UnixSeqPacketSocket_html_a624e5d4543e05b6ea1bb9b9ab149458f"><div class="ttname"><a href="classNET_1_1UnixSeqPacketSocket.html#a624e5d4543e05b6ea1bb9b9ab149458f">NET::UnixSeqPacketSocket::accept</a></div><div class="ttdeci">std::optional&lt; UnixSeqPacketSocket &gt; accept() const</div></div>
 <div class="ttc" id="aclassNET_1_1UnixSeqPacketSocket_html_a85e1795d8378d34cf24843c72392455e"><div class="ttname"><a href="classNET_1_1UnixSeqPacketSocket.html#a85e1795d8378d34cf24843c72392455e">NET::UnixSeqPacketSocket::UnixSocket</a></div><div class="ttdeci">UnixSocket(int type, int protocol)</div><div class="ttdoc">allows a subclass to create new socket</div></div>
 <div class="ttc" id="aclassNET_1_1UnixSeqPacketSocket_html_a9c644d5dc089c143ca5d62f0ae65fe8d"><div class="ttname"><a href="classNET_1_1UnixSeqPacketSocket.html#a9c644d5dc089c143ca5d62f0ae65fe8d">NET::UnixSeqPacketSocket::timedAccept</a></div><div class="ttdeci">std::optional&lt; UnixSeqPacketSocket &gt; timedAccept(int timeout) const</div></div>

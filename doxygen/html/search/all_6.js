@@ -1,22 +1,8 @@
 var searchData=
 [
-  ['getbroadcastaddress_0',['getBroadcastAddress',['../classNET_1_1NetworkInterface.html#acf16c664f0ec7df74043ba21995e8946',1,'NET::NetworkInterface']]],
-  ['getdestinationaddress_1',['getDestinationAddress',['../classNET_1_1NetworkInterface.html#a860b15cc619b6b82f0f774c6d5fb41a6',1,'NET::NetworkInterface']]],
-  ['getforeignaddress_2',['getForeignAddress',['../classNET_1_1InternetSocket.html#a26f996c198c949e2d1e4f48bc4cb7086',1,'NET::InternetSocket']]],
-  ['getforeigninterface_3',['getForeignInterface',['../classNET_1_1CANSocket.html#a9a47199304879a7f1678b79fe2b89062',1,'NET::CANSocket']]],
-  ['getforeignpath_4',['getForeignPath',['../classNET_1_1UnixSocket.html#a034a014e33b09811df04416dd51b5b87',1,'NET::UnixSocket']]],
-  ['getforeignport_5',['getForeignPort',['../classNET_1_1InternetSocket.html#a89710d1bf797105b025c4ddfd4caaea3',1,'NET::InternetSocket']]],
-  ['gethardwareaddress_6',['getHardwareAddress',['../classNET_1_1NetworkInterface.html#a8816dc2d789da002d7b7ddb3cdf91d95',1,'NET::NetworkInterface']]],
-  ['getinterfaceaddress_7',['getInterfaceAddress',['../classNET_1_1NetworkInterface.html#a6a4f69bf797dc5c638eb4c835be82d76',1,'NET::NetworkInterface']]],
-  ['getinterfaceindex_8',['getInterfaceIndex',['../classNET_1_1CANSocket.html#a01df4a7d5b3d2bc4a3de1ebdbdebb3a9',1,'NET::CANSocket']]],
-  ['getinterfacename_9',['getInterfaceName',['../classNET_1_1CANSocket.html#a759a0e67663e9b99b0e13e677430d90e',1,'NET::CANSocket']]],
-  ['getlocaladdress_10',['getLocalAddress',['../classNET_1_1InternetSocket.html#a551f1fe68478f01a98de50241953f370',1,'NET::InternetSocket']]],
-  ['getlocalinterface_11',['getLocalInterface',['../classNET_1_1CANSocket.html#a9c9f15ac61d64157b72cfc5f304250d4',1,'NET::CANSocket']]],
-  ['getlocalpath_12',['getLocalPath',['../classNET_1_1UnixSocket.html#a8db6ab821a2001081dcca2d02edb51cb',1,'NET::UnixSocket']]],
-  ['getlocalport_13',['getLocalPort',['../classNET_1_1InternetSocket.html#a1daebeec59df97ad3d602e7a56af12b6',1,'NET::InternetSocket']]],
-  ['getmtu_14',['getMTU',['../classNET_1_1NetworkInterface.html#a15da64837738c3f555980e3d11cc10fc',1,'NET::NetworkInterface']]],
-  ['getnetmask_15',['getNetmask',['../classNET_1_1NetworkInterface.html#aa9f54a99b56e397b37974dcbf10e145a',1,'NET::NetworkInterface']]],
-  ['getnetworkaddresses_16',['getNetworkAddresses',['../namespaceNET.html#a95d8269ce9e34533e328185b092ee528',1,'NET']]],
-  ['getnetworkinterfaces_17',['getNetworkInterfaces',['../namespaceNET.html#abb32304e7f86bf2379e62634ea55d930',1,'NET']]],
-  ['gid_18',['gid',['../structNET_1_1UnixSocket_1_1PeerCredentials.html#a5993e5e0a7fc8720cdee5863d30d00d8',1,'NET::UnixSocket::PeerCredentials']]]
+  ['getinterfaceindex_0',['getInterfaceIndex',['../classNET_1_1CANSocket.html#a01df4a7d5b3d2bc4a3de1ebdbdebb3a9',1,'NET::CANSocket']]],
+  ['getinterfacename_1',['getInterfaceName',['../classNET_1_1CANSocket.html#a759a0e67663e9b99b0e13e677430d90e',1,'NET::CANSocket']]],
+  ['getnetworkaddresses_2',['getNetworkAddresses',['../namespaceNET.html#a95d8269ce9e34533e328185b092ee528',1,'NET']]],
+  ['getnetworkinterfaces_3',['getNetworkInterfaces',['../namespaceNET.html#abb32304e7f86bf2379e62634ea55d930',1,'NET']]],
+  ['gid_4',['gid',['../structNET_1_1UnixSocket_1_1PeerCredentials.html#a5993e5e0a7fc8720cdee5863d30d00d8',1,'NET::UnixSocket::PeerCredentials']]]
 ];

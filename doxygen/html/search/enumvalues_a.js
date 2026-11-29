@@ -1,8 +1,6 @@
 var searchData=
 [
-  ['shutdown_0',['SHUTDOWN',['../classNET_1_1SCTPSocket.html#a5cacc0e36b9370338ae04154d18da02aa5fd408505ffab464d974b4bd2394a74a',1,'NET::SCTPSocket']]],
-  ['stop_5fboth_1',['STOP_BOTH',['../namespaceNET.html#a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7',1,'NET']]],
-  ['stop_5freceive_2',['STOP_RECEIVE',['../namespaceNET.html#a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43',1,'NET']]],
-  ['stop_5fsend_3',['STOP_SEND',['../namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e',1,'NET']]],
-  ['success_4',['Success',['../namespaceNET.html#a6234637576bbb2ec0600642d629c2104a505a83f220c02df2f85c3810cd9ceb38',1,'NET']]]
+  ['read_0',['Read',['../classNET_1_1EventLoop.html#a60ed5500ca6366544ea34949e904a781a1ccb78ee7354dbf53db1964cfbdc82d0',1,'NET::EventLoop']]],
+  ['receive_1',['Receive',['../namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2',1,'NET']]],
+  ['refused_2',['Refused',['../namespaceNET.html#aaf70b419dfaefe3a31207434ee82ff4caf48b206184b7442983452ea4c3e88a3a',1,'NET']]]
 ];

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -114,16 +114,20 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw CAN socket class.  <a href="classNET_1_1CANRawSocket.html#details">More...</a><br /></td></tr>
 <tr class="memitem:CANSocket" id="r_CANSocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1CANSocket.html">CANSocket</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">CAN socket class.  <a href="classNET_1_1CANSocket.html#details">More...</a><br /></td></tr>
-<tr class="memitem:EventHandler" id="r_EventHandler"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1EventHandler.html">EventHandler</a></td></tr>
+<tr class="memitem:EventLoop" id="r_EventLoop"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1EventLoop.html">EventLoop</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-threaded Linux epoll dispatcher.  <a href="classNET_1_1EventLoop.html#details">More...</a><br /></td></tr>
 <tr class="memitem:InternetSocket" id="r_InternetSocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1InternetSocket.html">InternetSocket</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internet socket class.  <a href="classNET_1_1InternetSocket.html#details">More...</a><br /></td></tr>
 <tr class="memitem:NetworkAddressInfo" id="r_NetworkAddressInfo"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structNET_1_1NetworkAddressInfo.html">NetworkAddressInfo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parameters of a single network address entry.  <a href="structNET_1_1NetworkAddressInfo.html#details">More...</a><br /></td></tr>
 <tr class="memitem:NetworkInterface" id="r_NetworkInterface"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1NetworkInterface.html">NetworkInterface</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Basic network interface operations.  <a href="classNET_1_1NetworkInterface.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SCTPSocket" id="r_SCTPSocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SCTPSocket.html">SCTPSocket</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">SCTP socket class.  <a href="classNET_1_1SCTPSocket.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SocketException" id="r_SocketException"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SocketException.html">SocketException</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signals a problem with the execution of a socket call.  <a href="classNET_1_1SocketException.html#details">More...</a><br /></td></tr>
 <tr class="memitem:IOResult" id="r_IOResult"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="structNET_1_1IOResult.html">IOResult</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Result of an I/O operation.  <a href="structNET_1_1IOResult.html#details">More...</a><br /></td></tr>
 <tr class="memitem:SimpleSocket" id="r_SimpleSocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1SimpleSocket.html">SimpleSocket</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A socket representing a basic communication endpoint.  <a href="classNET_1_1SimpleSocket.html#details">More...</a><br /></td></tr>
 <tr class="memitem:TCPSocket" id="r_TCPSocket"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classNET_1_1TCPSocket.html">TCPSocket</a></td></tr>
@@ -166,9 +170,9 @@ Enumerations</h2></td></tr>
 <br />
  }</td></tr>
 <tr class="memdesc:aaf70b419dfaefe3a31207434ee82ff4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">result of the connection attempt  <a href="#aaf70b419dfaefe3a31207434ee82ff4c">More...</a><br /></td></tr>
-<tr class="memitem:a9b61e3d2422a1203909bd7985df95884" id="r_a9b61e3d2422a1203909bd7985df95884"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#a9b61e3d2422a1203909bd7985df95884">ShutdownDirection</a> { <a class="el" href="#a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43">STOP_RECEIVE</a>
-, <a class="el" href="#a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e">STOP_SEND</a>
-, <a class="el" href="#a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7">STOP_BOTH</a>
+<tr class="memitem:a9b61e3d2422a1203909bd7985df95884" id="r_a9b61e3d2422a1203909bd7985df95884"><td class="memItemLeft">enum class &#160;</td><td class="memItemRight"><a class="el" href="#a9b61e3d2422a1203909bd7985df95884">ShutdownDirection</a> { <a class="el" href="#a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2">Receive</a>
+, <a class="el" href="#a9b61e3d2422a1203909bd7985df95884a94966d90747b97d1f0f206c98a8b1ac3">Send</a>
+, <a class="el" href="#a9b61e3d2422a1203909bd7985df95884a130c5b3473c57faa76e2a1c54e26f88e">Both</a>
  }</td></tr>
 <tr class="memdesc:a9b61e3d2422a1203909bd7985df95884"><td class="mdescLeft">&#160;</td><td class="mdescRight">direction to close for a stream socket  <a href="#a9b61e3d2422a1203909bd7985df95884">More...</a><br /></td></tr>
 </table><table class="memberdecls">
@@ -178,8 +182,11 @@ Functions</h2></td></tr>
 <tr class="memdesc:a95d8269ce9e34533e328185b092ee528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return IPv4/IPv6 address entries for the local network interfaces.  <br /></td></tr>
 <tr class="memitem:abb32304e7f86bf2379e62634ea55d930" id="r_abb32304e7f86bf2379e62634ea55d930"><td class="memItemLeft">std::vector&lt; <a class="el" href="classNET_1_1NetworkInterface.html">NetworkInterface</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abb32304e7f86bf2379e62634ea55d930">getNetworkInterfaces</a> ()</td></tr>
 <tr class="memdesc:abb32304e7f86bf2379e62634ea55d930"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns list of all network interfaces regardless of their state.  <br /></td></tr>
-<tr class="memitem:ac207188d9fe7362a8fb80b8d46677a3c" id="r_ac207188d9fe7362a8fb80b8d46677a3c"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ac207188d9fe7362a8fb80b8d46677a3c">resolveHostname</a> (const std::string &amp;hostname)</td></tr>
-<tr class="memitem:a44570e867542281459dc6403d38f0ace" id="r_a44570e867542281459dc6403d38f0ace"><td class="memItemLeft">uint16_t&#160;</td><td class="memItemRight"><a class="el" href="#a44570e867542281459dc6403d38f0ace">resolveService</a> (const std::string &amp;service, const std::string &amp;protocol=&quot;tcp&quot;)</td></tr>
+<tr class="memitem:ad2fa16e069d0ea9c1779558f6d9edc0e" id="r_ad2fa16e069d0ea9c1779558f6d9edc0e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#ad2fa16e069d0ea9c1779558f6d9edc0e">resolveHostname</a> (const std::string &amp;hostname, <a class="el" href="#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family=<a class="el" href="#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a>)</td></tr>
+<tr class="memdesc:ad2fa16e069d0ea9c1779558f6d9edc0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a hostname to the first available IP address.  <br /></td></tr>
+<tr class="memitem:a94b03c8d289f7bc105e7add4516a2285" id="r_a94b03c8d289f7bc105e7add4516a2285"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a94b03c8d289f7bc105e7add4516a2285">resolveHostnameAll</a> (const std::string &amp;hostname, <a class="el" href="#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a> family=<a class="el" href="#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a>)</td></tr>
+<tr class="memdesc:a94b03c8d289f7bc105e7add4516a2285"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a hostname to all available IP addresses.  <br /></td></tr>
+<tr class="memitem:a978b8ebb080d86d4a02233a3eb26986f" id="r_a978b8ebb080d86d4a02233a3eb26986f"><td class="memItemLeft">unsigned short&#160;</td><td class="memItemRight"><a class="el" href="#a978b8ebb080d86d4a02233a3eb26986f">resolveService</a> (const std::string &amp;service, const std::string &amp;protocol=&quot;tcp&quot;)</td></tr>
 </table>
 <a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Enumeration Type Documentation</h2>
 <a id="a657e1fa5f020df28069800f3fb19eab6" name="a657e1fa5f020df28069800f3fb19eab6"></a>
@@ -230,7 +237,7 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="aaf70b419dfaefe3a31207434ee82ff4ca12d868c18cb29bf58f02b504be9033fd" name="aaf70b419dfaefe3a31207434ee82ff4ca12d868c18cb29bf58f02b504be9033fd"></a>InProgress&#160;</td><td class="fielddoc"><p>the attempt is still pending, check again with finishConnect() </p>
 </td></tr>
-<tr><td class="fieldname"><a id="aaf70b419dfaefe3a31207434ee82ff4cac85a251cc457840f1e032f1b733e9398" name="aaf70b419dfaefe3a31207434ee82ff4cac85a251cc457840f1e032f1b733e9398"></a>Timeout&#160;</td><td class="fielddoc"><p>the attempt timed out and was given up </p>
+<tr><td class="fieldname"><a id="aaf70b419dfaefe3a31207434ee82ff4cac85a251cc457840f1e032f1b733e9398" name="aaf70b419dfaefe3a31207434ee82ff4cac85a251cc457840f1e032f1b733e9398"></a>Timeout&#160;</td><td class="fielddoc"><p>the attempt failed due to network timeout and was given up </p>
 </td></tr>
 <tr><td class="fieldname"><a id="aaf70b419dfaefe3a31207434ee82ff4caf48b206184b7442983452ea4c3e88a3a" name="aaf70b419dfaefe3a31207434ee82ff4caf48b206184b7442983452ea4c3e88a3a"></a>Refused&#160;</td><td class="fielddoc"><p>the peer refused the connection </p>
 </td></tr>
@@ -240,7 +247,7 @@ Functions</h2></td></tr>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00093">93</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00080">80</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>
@@ -282,24 +289,32 @@ Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="#a9b61e3d2422a1203909bd7985df95884">NET::ShutdownDirection</a></td>
+          <td class="memname">enum class <a class="el" href="#a9b61e3d2422a1203909bd7985df95884">NET::ShutdownDirection</a></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>direction to close for a stream socket </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43" name="a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43"></a>STOP_RECEIVE&#160;</td><td class="fielddoc"><p>disable all variants of receive() on the socket, send calls still work </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2" name="a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2"></a>Receive&#160;</td><td class="fielddoc"><p>disable all variants of receive() on the socket, send calls still work </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e" name="a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e"></a>STOP_SEND&#160;</td><td class="fielddoc"><p>disable all variants of send() on the socket, receive calls still work </p>
+<tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884a94966d90747b97d1f0f206c98a8b1ac3" name="a9b61e3d2422a1203909bd7985df95884a94966d90747b97d1f0f206c98a8b1ac3"></a>Send&#160;</td><td class="fielddoc"><p>disable all variants of send() on the socket, receive calls still work </p>
 </td></tr>
-<tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7" name="a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7"></a>STOP_BOTH&#160;</td><td class="fielddoc"><p>disable all send() and receive() calls on the socket </p>
+<tr><td class="fieldname"><a id="a9b61e3d2422a1203909bd7985df95884a130c5b3473c57faa76e2a1c54e26f88e" name="a9b61e3d2422a1203909bd7985df95884a130c5b3473c57faa76e2a1c54e26f88e"></a>Both&#160;</td><td class="fielddoc"><p>disable all send() and receive() calls on the socket </p>
 </td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00104">104</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00091">91</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>
@@ -320,7 +335,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Return IPv4/IPv6 address entries for the local network interfaces. </p>
-<p>One <a class="el" href="structNET_1_1NetworkAddressInfo.html">NetworkAddressInfo</a> is returned per address, so an interface can occur multiple times when it has multiple IPv4/IPv6 addresses. Link-layer entries (AF_PACKET / AF_LINK) are ignored.</p>
+<p>One <a class="el" href="structNET_1_1NetworkAddressInfo.html" title="Parameters of a single network address entry.">NetworkAddressInfo</a> is returned per address, so an interface can occur multiple times when it has multiple IPv4/IPv6 addresses. Link-layer entries (AF_PACKET / AF_LINK) are ignored.</p>
 <dl class="section return"><dt>Returns</dt><dd>interface address entries returned by getifaddrs() </dd></dl>
 
 </div>
@@ -347,8 +362,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ac207188d9fe7362a8fb80b8d46677a3c" name="ac207188d9fe7362a8fb80b8d46677a3c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac207188d9fe7362a8fb80b8d46677a3c">&#9670;&#160;</a></span>resolveHostname()</h2>
+<a id="ad2fa16e069d0ea9c1779558f6d9edc0e" name="ad2fa16e069d0ea9c1779558f6d9edc0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad2fa16e069d0ea9c1779558f6d9edc0e">&#9670;&#160;</a></span>resolveHostname()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -356,32 +371,82 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">std::string NET::resolveHostname </td>
           <td>(</td>
-          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>hostname</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>hostname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a></td>          <td class="paramname"><span class="paramname"><em>family</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Resolve the specified hostname to a standard IPv4 address. If the operating system doesn't know the hostname yet this means a DNS lookup.</p>
+
+<p>Resolve a hostname to the first available IP address. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">hostname</td><td>domain name </td></tr>
+    <tr><td class="paramname">hostname</td><td>hostname to resolve </td></tr>
+    <tr><td class="paramname">family</td><td>requested address family </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>resolved hostname as standard IPv4 address </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>resolved IP address </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>if resolution failed </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_8cpp-example.html#a0">TCP_Client.cpp</a>.</dd>
 </dl>
 
 </div>
 </div>
-<a id="a44570e867542281459dc6403d38f0ace" name="a44570e867542281459dc6403d38f0ace"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a44570e867542281459dc6403d38f0ace">&#9670;&#160;</a></span>resolveService()</h2>
+<a id="a94b03c8d289f7bc105e7add4516a2285" name="a94b03c8d289f7bc105e7add4516a2285"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94b03c8d289f7bc105e7add4516a2285">&#9670;&#160;</a></span>resolveHostnameAll()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint16_t NET::resolveService </td>
+          <td class="memname">std::vector&lt; std::string &gt; NET::resolveHostnameAll </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>hostname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a657e1fa5f020df28069800f3fb19eab6">AddressFamily</a></td>          <td class="paramname"><span class="paramname"><em>family</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#a657e1fa5f020df28069800f3fb19eab6a18565c1ed23cf01bb372e354fbc670dd">IPv4</a></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve a hostname to all available IP addresses. </p>
+<p>Returns unique addresses in the order provided by the system resolver.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">hostname</td><td>hostname to resolve </td></tr>
+    <tr><td class="paramname">family</td><td>requested address family </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>resolved IP addresses </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classNET_1_1SocketException.html" title="Signals a problem with the execution of a socket call.">SocketException</a></td><td>if resolution failed </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a978b8ebb080d86d4a02233a3eb26986f" name="a978b8ebb080d86d4a02233a3eb26986f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a978b8ebb080d86d4a02233a3eb26986f">&#9670;&#160;</a></span>resolveService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">unsigned short NET::resolveService </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>service</em></span>, </td>
         </tr>

@@ -1,4 +1,4 @@
-<map id="include/simple_socket/EventHandler.h" name="include/simple_socket/EventHandler.h">
+<map id="include/simple_socket/EventLoop.h" name="include/simple_socket/EventLoop.h">
 <area shape="rect" id="Node000001" title=" " alt="" coords="283,5,433,48"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,96,90,123"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="283,50,105,96,104,91,282,45"/>

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -108,7 +108,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <p>Shows how independent UDP receivers are dispatched by one event loop in a single thread.</p>
-<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="EventHandler_8h.html">simple_socket/EventHandler.h</a>&gt;</span></div>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="EventLoop_8h.html">simple_socket/EventLoop.h</a>&gt;</span></div>
 <div class="line"><span class="preprocessor">#include &lt;<a class="code" href="UDPSocket_8h.html">simple_socket/UDPSocket.h</a>&gt;</span></div>
 <div class="line"> </div>
 <div class="line"><span class="preprocessor">#include &lt;array&gt;</span></div>
@@ -129,7 +129,7 @@ $(function() {
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">int</span> MaxDatagramsPerEvent = 32;</div>
 <div class="line"> </div>
 <div class="line">    std::array&lt;<a id="_a0" name="_a0"></a><a class="code hl_class" href="classNET_1_1UDPSocket.html">NET::UDPSocket</a>, Ports.size()&gt; sockets;</div>
-<div class="line">    <a id="_a1" name="_a1"></a><a class="code hl_class" href="classNET_1_1EventHandler.html">NET::EventHandler</a> events;</div>
+<div class="line">    <a id="_a1" name="_a1"></a><a class="code hl_class" href="classNET_1_1EventLoop.html">NET::EventLoop</a> events;</div>
 <div class="line"> </div>
 <div class="line">    <span class="keywordflow">for</span> (std::size_t i = 0; i &lt; sockets.size(); ++i)</div>
 <div class="line">    {</div>
@@ -137,11 +137,11 @@ $(function() {
 <div class="line">        socket.bind(<span class="stringliteral">&quot;127.0.0.1&quot;</span>, Ports[i]);</div>
 <div class="line">        socket.setBlocking(<span class="keyword">false</span>);</div>
 <div class="line"> </div>
-<div class="line">        events.<a id="a2" name="a2"></a><a class="code hl_function" href="classNET_1_1EventHandler.html#a2ea955b7fba1c4f85699d00ef4522750">add</a>(socket.nativeHandle(), <a id="_a3" name="_a3"></a><a class="code hl_enumvalue" href="classNET_1_1EventHandler.html#afdf6b959379932f8017c1e33d34b0853ab48c8061f5b70d4e5dde4f195462e086">NET::EventHandler::Read</a>,</div>
-<div class="line">                   [&amp;, i](<span class="keywordtype">int</span>, <a id="_a4" name="_a4"></a><a class="code hl_typedef" href="classNET_1_1EventHandler.html#ada4bc1fc90e6c1f9f86ab7e385f23357">NET::EventHandler::Events</a> flags)</div>
+<div class="line">        events.<a id="a2" name="a2"></a><a class="code hl_function" href="classNET_1_1EventLoop.html#a72de3f889bce91aa73ad12d18b006779">add</a>(socket.nativeHandle(), <a id="_a3" name="_a3"></a><a class="code hl_enumvalue" href="classNET_1_1EventLoop.html#a60ed5500ca6366544ea34949e904a781a1ccb78ee7354dbf53db1964cfbdc82d0">NET::EventLoop::Read</a>,</div>
+<div class="line">                   [&amp;, i](<span class="keywordtype">int</span>, <a id="_a4" name="_a4"></a><a class="code hl_typedef" href="classNET_1_1EventLoop.html#a999bc0dc206b63d74ab40ccee519ccf7">NET::EventLoop::Events</a> flags)</div>
 <div class="line">        {</div>
 <div class="line">            <span class="comment">// Error and Hup are delivered regardless of subscribed interests</span></div>
-<div class="line">            if (flags &amp; (NET::EventHandler::Error | NET::EventHandler::Hangup))</div>
+<div class="line">            if (flags &amp; (NET::EventLoop::Error | NET::EventLoop::Hangup))</div>
 <div class="line">                throw std::runtime_error(<span class="stringliteral">&quot;UDP socket error on port &quot;</span> + std::to_string(Ports[i]));</div>
 <div class="line"> </div>
 <div class="line">            <span class="comment">// Level-triggered: read queued datagrams until WouldBlock</span></div>
@@ -165,7 +165,7 @@ $(function() {
 <div class="line">                std::cout &lt;&lt; <span class="stringliteral">&quot;\&quot;&quot;</span> &lt;&lt; std::endl;</div>
 <div class="line"> </div>
 <div class="line">                <span class="keywordflow">if</span> (std::string_view(buffer.data(), result.bytes) == <span class="stringliteral">&quot;quit&quot;</span>) {</div>
-<div class="line">                    events.<a id="a7" name="a7"></a><a class="code hl_function" href="classNET_1_1EventHandler.html#a311b16de30184f6e1668cb13d03cbaf6">stop</a>();</div>
+<div class="line">                    events.<a id="a7" name="a7"></a><a class="code hl_function" href="classNET_1_1EventLoop.html#af4b3721ec4544649df98804ebf2f5307">stop</a>();</div>
 <div class="line">                    <span class="keywordflow">return</span>;</div>
 <div class="line">                }</div>
 <div class="line">            }</div>
@@ -185,13 +185,13 @@ $(function() {
 <div class="line">        <span class="keywordflow">return</span> 1;</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-<div class="ttc" id="aEventHandler_8h_html"><div class="ttname"><a href="EventHandler_8h.html">EventHandler.h</a></div></div>
+<div class="ttc" id="aEventLoop_8h_html"><div class="ttname"><a href="EventLoop_8h.html">EventLoop.h</a></div></div>
 <div class="ttc" id="aUDPSocket_8h_html"><div class="ttname"><a href="UDPSocket_8h.html">UDPSocket.h</a></div></div>
-<div class="ttc" id="aclassNET_1_1EventHandler_html"><div class="ttname"><a href="classNET_1_1EventHandler.html">NET::EventHandler</a></div><div class="ttdef"><b>Definition</b> <a href="EventHandler_8h_source.html#l00019">EventHandler.h:20</a></div></div>
-<div class="ttc" id="aclassNET_1_1EventHandler_html_a2ea955b7fba1c4f85699d00ef4522750"><div class="ttname"><a href="classNET_1_1EventHandler.html#a2ea955b7fba1c4f85699d00ef4522750">NET::EventHandler::add</a></div><div class="ttdeci">void add(int fd, Events interests, Callback callback)</div></div>
-<div class="ttc" id="aclassNET_1_1EventHandler_html_a311b16de30184f6e1668cb13d03cbaf6"><div class="ttname"><a href="classNET_1_1EventHandler.html#a311b16de30184f6e1668cb13d03cbaf6">NET::EventHandler::stop</a></div><div class="ttdeci">void stop() noexcept</div></div>
-<div class="ttc" id="aclassNET_1_1EventHandler_html_ada4bc1fc90e6c1f9f86ab7e385f23357"><div class="ttname"><a href="classNET_1_1EventHandler.html#ada4bc1fc90e6c1f9f86ab7e385f23357">NET::EventHandler::Events</a></div><div class="ttdeci">std::uint32_t Events</div><div class="ttdef"><b>Definition</b> <a href="EventHandler_8h_source.html#l00022">EventHandler.h:22</a></div></div>
-<div class="ttc" id="aclassNET_1_1EventHandler_html_afdf6b959379932f8017c1e33d34b0853ab48c8061f5b70d4e5dde4f195462e086"><div class="ttname"><a href="classNET_1_1EventHandler.html#afdf6b959379932f8017c1e33d34b0853ab48c8061f5b70d4e5dde4f195462e086">NET::EventHandler::Read</a></div><div class="ttdeci">@ Read</div><div class="ttdef"><b>Definition</b> <a href="EventHandler_8h_source.html#l00030">EventHandler.h:30</a></div></div>
+<div class="ttc" id="aclassNET_1_1EventLoop_html"><div class="ttname"><a href="classNET_1_1EventLoop.html">NET::EventLoop</a></div><div class="ttdoc">Single-threaded Linux epoll dispatcher.</div><div class="ttdef"><b>Definition</b> <a href="EventLoop_8h_source.html#l00021">EventLoop.h:22</a></div></div>
+<div class="ttc" id="aclassNET_1_1EventLoop_html_a60ed5500ca6366544ea34949e904a781a1ccb78ee7354dbf53db1964cfbdc82d0"><div class="ttname"><a href="classNET_1_1EventLoop.html#a60ed5500ca6366544ea34949e904a781a1ccb78ee7354dbf53db1964cfbdc82d0">NET::EventLoop::Read</a></div><div class="ttdeci">@ Read</div><div class="ttdef"><b>Definition</b> <a href="EventLoop_8h_source.html#l00032">EventLoop.h:32</a></div></div>
+<div class="ttc" id="aclassNET_1_1EventLoop_html_a72de3f889bce91aa73ad12d18b006779"><div class="ttname"><a href="classNET_1_1EventLoop.html#a72de3f889bce91aa73ad12d18b006779">NET::EventLoop::add</a></div><div class="ttdeci">void add(int fd, Events interests, Callback callback)</div><div class="ttdoc">Does not take ownership of the descriptor. The watched fd must remain open until remove().</div></div>
+<div class="ttc" id="aclassNET_1_1EventLoop_html_a999bc0dc206b63d74ab40ccee519ccf7"><div class="ttname"><a href="classNET_1_1EventLoop.html#a999bc0dc206b63d74ab40ccee519ccf7">NET::EventLoop::Events</a></div><div class="ttdeci">std::uint32_t Events</div><div class="ttdef"><b>Definition</b> <a href="EventLoop_8h_source.html#l00024">EventLoop.h:24</a></div></div>
+<div class="ttc" id="aclassNET_1_1EventLoop_html_af4b3721ec4544649df98804ebf2f5307"><div class="ttname"><a href="classNET_1_1EventLoop.html#af4b3721ec4544649df98804ebf2f5307">NET::EventLoop::stop</a></div><div class="ttdeci">void stop() noexcept</div><div class="ttdoc">May be called from another thread to interrupt run()/wait(-1). Stop remains requested until reset.</div></div>
 <div class="ttc" id="aclassNET_1_1UDPSocket_html"><div class="ttname"><a href="classNET_1_1UDPSocket.html">NET::UDPSocket</a></div><div class="ttdoc">UDP socket class.</div><div class="ttdef"><b>Definition</b> <a href="UDPSocket_8h_source.html#l00009">UDPSocket.h:10</a></div></div>
 <div class="ttc" id="anamespaceNET_html_a6234637576bbb2ec0600642d629c2104a505a83f220c02df2f85c3810cd9ceb38"><div class="ttname"><a href="namespaceNET.html#a6234637576bbb2ec0600642d629c2104a505a83f220c02df2f85c3810cd9ceb38">NET::IOStatus::Success</a></div><div class="ttdeci">@ Success</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00057">SimpleSocket.h:57</a></div></div>
 <div class="ttc" id="anamespaceNET_html_a6234637576bbb2ec0600642d629c2104ae799f8e2bec1c2593f034ec5060229e6"><div class="ttname"><a href="namespaceNET.html#a6234637576bbb2ec0600642d629c2104ae799f8e2bec1c2593f034ec5060229e6">NET::IOStatus::WouldBlock</a></div><div class="ttdeci">@ WouldBlock</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00058">SimpleSocket.h:58</a></div></div>

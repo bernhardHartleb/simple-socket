@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['events_0',['Events',['../classNET_1_1EventHandler.html#ada4bc1fc90e6c1f9f86ab7e385f23357',1,'NET::EventHandler']]]
+  ['events_0',['Events',['../classNET_1_1EventLoop.html#a999bc0dc206b63d74ab40ccee519ccf7',1,'NET::EventLoop']]]
 ];

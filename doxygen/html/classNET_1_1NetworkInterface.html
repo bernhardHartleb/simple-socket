@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -108,40 +108,44 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
+<p>Basic network interface operations.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="NetworkInterface_8h_source.html">simple_socket/NetworkInterface.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a02b07a12f19360caa5ef7408ed632dbd" id="r_a02b07a12f19360caa5ef7408ed632dbd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a02b07a12f19360caa5ef7408ed632dbd">NetworkInterface</a> (std::string_view interface)</td></tr>
 <tr class="memitem:a8c576a3a15a66426060aaa6d02c68692" id="r_a8c576a3a15a66426060aaa6d02c68692"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a8c576a3a15a66426060aaa6d02c68692">name</a> () const</td></tr>
-<tr class="memitem:a6a4f69bf797dc5c638eb4c835be82d76" id="r_a6a4f69bf797dc5c638eb4c835be82d76"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a6a4f69bf797dc5c638eb4c835be82d76">getInterfaceAddress</a> () const</td></tr>
-<tr class="memdesc:a6a4f69bf797dc5c638eb4c835be82d76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 address of the given network interface.  <br /></td></tr>
-<tr class="memitem:a99c66d5ecfbb1f554486af4a00012c1d" id="r_a99c66d5ecfbb1f554486af4a00012c1d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a99c66d5ecfbb1f554486af4a00012c1d">setInterfaceAddress</a> (std::string_view address)</td></tr>
-<tr class="memdesc:a99c66d5ecfbb1f554486af4a00012c1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the IPv4 address of the given network interface.  <br /></td></tr>
-<tr class="memitem:acf16c664f0ec7df74043ba21995e8946" id="r_acf16c664f0ec7df74043ba21995e8946"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#acf16c664f0ec7df74043ba21995e8946">getBroadcastAddress</a> () const</td></tr>
-<tr class="memdesc:acf16c664f0ec7df74043ba21995e8946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 broadcast address of the given network interface.  <br /></td></tr>
-<tr class="memitem:a55bc2d06b7c4fdbb0d97c0e874ce67ec" id="r_a55bc2d06b7c4fdbb0d97c0e874ce67ec"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a55bc2d06b7c4fdbb0d97c0e874ce67ec">setBroadcastAddress</a> (std::string_view address)</td></tr>
+<tr class="memitem:a1ee576758caf1492f80371f92def5d62" id="r_a1ee576758caf1492f80371f92def5d62"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a1ee576758caf1492f80371f92def5d62">address</a> () const</td></tr>
+<tr class="memdesc:a1ee576758caf1492f80371f92def5d62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 address of the given network interface.  <br /></td></tr>
+<tr class="memitem:a18a5130c73c2226183e16ed60a20f41a" id="r_a18a5130c73c2226183e16ed60a20f41a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a18a5130c73c2226183e16ed60a20f41a">setAddress</a> (std::string_view <a class="el" href="#a1ee576758caf1492f80371f92def5d62">address</a>)</td></tr>
+<tr class="memdesc:a18a5130c73c2226183e16ed60a20f41a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the IPv4 address of the given network interface.  <br /></td></tr>
+<tr class="memitem:aaa67faeadff30b4db13e972c9aba6acd" id="r_aaa67faeadff30b4db13e972c9aba6acd"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aaa67faeadff30b4db13e972c9aba6acd">broadcastAddress</a> () const</td></tr>
+<tr class="memdesc:aaa67faeadff30b4db13e972c9aba6acd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 broadcast address of the given network interface.  <br /></td></tr>
+<tr class="memitem:a55bc2d06b7c4fdbb0d97c0e874ce67ec" id="r_a55bc2d06b7c4fdbb0d97c0e874ce67ec"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a55bc2d06b7c4fdbb0d97c0e874ce67ec">setBroadcastAddress</a> (std::string_view <a class="el" href="#a1ee576758caf1492f80371f92def5d62">address</a>)</td></tr>
 <tr class="memdesc:a55bc2d06b7c4fdbb0d97c0e874ce67ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the IPv4 broadcast address of the given network interface.  <br /></td></tr>
-<tr class="memitem:aa9f54a99b56e397b37974dcbf10e145a" id="r_aa9f54a99b56e397b37974dcbf10e145a"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#aa9f54a99b56e397b37974dcbf10e145a">getNetmask</a> () const</td></tr>
-<tr class="memdesc:aa9f54a99b56e397b37974dcbf10e145a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 netmask of the given network interface.  <br /></td></tr>
-<tr class="memitem:a08e37d7d54484d58734f49f64a1a8bbf" id="r_a08e37d7d54484d58734f49f64a1a8bbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a08e37d7d54484d58734f49f64a1a8bbf">setNetmask</a> (std::string_view address)</td></tr>
+<tr class="memitem:a1cdedfa97deded220c60f45794714130" id="r_a1cdedfa97deded220c60f45794714130"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a1cdedfa97deded220c60f45794714130">netmask</a> () const</td></tr>
+<tr class="memdesc:a1cdedfa97deded220c60f45794714130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 netmask of the given network interface.  <br /></td></tr>
+<tr class="memitem:a08e37d7d54484d58734f49f64a1a8bbf" id="r_a08e37d7d54484d58734f49f64a1a8bbf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a08e37d7d54484d58734f49f64a1a8bbf">setNetmask</a> (std::string_view <a class="el" href="#a1ee576758caf1492f80371f92def5d62">address</a>)</td></tr>
 <tr class="memdesc:a08e37d7d54484d58734f49f64a1a8bbf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the IPv4 netmask of the given network interface.  <br /></td></tr>
-<tr class="memitem:a860b15cc619b6b82f0f774c6d5fb41a6" id="r_a860b15cc619b6b82f0f774c6d5fb41a6"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a860b15cc619b6b82f0f774c6d5fb41a6">getDestinationAddress</a> () const</td></tr>
-<tr class="memdesc:a860b15cc619b6b82f0f774c6d5fb41a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 destination address of the given network interface.  <br /></td></tr>
-<tr class="memitem:a5b591b8cafb6a2ccfa53b6fe1aa7f5b3" id="r_a5b591b8cafb6a2ccfa53b6fe1aa7f5b3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5b591b8cafb6a2ccfa53b6fe1aa7f5b3">setDestinationAddress</a> (std::string_view address)</td></tr>
+<tr class="memitem:a0a19eb10c4228a1677ffbbd27129a03e" id="r_a0a19eb10c4228a1677ffbbd27129a03e"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a0a19eb10c4228a1677ffbbd27129a03e">destinationAddress</a> () const</td></tr>
+<tr class="memdesc:a0a19eb10c4228a1677ffbbd27129a03e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the IPv4 destination address of the given network interface.  <br /></td></tr>
+<tr class="memitem:a5b591b8cafb6a2ccfa53b6fe1aa7f5b3" id="r_a5b591b8cafb6a2ccfa53b6fe1aa7f5b3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5b591b8cafb6a2ccfa53b6fe1aa7f5b3">setDestinationAddress</a> (std::string_view <a class="el" href="#a1ee576758caf1492f80371f92def5d62">address</a>)</td></tr>
 <tr class="memdesc:a5b591b8cafb6a2ccfa53b6fe1aa7f5b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the IPv4 destination address of the given network interface.  <br /></td></tr>
-<tr class="memitem:a15da64837738c3f555980e3d11cc10fc" id="r_a15da64837738c3f555980e3d11cc10fc"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a15da64837738c3f555980e3d11cc10fc">getMTU</a> () const</td></tr>
-<tr class="memdesc:a15da64837738c3f555980e3d11cc10fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the MTU (Maximum Transmission Unit) of the given network interface in bytes.  <br /></td></tr>
-<tr class="memitem:a8f3886e94f90ef74637ac4f68e644f70" id="r_a8f3886e94f90ef74637ac4f68e644f70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8f3886e94f90ef74637ac4f68e644f70">setMTU</a> (int mtu)</td></tr>
+<tr class="memitem:aafd43a4c79351db59bd51706ceba244a" id="r_aafd43a4c79351db59bd51706ceba244a"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#aafd43a4c79351db59bd51706ceba244a">mtu</a> () const</td></tr>
+<tr class="memdesc:aafd43a4c79351db59bd51706ceba244a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the MTU (Maximum Transmission Unit) of the given network interface in bytes.  <br /></td></tr>
+<tr class="memitem:a8f3886e94f90ef74637ac4f68e644f70" id="r_a8f3886e94f90ef74637ac4f68e644f70"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8f3886e94f90ef74637ac4f68e644f70">setMTU</a> (int <a class="el" href="#aafd43a4c79351db59bd51706ceba244a">mtu</a>)</td></tr>
 <tr class="memdesc:a8f3886e94f90ef74637ac4f68e644f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the MTU (Maximum Transmission Unit) of the given network interface in bytes.  <br /></td></tr>
-<tr class="memitem:a8816dc2d789da002d7b7ddb3cdf91d95" id="r_a8816dc2d789da002d7b7ddb3cdf91d95"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a8816dc2d789da002d7b7ddb3cdf91d95">getHardwareAddress</a> () const</td></tr>
-<tr class="memdesc:a8816dc2d789da002d7b7ddb3cdf91d95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the MAC address of the given network interfaces.  <br /></td></tr>
+<tr class="memitem:a221250935be07510cdd692eb619fa526" id="r_a221250935be07510cdd692eb619fa526"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a221250935be07510cdd692eb619fa526">hardwareAddress</a> () const</td></tr>
+<tr class="memdesc:a221250935be07510cdd692eb619fa526"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the MAC address of the given network interfaces.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><dl class="section examples"><dt>Examples</dt><dd><a class="el" href="mini_ifconfig_8cpp-example.html#_a1">mini_ifconfig.cpp</a>.</dd>
+<div class="textblock"><p>Basic network interface operations. </p>
+<dl class="section examples"><dt>Examples</dt><dd><a class="el" href="mini_ifconfig_8cpp-example.html#_a1">mini_ifconfig.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="NetworkInterface_8h_source.html#l00046">46</a> of file <a class="el" href="NetworkInterface_8h_source.html">NetworkInterface.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NetworkInterface_8h_source.html#l00047">47</a> of file <a class="el" href="NetworkInterface_8h_source.html">NetworkInterface.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a02b07a12f19360caa5ef7408ed632dbd" name="a02b07a12f19360caa5ef7408ed632dbd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a02b07a12f19360caa5ef7408ed632dbd">&#9670;&#160;</a></span>NetworkInterface()</h2>
@@ -161,14 +165,34 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="acf16c664f0ec7df74043ba21995e8946" name="acf16c664f0ec7df74043ba21995e8946"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf16c664f0ec7df74043ba21995e8946">&#9670;&#160;</a></span>getBroadcastAddress()</h2>
+<a id="a1ee576758caf1492f80371f92def5d62" name="a1ee576758caf1492f80371f92def5d62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ee576758caf1492f80371f92def5d62">&#9670;&#160;</a></span>address()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string NET::NetworkInterface::getBroadcastAddress </td>
+          <td class="memname">std::string NET::NetworkInterface::address </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the IPv4 address of the given network interface. </p>
+<p>Returns empty string if the interface it not up or not with an IP address. </p>
+
+</div>
+</div>
+<a id="aaa67faeadff30b4db13e972c9aba6acd" name="aaa67faeadff30b4db13e972c9aba6acd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa67faeadff30b4db13e972c9aba6acd">&#9670;&#160;</a></span>broadcastAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string NET::NetworkInterface::broadcastAddress </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -182,14 +206,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a860b15cc619b6b82f0f774c6d5fb41a6" name="a860b15cc619b6b82f0f774c6d5fb41a6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a860b15cc619b6b82f0f774c6d5fb41a6">&#9670;&#160;</a></span>getDestinationAddress()</h2>
+<a id="a0a19eb10c4228a1677ffbbd27129a03e" name="a0a19eb10c4228a1677ffbbd27129a03e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a19eb10c4228a1677ffbbd27129a03e">&#9670;&#160;</a></span>destinationAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string NET::NetworkInterface::getDestinationAddress </td>
+          <td class="memname">std::string NET::NetworkInterface::destinationAddress </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -202,14 +226,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a8816dc2d789da002d7b7ddb3cdf91d95" name="a8816dc2d789da002d7b7ddb3cdf91d95"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8816dc2d789da002d7b7ddb3cdf91d95">&#9670;&#160;</a></span>getHardwareAddress()</h2>
+<a id="a221250935be07510cdd692eb619fa526" name="a221250935be07510cdd692eb619fa526"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a221250935be07510cdd692eb619fa526">&#9670;&#160;</a></span>hardwareAddress()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string NET::NetworkInterface::getHardwareAddress </td>
+          <td class="memname">std::string NET::NetworkInterface::hardwareAddress </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -222,34 +246,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a6a4f69bf797dc5c638eb4c835be82d76" name="a6a4f69bf797dc5c638eb4c835be82d76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a4f69bf797dc5c638eb4c835be82d76">&#9670;&#160;</a></span>getInterfaceAddress()</h2>
+<a id="aafd43a4c79351db59bd51706ceba244a" name="aafd43a4c79351db59bd51706ceba244a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafd43a4c79351db59bd51706ceba244a">&#9670;&#160;</a></span>mtu()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">std::string NET::NetworkInterface::getInterfaceAddress </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Return the IPv4 address of the given network interface. </p>
-<p>Returns empty string if the interface it not up or not with an IP address. </p>
-
-</div>
-</div>
-<a id="a15da64837738c3f555980e3d11cc10fc" name="a15da64837738c3f555980e3d11cc10fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15da64837738c3f555980e3d11cc10fc">&#9670;&#160;</a></span>getMTU()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int NET::NetworkInterface::getMTU </td>
+          <td class="memname">int NET::NetworkInterface::mtu </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -259,26 +263,6 @@ Public Member Functions</h2></td></tr>
 
 <p>Return the MTU (Maximum Transmission Unit) of the given network interface in bytes. </p>
 <p>Returns 0 on error. </p>
-
-</div>
-</div>
-<a id="aa9f54a99b56e397b37974dcbf10e145a" name="aa9f54a99b56e397b37974dcbf10e145a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa9f54a99b56e397b37974dcbf10e145a">&#9670;&#160;</a></span>getNetmask()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">std::string NET::NetworkInterface::getNetmask </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Return the IPv4 netmask of the given network interface. </p>
-<p>Returns empty string if the interface has no netmask configured (if interface is down) or can't have one (bluetooth) </p>
 
 </div>
 </div>
@@ -305,7 +289,47 @@ Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="NetworkInterface_8h_source.html#l00051">51</a> of file <a class="el" href="NetworkInterface_8h_source.html">NetworkInterface.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NetworkInterface_8h_source.html#l00052">52</a> of file <a class="el" href="NetworkInterface_8h_source.html">NetworkInterface.h</a>.</p>
+
+</div>
+</div>
+<a id="a1cdedfa97deded220c60f45794714130" name="a1cdedfa97deded220c60f45794714130"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cdedfa97deded220c60f45794714130">&#9670;&#160;</a></span>netmask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string NET::NetworkInterface::netmask </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the IPv4 netmask of the given network interface. </p>
+<p>Returns empty string if the interface has no netmask configured (if interface is down) or can't have one (bluetooth) </p>
+
+</div>
+</div>
+<a id="a18a5130c73c2226183e16ed60a20f41a" name="a18a5130c73c2226183e16ed60a20f41a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18a5130c73c2226183e16ed60a20f41a">&#9670;&#160;</a></span>setAddress()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void NET::NetworkInterface::setAddress </td>
+          <td>(</td>
+          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>address</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the IPv4 address of the given network interface. </p>
+<p>Call may throw if unable to set IP address (non Ethernet interface, etc.) </p>
 
 </div>
 </div>
@@ -328,7 +352,7 @@ Public Member Functions</h2></td></tr>
 <p>This call my throw if used on an interface that can not have a broadcast address.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">address</td><td>IPV4 address to configure the interface to </td></tr>
+    <tr><td class="paramname"><a class="el" href="#a1ee576758caf1492f80371f92def5d62" title="Return the IPv4 address of the given network interface.">address</a></td><td>IPV4 address to configure the interface to </td></tr>
   </table>
   </dd>
 </dl>
@@ -354,30 +378,10 @@ Public Member Functions</h2></td></tr>
 <p>This call may throw if the interface can not have a destination address, is down, etc.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">address</td><td>IPV4 address to set the netmask to </td></tr>
+    <tr><td class="paramname"><a class="el" href="#a1ee576758caf1492f80371f92def5d62" title="Return the IPv4 address of the given network interface.">address</a></td><td>IPV4 address to set the netmask to </td></tr>
   </table>
   </dd>
 </dl>
-
-</div>
-</div>
-<a id="a99c66d5ecfbb1f554486af4a00012c1d" name="a99c66d5ecfbb1f554486af4a00012c1d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99c66d5ecfbb1f554486af4a00012c1d">&#9670;&#160;</a></span>setInterfaceAddress()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void NET::NetworkInterface::setInterfaceAddress </td>
-          <td>(</td>
-          <td class="paramtype">std::string_view</td>          <td class="paramname"><span class="paramname"><em>address</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Set the IPv4 address of the given network interface. </p>
-<p>Call may throw if unable to set IP address (non Ethernet interface, etc.) </p>
 
 </div>
 </div>
@@ -400,7 +404,7 @@ Public Member Functions</h2></td></tr>
 <p>This call may throw.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">mtu</td><td>new mtu in bytes </td></tr>
+    <tr><td class="paramname"><a class="el" href="#aafd43a4c79351db59bd51706ceba244a" title="Return the MTU (Maximum Transmission Unit) of the given network interface in bytes.">mtu</a></td><td>new mtu in bytes </td></tr>
   </table>
   </dd>
 </dl>
@@ -426,7 +430,7 @@ Public Member Functions</h2></td></tr>
 <p>This call may throw if the interface can not have a broadcast address, is down, etc.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">address</td><td>IPV4 address to set the netmask to </td></tr>
+    <tr><td class="paramname"><a class="el" href="#a1ee576758caf1492f80371f92def5d62" title="Return the IPv4 address of the given network interface.">address</a></td><td>IPV4 address to set the netmask to </td></tr>
   </table>
   </dd>
 </dl>

@@ -2,7 +2,7 @@ var dir_17bf707cbdf83821672bc21fabf5bbe7 =
 [
     [ "CANRawSocket.h", "CANRawSocket_8h.html", "CANRawSocket_8h" ],
     [ "CANSocket.h", "CANSocket_8h.html", "CANSocket_8h" ],
-    [ "EventHandler.h", "EventHandler_8h.html", "EventHandler_8h" ],
+    [ "EventLoop.h", "EventLoop_8h.html", "EventLoop_8h" ],
     [ "InternetSocket.h", "InternetSocket_8h.html", "InternetSocket_8h" ],
     [ "NetworkInterface.h", "NetworkInterface_8h.html", "NetworkInterface_8h" ],
     [ "SCTPSocket.h", "SCTPSocket_8h.html", "SCTPSocket_8h" ],

@@ -1,7 +1,14 @@
 <map id="include/simple_socket/SocketUtils.h" name="include/simple_socket/SocketUtils.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,156,48"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="10,96,71,123"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,47,56,83,51,81,68,50"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="95,96,148,123"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,46,111,82,106,82,90,51"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="52,5,202,48"/>
+<area shape="rect" id="Node000002" href="$SimpleSocket_8h.html" title=" " alt="" coords="70,96,183,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,46,129,81,124,79,125,51"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,171,59,197"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="99,51,80,72,61,97,48,127,39,157,34,155,43,125,56,95,76,68,102,46"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="207,96,265,123"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="155,46,209,86,204,87,154,51"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,123,62,163,59,159,108,124"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="83,171,170,197"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="128,121,129,156,124,154,125,125"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="195,171,272,197"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="146,121,205,161,199,162,144,126"/>
 </map>

@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -108,12 +108,15 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
+<p>Result of an I/O operation.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="SimpleSocket_8h_source.html">simple_socket/SimpleSocket.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a5865aee6cbf246e067f270066f2d1b92" id="r_a5865aee6cbf246e067f270066f2d1b92"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5865aee6cbf246e067f270066f2d1b92">operator bool</a> () const noexcept</td></tr>
-<tr class="memdesc:a5865aee6cbf246e067f270066f2d1b92"><td class="mdescLeft">&#160;</td><td class="mdescRight">simple check for successfull IO  <br /></td></tr>
+<tr class="memdesc:a5865aee6cbf246e067f270066f2d1b92"><td class="mdescLeft">&#160;</td><td class="mdescRight">check whether the operation completed successfully  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -121,15 +124,12 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a0ac6a3006dbb99852bc8636a47d92083" id="r_a0ac6a3006dbb99852bc8636a47d92083"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#a0ac6a3006dbb99852bc8636a47d92083">bytes</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Success bytes is meaningful, including zero</p>
-<p>WouldBlock bytes == 0 only produced when socket is non-blocking</p>
-<p>Timeout bytes == 0</p>
-<p>PeerDisconnected bytes == 0 only produced for connection-oriented sockets</p>
-<p>DestinationUnavailable bytes == 0 primarily datagram semantics </p>
+<div class="textblock"><p>Result of an I/O operation. </p>
+<p>bytes contains the number of bytes transferred, regardless of status. Operations such as sendAll() and receiveAll() may report partial progress even if status is not Success. </p>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_8cpp-example.html#_a4">TCP_Client.cpp</a>, <a class="el" href="TCP_Event_Server_8cpp-example.html#_a7">TCP_Event_Server.cpp</a>, <a class="el" href="TCP_Server_8cpp-example.html#_a7">TCP_Server.cpp</a>, <a class="el" href="UDP_Commands_8cpp-example.html#_a2">UDP_Commands.cpp</a>, and <a class="el" href="UDP_Multicast_8cpp-example.html#_a5">UDP_Multicast.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00083">83</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00070">70</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a5865aee6cbf246e067f270066f2d1b92" name="a5865aee6cbf246e067f270066f2d1b92"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5865aee6cbf246e067f270066f2d1b92">&#9670;&#160;</a></span>operator bool()</h2>
@@ -154,9 +154,9 @@ Public Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>simple check for successfull IO </p>
+<p>check whether the operation completed successfully </p>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00089">89</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00076">76</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>
@@ -175,7 +175,7 @@ Public Attributes</h2></td></tr>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_8cpp-example.html#a8">TCP_Client.cpp</a>, <a class="el" href="TCP_Event_Server_8cpp-example.html#a10">TCP_Event_Server.cpp</a>, <a class="el" href="TCP_Server_8cpp-example.html#a13">TCP_Server.cpp</a>, <a class="el" href="UDP_Commands_8cpp-example.html#a4">UDP_Commands.cpp</a>, and <a class="el" href="UDP_Multicast_8cpp-example.html#a10">UDP_Multicast.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00086">86</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00073">73</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>
@@ -193,7 +193,7 @@ Public Attributes</h2></td></tr>
 <dl class="section examples"><dt>Examples</dt><dd><a class="el" href="TCP_Client_8cpp-example.html#a6">TCP_Client.cpp</a>, <a class="el" href="TCP_Event_Server_8cpp-example.html#a8">TCP_Event_Server.cpp</a>, <a class="el" href="TCP_Server_8cpp-example.html#a9">TCP_Server.cpp</a>, and <a class="el" href="UDP_Multicast_8cpp-example.html#a8">UDP_Multicast.cpp</a>.</dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00085">85</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="SimpleSocket_8h_source.html#l00072">72</a> of file <a class="el" href="SimpleSocket_8h_source.html">SimpleSocket.h</a>.</p>
 
 </div>
 </div>

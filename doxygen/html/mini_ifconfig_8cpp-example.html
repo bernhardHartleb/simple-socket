@@ -33,7 +33,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">simple-socket library<span id="projectnumber">&#160;1.9.0</span>
+   <div id="projectname">simple-socket library<span id="projectnumber">&#160;2.0.0</span>
    </div>
   </td>
  </tr>
@@ -108,7 +108,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 <p>Very basic network configuration using the libraries built-in functions.</p>
-<p><b>Output</b> without arguments lists all interfaces: </p><pre class="fragment">lo:
+<p><b>Output</b> when run without arguments, lists all interfaces: </p><pre class="fragment">lo:
         mtu 65536
         inet 127.0.0.1 netmask 255.0.0.0 broadcast 0.0.0.0
         ether
@@ -168,11 +168,11 @@ enp12s0:
 <div class="line">    <span class="keywordflow">for</span>(<span class="keyword">const</span> <span class="keyword">auto</span>&amp; i : ifs)</div>
 <div class="line">    {</div>
 <div class="line">        std::cout &lt;&lt; i.name() &lt;&lt; <span class="stringliteral">&quot;:&quot;</span> &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;mtu &quot;</span> &lt;&lt; i.getMTU() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;inet &quot;</span> &lt;&lt; i.getInterfaceAddress() &lt;&lt; <span class="stringliteral">&quot; &quot;</span>;</div>
-<div class="line">        std::cout         &lt;&lt; <span class="stringliteral">&quot;netmask &quot;</span> &lt;&lt; i.getNetmask() &lt;&lt; <span class="stringliteral">&quot; &quot;</span>;</div>
-<div class="line">        std::cout         &lt;&lt; <span class="stringliteral">&quot;broadcast &quot;</span> &lt;&lt; i.getBroadcastAddress() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
-<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;ether &quot;</span> &lt;&lt; i.getHardwareAddress() &lt;&lt; std::endl;</div>
+<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;mtu &quot;</span> &lt;&lt; i.mtu() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;inet &quot;</span> &lt;&lt; i.address() &lt;&lt; <span class="stringliteral">&quot; &quot;</span>;</div>
+<div class="line">        std::cout         &lt;&lt; <span class="stringliteral">&quot;netmask &quot;</span> &lt;&lt; i.netmask() &lt;&lt; <span class="stringliteral">&quot; &quot;</span>;</div>
+<div class="line">        std::cout         &lt;&lt; <span class="stringliteral">&quot;broadcast &quot;</span> &lt;&lt; i.broadcastAddress() &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span>;</div>
+<div class="line">        std::cout &lt;&lt; <span class="stringliteral">&quot;\t&quot;</span> &lt;&lt; <span class="stringliteral">&quot;ether &quot;</span> &lt;&lt; i.hardwareAddress() &lt;&lt; std::endl;</div>
 <div class="line">    }</div>
 <div class="line">    <span class="keywordflow">return</span> 0;</div>
 <div class="line">}</div>
@@ -186,7 +186,7 @@ enp12s0:
 <div class="line">        <span class="keywordflow">if</span>(setting == <span class="stringliteral">&quot;mtu&quot;</span>) {</div>
 <div class="line">            nwi.setMTU(std::stoi(val));</div>
 <div class="line">        } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(setting == <span class="stringliteral">&quot;address&quot;</span>) {</div>
-<div class="line">            nwi.setInterfaceAddress(val);</div>
+<div class="line">            nwi.setAddress(val);</div>
 <div class="line">        } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(setting == <span class="stringliteral">&quot;broadcast&quot;</span>) {</div>
 <div class="line">            nwi.setBroadcastAddress(val);</div>
 <div class="line">        } <span class="keywordflow">else</span> <span class="keywordflow">if</span>(setting == <span class="stringliteral">&quot;netmask&quot;</span>) {</div>
@@ -209,7 +209,7 @@ enp12s0:
 <div class="line">}</div>
 <div class="ttc" id="aNetworkInterface_8h_html"><div class="ttname"><a href="NetworkInterface_8h.html">NetworkInterface.h</a></div></div>
 <div class="ttc" id="aSimpleSocket_8h_html"><div class="ttname"><a href="SimpleSocket_8h.html">SimpleSocket.h</a></div></div>
-<div class="ttc" id="aclassNET_1_1NetworkInterface_html"><div class="ttname"><a href="classNET_1_1NetworkInterface.html">NET::NetworkInterface</a></div><div class="ttdef"><b>Definition</b> <a href="NetworkInterface_8h_source.html#l00046">NetworkInterface.h:47</a></div></div>
+<div class="ttc" id="aclassNET_1_1NetworkInterface_html"><div class="ttname"><a href="classNET_1_1NetworkInterface.html">NET::NetworkInterface</a></div><div class="ttdoc">Basic network interface operations.</div><div class="ttdef"><b>Definition</b> <a href="NetworkInterface_8h_source.html#l00047">NetworkInterface.h:48</a></div></div>
 <div class="ttc" id="aclassNET_1_1SocketException_html"><div class="ttname"><a href="classNET_1_1SocketException.html">NET::SocketException</a></div><div class="ttdoc">Signals a problem with the execution of a socket call.</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00011">SimpleSocket.h:12</a></div></div>
 <div class="ttc" id="aclassNET_1_1SocketException_html_a4175605c41f8230e18aa3323a2ef80c5"><div class="ttname"><a href="classNET_1_1SocketException.html#a4175605c41f8230e18aa3323a2ef80c5">NET::SocketException::what</a></div><div class="ttdeci">const char * what() const noexcept</div><div class="ttdoc">Returns a C-string describing the cause of the current error.</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00034">SimpleSocket.h:34</a></div></div>
 <div class="ttc" id="aclassNET_1_1SocketException_html_ad313abf70c9d98e713f26814cb02256d"><div class="ttname"><a href="classNET_1_1SocketException.html#ad313abf70c9d98e713f26814cb02256d">NET::SocketException::errorCode</a></div><div class="ttdeci">int errorCode() const noexcept</div><div class="ttdoc">Returns the glibc errno code of the current error.</div><div class="ttdef"><b>Definition</b> <a href="SimpleSocket_8h_source.html#l00037">SimpleSocket.h:37</a></div></div>

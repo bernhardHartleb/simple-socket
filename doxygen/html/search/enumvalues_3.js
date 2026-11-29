@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['error_0',['Error',['../classNET_1_1EventHandler.html#afdf6b959379932f8017c1e33d34b0853a13192199bc6edecf4c4206a00095a8c0',1,'NET::EventHandler']]]
+  ['destinationunavailable_0',['DestinationUnavailable',['../namespaceNET.html#a6234637576bbb2ec0600642d629c2104a6e01666a2ff1333a6ceeab4d917a9172',1,'NET']]]
 ];

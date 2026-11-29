@@ -2,7 +2,7 @@ var namespaceNET =
 [
     [ "CANRawSocket", "classNET_1_1CANRawSocket.html", "classNET_1_1CANRawSocket" ],
     [ "CANSocket", "classNET_1_1CANSocket.html", "classNET_1_1CANSocket" ],
-    [ "EventHandler", "classNET_1_1EventHandler.html", "classNET_1_1EventHandler" ],
+    [ "EventLoop", "classNET_1_1EventLoop.html", "classNET_1_1EventLoop" ],
     [ "InternetSocket", "classNET_1_1InternetSocket.html", "classNET_1_1InternetSocket" ],
     [ "NetworkAddressInfo", "structNET_1_1NetworkAddressInfo.html", "structNET_1_1NetworkAddressInfo" ],
     [ "NetworkInterface", "classNET_1_1NetworkInterface.html", "classNET_1_1NetworkInterface" ],
@@ -36,12 +36,13 @@ var namespaceNET =
       [ "DestinationUnavailable", "namespaceNET.html#a6234637576bbb2ec0600642d629c2104a6e01666a2ff1333a6ceeab4d917a9172", null ]
     ] ],
     [ "ShutdownDirection", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884", [
-      [ "STOP_RECEIVE", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884ae9cb5d756b0cef8d4de6e226890bee43", null ],
-      [ "STOP_SEND", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a033d3418b7b9455f3b5d7c6692155b3e", null ],
-      [ "STOP_BOTH", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884aac8f7825323c5ef9954fc0a7eac781d7", null ]
+      [ "Receive", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a5639d3df5aea3d9e78027b843ee3cbb2", null ],
+      [ "Send", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a94966d90747b97d1f0f206c98a8b1ac3", null ],
+      [ "Both", "namespaceNET.html#a9b61e3d2422a1203909bd7985df95884a130c5b3473c57faa76e2a1c54e26f88e", null ]
     ] ],
     [ "getNetworkAddresses", "namespaceNET.html#a95d8269ce9e34533e328185b092ee528", null ],
     [ "getNetworkInterfaces", "namespaceNET.html#abb32304e7f86bf2379e62634ea55d930", null ],
-    [ "resolveHostname", "namespaceNET.html#ac207188d9fe7362a8fb80b8d46677a3c", null ],
-    [ "resolveService", "namespaceNET.html#a44570e867542281459dc6403d38f0ace", null ]
+    [ "resolveHostname", "namespaceNET.html#ad2fa16e069d0ea9c1779558f6d9edc0e", null ],
+    [ "resolveHostnameAll", "namespaceNET.html#a94b03c8d289f7bc105e7add4516a2285", null ],
+    [ "resolveService", "namespaceNET.html#a978b8ebb080d86d4a02233a3eb26986f", null ]
 ];
