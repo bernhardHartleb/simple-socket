@@ -78,7 +78,7 @@ SimpleSocket& SimpleSocket::operator=( SimpleSocket&& other) noexcept
 	return *this;
 }
 
-SimpleSocket::~SimpleSocket()
+SimpleSocket::~SimpleSocket() noexcept
 {
 	if( m_socket >= 0) ::close(m_socket);
 }

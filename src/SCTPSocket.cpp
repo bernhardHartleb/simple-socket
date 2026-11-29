@@ -59,7 +59,7 @@ int SCTPSocket::connect( const std::vector<std::string>& peerAddresses, unsigned
 	}
 
 	// TODO maybe save connection id for later use
-	int ret = sctp_connectx( m_socket, reinterpret_cast<sockaddr*>(dest.data()), static_cast<int>(dest.size()), 0);
+	int ret = sctp_connectx( m_socket, reinterpret_cast<sockaddr*>(dest.data()), static_cast<int>(dest.size()), nullptr);
 	if(ret < 0)
 		throw SocketException("Connect failed (sctp_connectx)");
 
@@ -130,7 +130,7 @@ IOResult SCTPSocket::sendUnordered( const void* data, size_t length, uint16_t st
 IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream)
 {
 	struct sctp_sndrcvinfo info;
-	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, 0);
+	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, nullptr);
 	if( ret < 0)
 	{
 		auto status = detail::classifyIoError( errno, m_connectionOriented);
@@ -149,7 +149,7 @@ IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream)
 IOResult SCTPSocket::receive( void* data, size_t maxLen, uint16_t& stream, receiveFlag& flag)
 {
 	struct sctp_sndrcvinfo info;
-	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, 0);
+	int ret = sctp_recvmsg( m_socket, data, maxLen, 0, 0, &info, nullptr);
 	if( ret < 0)
 	{
 		auto status = detail::classifyIoError( errno, m_connectionOriented);
