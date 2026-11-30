@@ -1,10 +1,18 @@
 # simple-socket - modern C++ sockets
 
+[![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)](https://en.cppreference.com/w/cpp/17)
+[![Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)](https://www.kernel.org/)
+[![License](https://img.shields.io/github/license/bernhardHartleb/simple-socket)](LICENSE)
+[![CMake](https://img.shields.io/badge/build-CMake-064F8C?logo=cmake)](CMakeLists.txt)
+[![Documentation](https://img.shields.io/badge/docs-Doxygen-blue)](https://bernhardhartleb.github.io/simple-socket/doxygen/html/index.html)
+[![Build](https://github.com/bernhardHartleb/simple-socket/actions/workflows/cmake-ubuntu.yml/badge.svg?branch=master)](https://github.com/bernhardHartleb/simple-socket/actions/workflows/cmake-ubuntu.yml)
+[![Release](https://img.shields.io/github/v/release/bernhardHartleb/simple-socket)](https://github.com/bernhardHartleb/simple-socket/releases)
+
 `simple-socket` is a lightweight C++17 based wrapper around POSIX socket APIs.
 It keeps the native socket model visible while providing RAII ownership, error handling, poll and convenience functions.
 The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum. Blocking socket operations have variants accepting a timeout.
 Switching to readiness-based non-blocking I/O is fully supported by the same interface. The included Event Loop lets you handle multi-socket I/O and timers in a single thread.
-Functions for DNS resolution and limited network interface management are included.
+Functions for DNS resolution and network interface discovery and management are included.
 
 Designed for Linux applications, embedded systems, inter-process communication (IPC) and network services that need direct control over sockets without the complexity of a complete networking framework.
 
@@ -31,7 +39,7 @@ Designed for Linux applications, embedded systems, inter-process communication (
 - Consistent string-based interface for all address types
 - Expected network failures return IOResult or ConnectResult instead of throwing
 - Unexpected syscall errors are checked and throw SocketException
-- Transient failures (e.g. EINTR, accept) are handled internally
+- Transient failures (e.g. EINTR, accept retries) are handled internally
 - Created and accepted sockets have the close-on-exec flag set
 
 ## Documentation
