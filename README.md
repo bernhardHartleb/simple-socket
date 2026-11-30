@@ -1,9 +1,12 @@
-# simple-socket
+# simple-socket - modern C++ sockets
 
 `simple-socket` is a lightweight C++17 based wrapper around POSIX socket APIs.
 It keeps the native socket model visible while providing RAII ownership, error handling, poll and convenience functions.
-The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum. Blocking socket operations have variants accepting a timeout. Switching to readiness-based non-blocking I/O is fully supported by the same interface.
+The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum. Blocking socket operations have variants accepting a timeout.
+Switching to readiness-based non-blocking I/O is fully supported by the same interface. The included Event Loop lets you handle multi-socket I/O and timers in a single thread.
 Functions for DNS resolution and limited network interface management are included.
+
+Designed for Linux applications, embedded systems, inter-process communication (IPC) and network services that need direct control over sockets without the complexity of a complete networking framework.
 
 ## Features
 
@@ -120,7 +123,8 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-SocketCAN and SCTP support can be enabled with `-DSIMPLE_SOCKET_ENABLE_CAN=ON` and `-DSIMPLE_SOCKET_ENABLE_SCTP=ON` respectively.
+SocketCAN support can be enabled with `-DSIMPLE_SOCKET_ENABLE_CAN=ON`.
+Experimental SCTP support with `-DSIMPLE_SOCKET_ENABLE_SCTP=ON`.
 API documentation can be generated with the `doc` target when Doxygen is available.
 
 ## License
