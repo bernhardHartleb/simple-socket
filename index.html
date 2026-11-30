@@ -164,7 +164,11 @@
 			It keeps the native socket model visible while providing RAII ownership, error handling, poll and convenience functions.
 			The API uses strings for IPv4/6 addresses and keeps pointer handling to a minimum.
 			Blocking socket operations have variants accepting a timeout.
-			Functions for DNS resolution and limited network interface management are included.
+			Switching to readiness-based non-blocking I/O is fully supported by the same interface.
+			The included Event Loop lets you handle multi-socket I/O and timers in a single thread.
+			Functions for DNS resolution and network interface discovery and management are included.
+
+			Designed for Linux applications, embedded systems, inter-process communication (IPC) and network services that need direct control over sockets without the complexity of a complete networking framework.
 		</p>
 
 		<h2>Features</h2>
